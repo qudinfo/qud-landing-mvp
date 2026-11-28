@@ -12,6 +12,36 @@
   let authenticated = false;
   let expiryTimer;
 
+  const community = document.querySelector('.community-strip');
+  const participantForms = {one: 'участник', few: 'участника', many: 'участников', other: 'участников'};
+  const plural = new Intl.PluralRules('ru');
+  let communityRequest = 0;
+  async function refreshCommunity(signedIn) {
+    if (!community) return;
+    const version = ++communityRequest;
+    if (!signedIn) {
+      community.hidden = true;
+      return;
+    }
+    try {
+      const response = await fetch('/owner/api/community', {credentials: 'same-origin', cache: 'no-store'});
+      if (!response.ok) throw new Error('COMMUNITY_UNAVAILABLE');
+      const {ok, count} = await response.json();
+      if (version !== communityRequest) return;
+      if (ok !== true || !Number.isSafeInteger(count) || count < 0) throw new Error('INVALID_COUNT');
+      community.querySelector('strong').textContent = '· ' + count.toLocaleString('ru-RU') + ' ' + participantForms[plural.select(count)];
+      community.hidden = false;
+    } catch {
+      if (version === communityRequest) community.hidden = true;
+    }
+  }
+  window.addEventListener('owner:session', ({detail}) => refreshCommunity(detail?.authenticated));
+  window.setInterval(() => {
+    if (authenticated && document.visibilityState === 'visible' && byId('view-overview').classList.contains('is-active')) {
+      refreshCommunity(true);
+    }
+  }, 60000);
+
   function renderOwnerAccess(data = {}) {
     // The MVP session proves cabinet access, not a paid subscription status.
     const active = data.authenticated === true;

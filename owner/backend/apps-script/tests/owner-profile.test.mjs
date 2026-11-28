@@ -88,3 +88,23 @@ test('public invitation resolves its exact issuance record, independently of bro
   assert.equal(api.qudEmailLinkOwner_(sheet,{reference,token,owner_id:'A'}),'B');
   assert.throws(()=>api.qudEmailLinkOwner_(sheet,{reference:'c'.repeat(64),token}));
 });
+
+test('community counts unique activated regular owners, including owners without observations', () => {
+  const headers = ['Owner ID','Email владельца','Почта подтверждена (дата)','Статус доступа','Дата выдачи ключа'];
+  const rows = [headers];
+  const sheet = {
+    getLastRow: () => rows.length,
+    getRange: (r,c,h,w) => ({getValues: () => rows.slice(r-1,r-1+h).map(row => row.slice(c-1,c-1+w))})
+  };
+  const active = id => [id, '', new Date(), 'Активен', new Date()];
+  const id = i => 'QUD-' + String(i).padStart(32, '0');
+  assert.equal(api.qudCommunityCount_(sheet), 0);
+  rows.push(active(id(1)), active(id(1)), active('TEST-OWNER-002'), active(id(2)));
+  rows.push([id(3), '', '', 'Активен', new Date()], [id(4), '', new Date(), 'Активен', ''],
+    [id(5), '', new Date(), 'Подготовка', new Date()]);
+  assert.equal(api.qudCommunityCount_(sheet), 2);
+  rows.push(active(id(6)));
+  assert.equal(api.qudCommunityCount_(sheet), 3);
+  headers[3] = 'unknown';
+  assert.throws(() => api.qudCommunityCount_(sheet));
+});

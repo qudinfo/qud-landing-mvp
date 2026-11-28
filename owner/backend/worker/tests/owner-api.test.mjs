@@ -116,6 +116,24 @@ assert.match(setCookie, /SameSite=Strict/);
 assert.equal(setCookie.includes('qud_vp_session'), false);
 const sessionCookie = cookiePair(setCookie);
 
+{
+  const profileEnv = {...env, QUD_OWNER_PROFILE_URL: env.QUD_OWNER_APPS_SCRIPT_URL};
+  const getCount = (init) => worker.fetch(request('/owner/api/community', init), profileEnv);
+  assert.equal((await getCount({})).status, 401);
+  assert.equal((await getCount({method: 'POST', headers: {cookie: sessionCookie}})).status, 405);
+  let count = 3;
+  globalThis.fetch = async (_, init) => {
+    assert.equal(JSON.parse(init.body).action, 'community_count');
+    return Response.json({ok: true, count, owners: ['test-private-field']});
+  };
+  const result = await getCount({headers: {cookie: sessionCookie}});
+  assert.equal(result.status, 200);
+  assert.deepEqual(await result.json(), {ok: true, count: 3});
+  count = -1;
+  assert.equal((await getCount({headers: {cookie: sessionCookie}})).status, 502);
+}
+
+
 response = await worker.fetch(request('/owner/api/session', {
   headers: { cookie: sessionCookie }
 }), env);

@@ -107,6 +107,18 @@ export default {
         return jsonResponse(result.payload);
       }
 
+      if (url.pathname === '/owner/api/community') {
+        if (request.method !== 'GET') return methodNotAllowed('GET');
+        const result = await postProfileAction(env, {action: 'community_count'});
+        const failure = normalizeUpstreamError(result);
+        if (failure) return failure;
+        const count = result.payload?.count;
+        if (result.payload?.ok !== true || !Number.isSafeInteger(count) || count < 0) {
+          return jsonResponse({ok: false, error: 'INVALID_UPSTREAM_RESPONSE'}, 502);
+        }
+        return jsonResponse({ok: true, count});
+      }
+
       if (url.pathname === '/owner/api/profile') {
         return await handleOwnerProfile(request, env, session);
       }

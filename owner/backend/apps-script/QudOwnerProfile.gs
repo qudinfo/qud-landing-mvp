@@ -4,13 +4,16 @@ function doPost(e) {
   try {
     const body = JSON.parse(e.postData.contents);
     qudOwnerApiAssertProxySecret_({parameter: {proxy_secret: body.proxy_secret}});
-    if (body.action !== 'owner_profile' && body.action !== 'confirm_email_link' && body.action !== 'pilot_login' && body.action !== 'claim_invitation' && body.action !== 'owner_support' && body.action !== 'ensure_owner_portfolio') throw qudOwnerApiError_('NOT_FOUND', 404);
+    if (body.action !== 'community_count' && body.action !== 'owner_profile' && body.action !== 'confirm_email_link' && body.action !== 'pilot_login' && body.action !== 'claim_invitation' && body.action !== 'owner_support' && body.action !== 'ensure_owner_portfolio') throw qudOwnerApiError_('NOT_FOUND', 404);
     const sheetId = PropertiesService.getScriptProperties().getProperty('QUD_OWNER_SERVICE_SHEET_ID') || QUD_OWNER_PROFILE_DEFAULT_SHEET;
     const sheet = SpreadsheetApp.openById(sheetId).getSheetByName('Владельцы');
     if (!sheet) throw qudOwnerApiError_('PROFILE_CONFIGURATION', 500);
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
+      if (body.action === 'community_count') {
+        return qudOwnerApiJson_({ok: true, count: qudCommunityCount_(sheet)});
+      }
       if (body.action === 'ensure_owner_portfolio') {
         return qudOwnerApiJson_(qudEnsureOwnerPortfolio_(sheet, body.owner_id));
       }
@@ -163,4 +166,21 @@ function qudPilotFirstVisit_(owners, ownerId, email) {
   if (rows[0][8] !== 'Owner ID' || rows[0][10] !== 'Первый вход') return;
   const matches = rows.map((r,i)=>({r,i})).filter(o=>o.r[8]===ownerId && o.r[1]===email);
   if (matches.length===1 && !matches[0].r[10]) sheet.getRange(matches[0].i+1,11).setValue(new Date());
+}
+
+// A claimed invitation records both dates and the active status on the owner row.
+function qudCommunityCount_(sheet) {
+  const fields = ['Owner ID', 'Email владельца', 'Почта подтверждена (дата)', 'Статус доступа', 'Дата выдачи ключа'];
+  const header = sheet.getRange(1, 1, 1, fields.length).getValues()[0];
+  if (fields.some((name, i) => name !== header[i])) throw qudOwnerApiError_('PROFILE_CONFIGURATION', 500);
+  const length = sheet.getLastRow() - 1;
+  if (length <= 0) return 0;
+  const ids = sheet.getRange(2, 1, length, 1).getValues();
+  const states = sheet.getRange(2, 3, length, 3).getValues();
+  const active = new Set();
+  ids.forEach(([id], i) => {
+    const [verified, status, issued] = states[i];
+    if (/^QUD-[a-f0-9]{32}$/.test(id) && status === 'Активен' && verified && issued) active.add(id);
+  });
+  return active.size;
 }
