@@ -85,6 +85,45 @@
     }).format(issued);
   }
 
+  const noticeForm = el('support-email-form');
+  const noticeOpt = el('support-email-opt');
+  const noticeSave = el('support-email-save');
+  let savingNotice = false;
+  function renderNotice() {
+    noticeForm.hidden = !profile || !owner;
+    noticeOpt.checked = profile?.support_email === true;
+    noticeOpt.disabled = savingNotice || !profile?.email_verified;
+    noticeSave.disabled = true;
+    el('support-email-address').textContent = profile?.email_verified
+      ? maskedEmail(profile.email) : 'Для уведомлений подтвердите почту.';
+  }
+  noticeOpt.onchange = () => {
+    noticeSave.disabled = noticeOpt.checked === (profile?.support_email === true);
+    el('support-email-feedback').textContent = '';
+  };
+  noticeForm.onsubmit = async event => {
+    event.preventDefault();
+    if (savingNotice || !owner || !profile?.email_verified || noticeSave.disabled) return;
+    const token = generation;
+    const enabled = noticeOpt.checked;
+    savingNotice = noticeOpt.disabled = noticeSave.disabled = true;
+    try {
+      const result = await request('POST', {mode:'support_email', enabled});
+      if (token !== generation) return;
+      profile.support_email = result.support_email;
+      if (result.support_email !== enabled) throw Error();
+      el('support-email-feedback').textContent = enabled ? 'Уведомления включены.' : 'Уведомления выключены.';
+    } catch {
+      if (token === generation) el('support-email-feedback').textContent = 'Не удалось подтвердить сохранение. Попробуйте ещё раз.';
+    } finally {
+      if (token === generation) {
+        savingNotice = false;
+        noticeOpt.disabled = false;
+        noticeSave.disabled = noticeOpt.checked === profile.support_email;
+      }
+    }
+  };
+
   function render() {
     showConfirmation();
     const email = profile?.email || '';
@@ -140,6 +179,7 @@
       const data = await request('GET');
       if (generation !== token) return;
       profile = data;
+      renderNotice();
       render();
       el('owner-profile-state').textContent = '';
     } catch {
@@ -159,7 +199,7 @@
       const data = await request('POST', {mode, name: mode === 'skip' ? '' : input.value.trim()});
       if (token !== generation) return;
       editing = false;
-      profile = data;
+      profile = {...data, support_email:profile.support_email};
       render();
       if (mode === 'edit') edit.focus();
       status.textContent = mode === 'edit' ? 'Имя сохранено.' : '';
@@ -207,6 +247,9 @@
     owner = id;
     editing = false;
     profile = null;
+    savingNotice = false;
+    el('support-email-feedback').textContent = '';
+    renderNotice();
     busy = false;
     save.disabled = skip.disabled = input.disabled = false;
     status.textContent = el('owner-profile-state').textContent = '';

@@ -71,7 +71,22 @@ function qudOwnerProfileRow_(sheet, body) {
   const values = sheet.getRange(row, 1, 1, headers.length).getValues()[0];
   let currentName = String(values[name] || '');
   let chosen = Boolean(values[choice]);
-  if (body.mode === 'verify_email') {
+  const preference = 'Почтовые уведомления поддержки';
+  let prefCol = headers.indexOf(preference);
+  if (prefCol !== headers.lastIndexOf(preference)) throw qudOwnerApiError_('PROFILE_CONFIGURATION', 500);
+  const address = String(values[email] || '').trim().toLowerCase();
+  let notices = Boolean(values[verified] && address && values[prefCol] === address);
+  if (body.mode === 'support_email') {
+    if (typeof body.enabled !== 'boolean' || (body.enabled && (!address || !values[verified]))) {
+      throw qudOwnerApiError_('INVALID_CHOICE', 400);
+    }
+    if (prefCol < 0) {
+      prefCol = headers.length;
+      sheet.getRange(1, prefCol + 1).setValue(preference);
+    }
+    sheet.getRange(row, prefCol + 1).setValue(body.enabled ? address : '');
+    notices = body.enabled;
+  } else if (body.mode === 'verify_email') {
     values[verified] = qudVerifyOwnerEmail_(sheet, row, verified + 1, values[verified],
       body.owner_id, String(values[email]).trim().toLowerCase(), body.token);
   } else if (body.mode !== 'read') {
@@ -87,7 +102,7 @@ function qudOwnerProfileRow_(sheet, body) {
       chosen = true;
     }
   }
-  return {name: currentName, chosen: chosen, email: String(values[email] || ''),
+  return {name: currentName, chosen: chosen, support_email: notices, email: String(values[email] || ''),
     email_verified: Boolean(values[verified]), key_issued: String(values[issued] instanceof Date ? values[issued].toISOString() : values[issued] || '')};
 }
 

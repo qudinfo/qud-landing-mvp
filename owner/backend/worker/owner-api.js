@@ -185,6 +185,7 @@ async function handleOwnerProfile(request, env, session) {
   let mode = 'read';
   let name = '';
   let verificationToken;
+  let enabled;
   if (method === 'POST') {
     if (request.headers.get('origin') !== new URL(request.url).origin ||
         request.headers.get('content-type')?.split(';')[0] !== 'application/json') {
@@ -192,7 +193,10 @@ async function handleOwnerProfile(request, env, session) {
     }
     const body = await readJson(request);
     mode = body.mode;
-    if (mode === 'verify_email') {
+    if (mode === 'support_email') {
+      enabled = body.enabled;
+      if (typeof enabled !== 'boolean') return jsonResponse({ok: false, error: 'INVALID_CHOICE'}, 400);
+    } else if (mode === 'verify_email') {
       verificationToken = body.token;
       if (typeof verificationToken !== 'string' || !/^[a-f0-9]{64}$/.test(verificationToken)) {
         return jsonResponse({ok: false, error: 'INVALID_EMAIL_LINK'}, 400);
@@ -205,7 +209,7 @@ async function handleOwnerProfile(request, env, session) {
     }
   }
   const {response, payload} = await postProfileAction(env, {action: 'owner_profile',
-    owner_id: session.owner_id, mode, name, token: verificationToken});
+    owner_id: session.owner_id, mode, name, enabled, token: verificationToken});
   const failure = normalizeUpstreamError({response, payload});
   if (failure) return failure;
   const p = payload?.profile;
@@ -214,7 +218,7 @@ async function handleOwnerProfile(request, env, session) {
     throw apiError('INVALID_UPSTREAM_RESPONSE', 502);
   }
   return jsonResponse({ok: true, profile: {name: p.name, chosen: p.chosen, email: p.email,
-    email_verified: p.email_verified, key_issued: p.key_issued}});
+    email_verified: p.email_verified, key_issued: p.key_issued, support_email: p.support_email === true}});
 }
 
 async function postProfileAction(env, action) {

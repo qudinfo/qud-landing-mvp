@@ -1636,7 +1636,14 @@
       updateComposer();
       return;
     }
-    refreshSupport();
+    const supportUrl = new URL(location.href);
+    if (supportUrl.searchParams.get('open') === 'support') {
+      supportUrl.searchParams.delete('open');
+      window.history.replaceState(window.history.state, '', supportUrl);
+      if (!dialog.open) openButton.click();
+    } else {
+      refreshSupport();
+    }
     refreshTimer = setInterval(() => {
       if (document.visibilityState === 'visible') refreshSupport();
     }, 60000);

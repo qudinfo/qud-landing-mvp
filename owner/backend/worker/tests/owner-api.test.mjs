@@ -433,7 +433,7 @@ console.log('Owner Worker tests passed');
   try {
     globalThis.fetch = async (_, options) => {
       received = JSON.parse(options.body);
-      return Response.json({ok:true, profile:{name:'Анна', chosen:true,email:'a@example.com',email_verified:false,key_issued:''}});
+      return Response.json({ok:true, profile:{name:'Анна', chosen:true,email:'a@example.com',email_verified:true,support_email:received.enabled===true,key_issued:''}});
     };
     const send = (extra={}) => worker.fetch(request('/owner/api/profile', {
       method:'POST', headers:{...headers,...extra},body:JSON.stringify({mode:'save',name:'Анна',owner_id:'OTHER'})
@@ -444,6 +444,16 @@ console.log('Owner Worker tests passed');
     assert.equal(received,undefined);
     assert.equal((await send()).status,200);
     assert.equal(received.owner_id,env.QUD_OWNER_ID);
+    const preferences = enabled => worker.fetch(request('/owner/api/profile', {method:'POST',headers,
+      body:JSON.stringify({mode:'support_email',owner_id:'OTHER',enabled})}),profileEnv);
+    assert.equal((await preferences('true')).status,400);
+    const optIn = await preferences(true);
+    assert.equal(optIn.status,200);
+    assert.equal((await payload(optIn)).profile.support_email,true);
+    assert.equal(received.owner_id,env.QUD_OWNER_ID);
+    assert.equal(received.enabled,true);
+    const optOut = await preferences(false);
+    assert.equal((await payload(optOut)).profile.support_email,false);
   } finally { globalThis.fetch=savedFetch; }
 }
 

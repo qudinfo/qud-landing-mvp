@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070b0e">
   <title>Обзор — QUD Capital Owner</title>
-  <link rel="stylesheet" href="./styles.css?v=71db1b6e2d51">
+  <link rel="stylesheet" href="./styles.css?v=fb9f356b636d">
   <link rel="stylesheet" href="./portfolio.css?v=20261123-neutral-returns">
 <link rel="stylesheet" href="./login-design.css?v=f22d2bc7098e">
 </head>
@@ -343,6 +343,12 @@
                   <span id="owner-name-status" role="status"></span>
                 </form>
               </div>
+              <form id="support-email-form" hidden>
+                <label><input type="checkbox" id="support-email-opt"> Получать на почту уведомления о новых сообщениях от QUD</label>
+                <small id="support-email-address"></small>
+                <button type="submit" class="button button-secondary" id="support-email-save" disabled>Сохранить</button>
+                <small role="status" id="support-email-feedback"></small>
+              </form>
             </section>
             <section class="settings-card">
               <h3 class="eyebrow">Состояние доступа</h3>
@@ -421,8 +427,8 @@
     </form>
   </dialog>
   <div class="toast" id="demo-toast" role="status" aria-live="polite" hidden><strong>Функция появится на следующем этапе</strong><span>Сейчас это только визуальный элемент MVP-каркаса.</span></div>
-  <script src="./profile.js?v=8" defer></script>
-  <script src="./app.js?v=895584a99939" defer></script>
+  <script src="./profile.js?v=7133fd4f5b34" defer></script>
+  <script src="./app.js?v=aa7980745fbc" defer></script>
   <script src="./login-language.js?v=1"></script>
   <script src="./session.js?v=b56c1a554602" defer></script>
   <script src="/portal/portfolio/mvp/app.js?v=27c19dd930ec" defer></script>
