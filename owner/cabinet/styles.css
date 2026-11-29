@@ -1100,3 +1100,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
 #support-email-save { align-self: center; }
 #support-email-feedback { grid-column: 1 / -1; color: var(--muted); font-size: 12px; }
 #support-email-feedback:empty { display: none; }
+
+@media (max-width: 350px) {
+  #support-email-form:not([hidden]) { column-gap: 4px; }
+  #support-email-save { min-width: 0; padding-inline: 5px; }
+}
