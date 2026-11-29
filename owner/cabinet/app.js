@@ -757,8 +757,20 @@
     identity.innerHTML = `<p class="eyebrow">Strategy ID</p><h2>${strategy.strategy_id}</h2><p>Подтверждённые показатели стратегии QUD</p>`;
     const trust = document.createElement('dl');
     trust.className = 'strategy-trust-summary';
+    const scoreMetric = createDetailMetric('Trust Score', formatTrustScore(strategy.trust_score), trustScoreHelp);
+    const latestPeriod = history.find(row => row.period_end === strategy.data_period_end);
+    if (latestPeriod && latestPeriod.trust_zone_snapshot === 'NO_TRADES') {
+      const rated = history.filter(row => Number.isFinite(row.trust_score_snapshot) &&
+        row.period_end < latestPeriod.period_end).sort((a, b) => b.period_end.localeCompare(a.period_end))[0];
+      if (rated && rated.trust_score_snapshot === strategy.trust_score && rated.trust_zone_snapshot === strategy.trust_zone) {
+        const date = document.createElement('small');
+        date.className = 'strategy-rating-date';
+        date.textContent = 'Оценка на ' + formatDate(rated.period_end);
+        scoreMetric.querySelector('dd').append(date);
+      }
+    }
     trust.append(
-      createDetailMetric('Trust Score', formatTrustScore(strategy.trust_score), trustScoreHelp),
+      scoreMetric,
       createDetailMetric('Trust Zone', strategy.trust_zone, trustZoneHelp(strategy))
     );
     header.append(identity, trust);
