@@ -731,15 +731,17 @@
       ownerPortfolio: ownerMode,
       startingBalance
     });
-    renderHistory(history);
+    renderHistory(history, slot);
   }
 
-  function renderHistory(history) {
+  function renderHistory(history, slot) {
     dom.historyContainer.replaceChildren();
     if (!history.length) {
       const empty = document.createElement('p');
       empty.className = 'history-empty';
-      empty.textContent = 'Завершённые недельные обновления пока отсутствуют.';
+      empty.textContent = slot.status === 'ACTIVE'
+        ? 'Ожидаем подтверждения первого периода.'
+        : 'Завершённые недельные обновления пока отсутствуют.';
       dom.historyContainer.append(empty);
       return;
     }
@@ -751,10 +753,16 @@
     thead.innerHTML = '<tr><th>Неделя</th><th>Открытие</th><th>Результат</th><th>P/L</th><th>Закрытие</th><th>Просадка</th><th>Статус</th></tr>';
     const tbody = document.createElement('tbody');
 
-    history.forEach((row) => {
+    history.forEach((row, index) => {
       const tr = document.createElement('tr');
+      const start = parseDate(row.period_start_utc);
+      const end = parseDate(row.period_end_utc);
+      const days = start && end ? (end - start) / 86400000 : null;
+      const firstPartial = index === 0 && days !== null && days >= 0 && days < 6 &&
+        formatDate(row.period_start_utc) === formatDate(slot.start_date_utc);
       const values = [
-        formatDate(row.period_end_utc),
+        firstPartial ? formatDate(row.period_start_utc) + ' – ' + formatDate(row.period_end_utc)
+          : formatDate(row.period_end_utc),
         formatMoney(row.opening_balance_usd),
         formatPercent(row.period_return_pct, true),
         formatSignedMoney(row.profit_loss_usd),
