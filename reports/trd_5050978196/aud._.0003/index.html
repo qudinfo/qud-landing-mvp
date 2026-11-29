@@ -29,7 +29,7 @@
     "plan": "TDA_BASIC",
     "display_name": "QUD TDA Basic",
     "type": "TRADER_REGULAR",
-    "generated_at": "2026-11-22",
+    "generated_at": "2026-11-29",
     "version": "BASIC_AUDIT_v1"
   },
   "trader": {
@@ -37,18 +37,18 @@
     "account_login": 756010900
   },
   "period": {
-    "start": "2026-11-16",
-    "end": "2026-11-20",
-    "current_period": "2026-11-16 — 2026-11-20"
+    "start": "2026-11-23",
+    "end": "2026-11-27",
+    "current_period": "2026-11-23 — 2026-11-27"
   },
   "score": {
-    "qud_tda_score": 95,
-    "weekly_quality_score": 94.5,
+    "qud_tda_score": 72,
+    "weekly_quality_score": 72,
     "history_trust_factor": 1,
-    "trust_zone": "QUD Elite",
+    "trust_zone": "QUD Room",
     "risk_mode": "low",
-    "trust_score_delta": 10.5,
-    "display_class": "good",
+    "trust_score_delta": -22.5,
+    "display_class": "warn",
     "zones": [
       {
         "from": 0,
@@ -213,10 +213,16 @@
         "label": "W24",
         "period": "2026-11-16 — 2026-11-20",
         "value": 94.5,
+        "source": "recalculated_from_raw"
+      },
+      {
+        "label": "W25",
+        "period": "2026-11-23 — 2026-11-27",
+        "value": 72,
         "source": "current_report_recalculated"
       }
     ],
-    "history_calculation_scope": "weekly_raw_recalculated_W1_W24",
+    "history_calculation_scope": "weekly_raw_recalculated_W1_W25",
     "unavailable_block_rule": "exclude_and_normalize_available_weights"
   },
   "trends": {
@@ -339,6 +345,11 @@
       {
         "period": "2026-11-16 — 2026-11-20",
         "value": 55.79,
+        "source": "cumulative_to_period_end"
+      },
+      {
+        "period": "2026-11-23 — 2026-11-27",
+        "value": 55.1,
         "source": "cumulative_to_period_end"
       }
     ],
@@ -486,6 +497,12 @@
         "value": 1.305419,
         "source": "cumulative_to_period_end",
         "status": "live"
+      },
+      {
+        "period": "2026-11-23 — 2026-11-27",
+        "value": 1.250559,
+        "source": "cumulative_to_period_end",
+        "status": "live"
       }
     ],
     "average_risk_pct": [
@@ -606,6 +623,11 @@
       },
       {
         "period": "2026-11-16 — 2026-11-20",
+        "value": 1.23,
+        "source": "cumulative_to_period_end"
+      },
+      {
+        "period": "2026-11-23 — 2026-11-27",
         "value": 1.23,
         "source": "cumulative_to_period_end"
       }
@@ -730,6 +752,11 @@
         "period": "2026-11-16 — 2026-11-20",
         "value": 98.95,
         "source": "cumulative_to_period_end"
+      },
+      {
+        "period": "2026-11-23 — 2026-11-27",
+        "value": 97.96,
+        "source": "cumulative_to_period_end"
       }
     ]
   },
@@ -743,8 +770,8 @@
     "main_leak": "Execution Leak",
     "scope": "cumulative_to_period_end",
     "history_start": "2026-06-04",
-    "history_end": "2026-11-20",
-    "sample_trades_count": 95,
+    "history_end": "2026-11-27",
+    "sample_trades_count": 98,
     "methodology_version": "BASIC_AUDIT_v1_LEAK_MAP_CUMULATIVE_v1",
     "items": [
       {
@@ -766,51 +793,51 @@
     ]
   },
   "risk": {
-    "avg_pct": 1.46,
-    "median_pct": 1.43,
-    "max_pct": 1.66,
-    "min_pct": 1.29,
-    "std_pct": 0.16,
+    "avg_pct": 1.13,
+    "median_pct": 1.4,
+    "max_pct": 1.46,
+    "min_pct": 0.54,
+    "std_pct": 0.52,
     "cv_value": 0.3,
     "cv": {
       "value": 0.3,
-      "marker_pct": 29.86,
+      "marker_pct": 30.11,
       "label": "RISK CV",
       "status": "stable",
       "min_label": "0.0",
       "mid_label": "0.5",
       "max_label": "1.0+",
       "scope": "cumulative_to_period_end",
-      "sample_trades_count": 94,
-      "source_average_risk_pct": 1.2328,
-      "source_std_risk_pct": 0.3681,
+      "sample_trades_count": 97,
+      "source_average_risk_pct": 1.2296,
+      "source_std_risk_pct": 0.3702,
       "methodology_version": "BASIC_AUDIT_v1_RISK_CV_CUMULATIVE_v1"
     },
-    "personal_risk_baseline_pct": 1.236,
-    "personal_risk_low_bound_pct": 0.618,
-    "personal_risk_high_bound_pct": 1.854,
-    "risk_reduced_count": 0,
-    "risk_normal_count": 5,
+    "personal_risk_baseline_pct": 1.2361,
+    "personal_risk_low_bound_pct": 0.6181,
+    "personal_risk_high_bound_pct": 1.8542,
+    "risk_reduced_count": 1,
+    "risk_normal_count": 2,
     "risk_expansion_count": 0,
     "risk_expansion_pct": 0,
-    "risk_drift_count": 0,
+    "risk_drift_count": -1,
     "drift": {
-      "count": 0,
-      "value": 0,
-      "status": "neutral",
+      "count": -1,
+      "value": -1,
+      "status": "reduced",
       "label": "Risk Drift"
     },
     "zone_items": [
       {
         "label": "Reduced Risk",
-        "count": 0,
-        "pct": 0,
+        "count": 1,
+        "pct": 33.33,
         "status": "reduced"
       },
       {
         "label": "Normal Risk",
-        "count": 5,
-        "pct": 100,
+        "count": 2,
+        "pct": 66.67,
         "status": "normal"
       },
       {
@@ -824,21 +851,21 @@
       "data_status": "live",
       "scope": "cumulative_to_period_end",
       "history_start": "2026-06-04",
-      "history_end": "2026-11-20",
-      "valid_risk_trades_count": 94,
-      "personal_risk_baseline_pct": 1.236,
-      "personal_risk_low_bound_pct": 0.618,
-      "personal_risk_high_bound_pct": 1.854,
-      "risk_reduced_count": 1,
-      "risk_normal_count": 89,
+      "history_end": "2026-11-27",
+      "valid_risk_trades_count": 97,
+      "personal_risk_baseline_pct": 1.2361,
+      "personal_risk_low_bound_pct": 0.6181,
+      "personal_risk_high_bound_pct": 1.8542,
+      "risk_reduced_count": 2,
+      "risk_normal_count": 91,
       "risk_expansion_count": 4,
-      "risk_expansion_pct": 4.26,
-      "risk_drift_count": 3,
-      "risk_drift_pct": 3.19,
+      "risk_expansion_pct": 4.12,
+      "risk_drift_count": 2,
+      "risk_drift_pct": 2.06,
       "drift": {
-        "count": 3,
-        "pct": 3.19,
-        "value": 3.19,
+        "count": 2,
+        "pct": 2.06,
+        "value": 2.06,
         "direction": "toward_expansion",
         "status": "expansion",
         "label": "Risk Drift"
@@ -846,20 +873,20 @@
       "zone_items": [
         {
           "label": "Reduced Risk",
-          "count": 1,
-          "pct": 1.06,
+          "count": 2,
+          "pct": 2.06,
           "status": "reduced"
         },
         {
           "label": "Normal Risk",
-          "count": 89,
-          "pct": 94.68,
+          "count": 91,
+          "pct": 93.81,
           "status": "normal"
         },
         {
           "label": "Risk Expansion",
           "count": 4,
-          "pct": 4.26,
+          "pct": 4.12,
           "status": "expansion"
         }
       ],
@@ -1523,47 +1550,68 @@
         "timestamp": "2026-11-20 09:51:30",
         "week": "W24",
         "status": "normal"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59489081371",
+        "risk_pct": 1.4032,
+        "timestamp": "2026-11-24 09:57:26",
+        "week": "W25",
+        "status": "normal"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59512717526",
+        "risk_pct": 1.4551,
+        "timestamp": "2026-11-25 09:51:46",
+        "week": "W25",
+        "status": "normal"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59540548810",
+        "risk_pct": 0.5372,
+        "timestamp": "2026-11-26 09:50:42",
+        "week": "W25",
+        "status": "reduced"
       }
     ],
     "trades_above_2pct": 0,
     "trades_above_3pct": 0,
-    "valid_risk_trades_count": 5,
+    "valid_risk_trades_count": 3,
     "data_status": "live",
     "scope": "cumulative_to_period_end",
     "history_start": "2026-06-04",
-    "history_end": "2026-11-20",
-    "risk_drift_pct": 3.19,
+    "history_end": "2026-11-27",
+    "risk_drift_pct": 2.06,
     "methodology_version": "BASIC_AUDIT_v1_RISK_ZONE_CUMULATIVE_v2"
   },
   "sl": {
     "trades_without_sl_at_open": 0,
-    "trades_with_sl_at_open": 5,
-    "sl_set_within_30s_count": 5,
+    "trades_with_sl_at_open": 3,
+    "sl_set_within_30s_count": 3,
     "sl_set_after_30s_count": 0,
     "closed_without_sl_count": 0,
     "avg_sl_install_delay_sec": 0,
     "max_sl_install_delay_sec": 0,
-    "unsafe_trades_count": 0,
-    "sl_safe_count": 5,
-    "sl_safe_pct": 100,
-    "sl_changed_count": 0,
+    "unsafe_trades_count": 1,
+    "sl_safe_count": 2,
+    "sl_safe_pct": 66.67,
+    "sl_changed_count": 1,
     "sl_removed_count": 0,
-    "risk_increase_after_sl_change_count": 0,
-    "personal_risk_baseline_pct": 1.4305,
-    "sl_risk_high_bound_pct": 2.1458,
+    "risk_increase_after_sl_change_count": 1,
+    "personal_risk_baseline_pct": 1.4032,
+    "sl_risk_high_bound_pct": 2.1048,
     "sl_risk_expansion_after_change_count": 0,
-    "max_risk_after_sl_change_pct": null,
-    "block_score": 100,
+    "max_risk_after_sl_change_pct": 0.96,
+    "block_score": 85,
     "main_issue": "SL discipline acceptable",
     "protection_segments": [
       {
         "label": "Protected",
-        "value": 5,
+        "value": 2,
         "status": "safe"
       },
       {
         "label": "Unsafe",
-        "value": 0,
+        "value": 1,
         "status": "danger"
       }
     ],
@@ -1571,13 +1619,13 @@
       "data_status": "live",
       "scope": "cumulative_to_period_end",
       "history_start": "2026-06-04",
-      "history_end": "2026-11-20",
-      "trades_total": 95,
+      "history_end": "2026-11-27",
+      "trades_total": 98,
       "no_sl_count": 0,
       "sl_removed_count": 0,
-      "sl_changed_count": 1,
-      "sl_safe_count": 94,
-      "sl_safe_pct": 98.95,
+      "sl_changed_count": 2,
+      "sl_safe_count": 96,
+      "sl_safe_pct": 97.96,
       "segments": [
         {
           "label": "No SL",
@@ -1593,14 +1641,14 @@
         },
         {
           "label": "SL Changed",
-          "value": 1,
-          "pct": 1.05,
+          "value": 2,
+          "pct": 2.04,
           "status": "changed"
         },
         {
           "label": "SL Safe",
-          "value": 94,
-          "pct": 98.95,
+          "value": 96,
+          "pct": 97.96,
           "status": "safe"
         }
       ],
@@ -1610,58 +1658,58 @@
   },
   "behavior": {
     "trade_after_loss_count": 2,
-    "risk_after_loss_avg_pct": 1.32,
-    "risk_after_win_avg_pct": 1.56,
-    "risk_after_1_loss_pct": 1.29,
-    "risk_after_2_losses_pct": null,
-    "risk_after_3_losses_pct": 1.35,
-    "max_risk_after_loss_streak_pct": 1.35,
-    "risk_increase_after_loss_count": 0,
-    "position_size_increased_after_loss_count": 0,
+    "risk_after_loss_avg_pct": 1.43,
+    "risk_after_win_avg_pct": 0.54,
+    "risk_after_1_loss_pct": 1.4,
+    "risk_after_2_losses_pct": 1.46,
+    "risk_after_3_losses_pct": null,
+    "max_risk_after_loss_streak_pct": 1.46,
+    "risk_increase_after_loss_count": 1,
+    "position_size_increased_after_loss_count": 1,
     "revenge_trading_signal_count": 0,
-    "avg_minutes_after_loss_to_next_trade": 3342.01,
-    "min_minutes_after_loss_to_next_trade": 1068.78,
+    "avg_minutes_after_loss_to_next_trade": 3553.31,
+    "min_minutes_after_loss_to_next_trade": 1395.78,
     "risk_after_loss_items": [
       {
         "label": "1 Loss",
-        "value": 1.29,
-        "status": "reduced"
+        "value": 1.4,
+        "status": "normal"
       },
       {
         "label": "2 Losses",
-        "value": null,
-        "status": "not_available"
+        "value": 1.46,
+        "status": "normal"
       },
       {
         "label": "3+ Losses",
-        "value": 1.35,
-        "status": "reduced"
+        "value": null,
+        "status": "not_available"
       }
     ],
     "post_loss_summary": {
-      "baseline_pct": 1.43,
-      "high_bound_pct": 2.15,
-      "avg_risk_pct": 1.32,
-      "risk_drift_pct": -0.24,
+      "baseline_pct": 1.4,
+      "high_bound_pct": 2.1,
+      "avg_risk_pct": 1.43,
+      "risk_drift_pct": 0.89,
       "expansion_count": 0,
       "expansion_pct": 0,
       "revenge_signal_count": 0,
-      "status": "reduced"
+      "status": "normal"
     }
   },
   "plan_fact": {
-    "trades_total": 95,
-    "trades_count": 94,
+    "trades_total": 98,
+    "trades_count": 97,
     "excluded_trades_count": 1,
-    "valid_sample_pct": 98.95,
+    "valid_sample_pct": 98.98,
     "planned_risk_avg_pct": 1.23,
-    "actual_loss_avg_pct": 0.95,
-    "deviation_avg_pct": -0.21,
-    "deviation_max_pct": 0.19,
+    "actual_loss_avg_pct": 0.96,
+    "deviation_avg_pct": -0.19,
+    "deviation_max_pct": 0.42,
     "deviation_avg_abs_pct": 0.21,
     "deviation_max_abs_pct": 1.23,
-    "negative_deviation_trades": 11,
-    "negative_deviation_trades_pct": 11.7,
+    "negative_deviation_trades": 12,
+    "negative_deviation_trades_pct": 12.37,
     "execution_leak_flag": true,
     "data_status": "live",
     "points": [
@@ -2604,51 +2652,81 @@
         "status": "within_plan",
         "week": "W24",
         "timestamp": "2026-11-20 09:51:30"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59489081371",
+        "planned": 1.4032,
+        "actual": 1.4032,
+        "within_plan": 1.4032,
+        "excess_loss": 0,
+        "status": "within_plan",
+        "week": "W25",
+        "timestamp": "2026-11-24 09:57:26"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59512717526",
+        "planned": 1.4551,
+        "actual": 0,
+        "within_plan": 0,
+        "excess_loss": 0,
+        "status": "within_plan",
+        "week": "W25",
+        "timestamp": "2026-11-25 09:51:46"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59540548810",
+        "planned": 0.5372,
+        "actual": 0.9586,
+        "within_plan": 0.5372,
+        "excess_loss": 0.4214,
+        "status": "excess",
+        "week": "W25",
+        "timestamp": "2026-11-26 09:50:42"
       }
     ],
     "scope": "cumulative_to_period_end",
     "period_start": "2026-06-04",
-    "period_end": "2026-11-20",
-    "eligible_loss_trades_count": 41,
+    "period_end": "2026-11-27",
+    "eligible_loss_trades_count": 43,
     "excluded_loss_trades_count": 1,
     "methodology_version": "BASIC_AUDIT_v1_PLAN_FACT_CUMULATIVE_v1"
   },
   "findings": {
     "items": [
       {
-        "text": "Максимальный плановый риск сделки за неделю составил 1,66% счёта.",
-        "severity": "medium",
-        "display_class": "warn",
-        "source_block": "Block A",
-        "metric": "weekly_max_planned_risk"
-      },
-      {
-        "text": "За неделю плановый риск менялся в диапазоне 1,29–1,66% счёта.",
-        "severity": "medium",
-        "display_class": "warn",
-        "source_block": "Block A",
-        "metric": "risk_change_after_loss"
-      },
-      {
-        "text": "За неделю закрыто сделок: 5; прибыльных — 3, убыточных — 2. Результат -104,40 USD; Win Rate 60,0%, Profit Factor 0,71.",
+        "text": "За неделю закрыты 3 сделки: 1 прибыльная и 2 убыточные. Итог −177,87 USD. Trust Score снизился с 94,5 до 72.",
         "severity": "high",
         "display_class": "danger",
         "source_block": "Block E",
         "metric": "weekly_performance"
       },
       {
-        "text": "Во всех 5 сделках недели Stop Loss был установлен при открытии; удалений и изменений SL не зафиксировано. За всю историю SL Safe = 98,95% (94/95 сделок).",
+        "text": "Во всех 3 сделках стоп-лосс был установлен при открытии. Удалений стоп-лосса за неделю не зафиксировано.",
         "severity": "positive",
         "display_class": "good",
         "source_block": "Block B",
         "metric": "weekly_sl_discipline"
       },
       {
-        "text": "Наибольшая просадка, видимая в событиях сделок, пришлась на 20.11.2026 и составила 1,66%. Итог этого дня: -195,60 USD.",
-        "severity": "medium",
+        "text": "Наибольшая просадка по данным событий сделок составила 1,40% 24 ноября. Итог дня −162,14 USD.",
+        "severity": "neutral",
         "display_class": "warn",
         "source_block": "Block A",
         "metric": "daily_drawdown_peak"
+      },
+      {
+        "text": "После убытка 24 ноября объём следующего входа вырос с 1,20 до 1,21 лота. После второго убытка подряд риск на входе 25 ноября вырос с 1,40% до 1,46% счёта.",
+        "severity": "high",
+        "display_class": "danger",
+        "source_block": "Block C",
+        "metric": "post_loss_behavior"
+      },
+      {
+        "text": "В сделке 26 ноября после изменения стоп-лосса риск вырос с 61,71 до 110,11 USD. Фактический убыток составил 110,11 USD — на 48,40 USD больше первоначального плана.",
+        "severity": "high",
+        "display_class": "danger",
+        "source_block": "Block B",
+        "metric": "weekly_sl_discipline"
       }
     ],
     "review_notice": null
@@ -2663,17 +2741,17 @@
     "minimum_sample_valid": true
   },
   "basic_stats": {
-    "average_win": 86,
-    "average_loss": 181.2,
-    "win_ratio": 60,
-    "profit_factor": 0.711921,
-    "number_of_days": 4,
-    "total_trades_taken": 5,
-    "total_lots_used": 6,
-    "biggest_win": 129.6,
-    "biggest_loss": 195.6,
-    "net_profit": -104.4,
-    "win_ratio_pct": 60
+    "average_win": 94.38,
+    "average_loss": 136.13,
+    "win_ratio": 33.33,
+    "profit_factor": 0.346667,
+    "number_of_days": 3,
+    "total_trades_taken": 3,
+    "total_lots_used": 3.63,
+    "biggest_win": 94.38,
+    "biggest_loss": 162.14,
+    "net_profit": -177.87,
+    "win_ratio_pct": 33.33
   },
   "account": {
     "balance_equity_curve": [],
@@ -3152,6 +3230,21 @@
         "timestamp": "2026-11-20 10:46:36",
         "position_ticket": "59438342291",
         "balance": 11554.76
+      },
+      {
+        "timestamp": "2026-11-24 10:35:59",
+        "position_ticket": "59489081371",
+        "balance": 11392.62
+      },
+      {
+        "timestamp": "2026-11-25 11:27:17",
+        "position_ticket": "59512717526",
+        "balance": 11487
+      },
+      {
+        "timestamp": "2026-11-26 10:00:33",
+        "position_ticket": "59540548810",
+        "balance": 11376.89
       }
     ],
     "equity_series": [
@@ -3784,81 +3877,95 @@
         "min_equity": 11554.76,
         "max_equity": 11745.56,
         "source_count": 5
+      },
+      {
+        "timestamp": "2026-11-24 10:35:59",
+        "equity": 11392.62,
+        "min_equity": 11392.62,
+        "max_equity": 11551.13,
+        "source_count": 4
+      },
+      {
+        "timestamp": "2026-11-25 11:27:17",
+        "equity": 11487,
+        "min_equity": 11330.91,
+        "max_equity": 11489.42,
+        "source_count": 4
+      },
+      {
+        "timestamp": "2026-11-26 10:00:33",
+        "equity": 11376.89,
+        "min_equity": 11376.89,
+        "max_equity": 11483.37,
+        "source_count": 5
+      },
+      {
+        "timestamp": "2026-11-27 23:59:59",
+        "equity": 11376.89,
+        "min_equity": 11376.89,
+        "max_equity": 11376.89,
+        "source_count": 1
       }
     ],
     "equity_sampling": {
       "method": "time_weighted_average",
       "window_minutes": 2880,
-      "raw_points_count": 9391,
-      "rendered_points_count": 90
+      "raw_points_count": 9410,
+      "rendered_points_count": 94
     }
   },
   "direction": {
-    "long_trades_count": 3,
-    "long_profit": -64.8,
-    "long_win_rate": 66.67,
-    "short_trades_count": 2,
-    "short_profit": -39.6,
-    "short_win_rate": 50,
+    "long_trades_count": 0,
+    "long_profit": 0,
+    "long_win_rate": null,
+    "short_trades_count": 3,
+    "short_profit": -177.87,
+    "short_win_rate": 33.33,
     "imbalance_flag": false
   },
   "profitability": {
-    "wins_count": 3,
+    "wins_count": 1,
     "losses_count": 2,
     "breakeven_count": 0,
-    "wins_pct": 60,
-    "losses_pct": 40,
+    "wins_pct": 33.33,
+    "losses_pct": 66.67,
     "be_pct": 0
   },
   "duration": {
     "pnl_by_trade_duration": [
       {
-        "trade_id": "aud_00003_756010900_59367182812",
+        "trade_id": "aud_00003_756010900_59489081371",
         "symbol": "GBPUSD",
-        "duration_min": 317.08,
-        "profit_money": 1.2,
-        "result_type": "win"
-      },
-      {
-        "trade_id": "aud_00003_756010900_59374219090",
-        "symbol": "EURUSD",
-        "duration_min": 28.88,
-        "profit_money": -166.8,
+        "duration_min": 38.55,
+        "profit_money": -162.14,
         "result_type": "loss"
       },
       {
-        "trade_id": "aud_00003_756010900_59390919171",
+        "trade_id": "aud_00003_756010900_59512717526",
         "symbol": "GBPUSD",
-        "duration_min": 32.42,
-        "profit_money": 127.2,
+        "duration_min": 95.52,
+        "profit_money": 94.38,
         "result_type": "win"
       },
       {
-        "trade_id": "aud_00003_756010900_59414283799",
+        "trade_id": "aud_00003_756010900_59540548810",
         "symbol": "GBPUSD",
-        "duration_min": 72.08,
-        "profit_money": 129.6,
-        "result_type": "win"
-      },
-      {
-        "trade_id": "aud_00003_756010900_59438342291",
-        "symbol": "GBPUSD",
-        "duration_min": 55.1,
-        "profit_money": -195.6,
+        "duration_min": 9.85,
+        "profit_money": -110.11,
         "result_type": "loss"
       }
     ],
     "items": [
       {
         "name": "Winning Trades",
-        "duration_min": 140.53,
-        "deviation_pct": 38.98,
+        "duration_min": 95.52,
+        "deviation_pct": 99.11,
         "status": "positive"
       },
       {
         "name": "Losing Trades",
-        "duration_min": 41.99,
-        "deviation_pct": -58.47,
+        "duration_min": 24.2,
+        "deviation_pct": -49.55,
         "status": "negative"
       }
     ],
@@ -3866,53 +3973,53 @@
       "grouping_method": "equal_frequency_nearest_rank",
       "scope": "cumulative_to_period_end",
       "history_start": "2026-06-05",
-      "history_end": "2026-11-20",
+      "history_end": "2026-11-27",
       "target_trades_per_group": 5,
       "max_groups": 5,
       "ties_preserved": true,
       "quartile_method": "inclusive",
       "duration_unit": "minutes",
       "pnl_unit": "account_currency",
-      "total_trades": 95,
-      "baseline_win_rate_pct": 55.79,
+      "total_trades": 98,
+      "baseline_win_rate_pct": 55.1,
       "groups_count": 5,
       "groups": [
         {
           "group_index": 1,
           "duration_min": 8.33,
           "duration_max": 33.53,
-          "duration_avg": 22.73,
-          "sample_size": 19,
+          "duration_avg": 22.08,
+          "sample_size": 20,
           "pnl_min": -176.4,
-          "pnl_q1": 28.35,
-          "pnl_median": 119.9,
-          "pnl_q3": 131.8,
+          "pnl_q1": -53.03,
+          "pnl_median": 119.35,
+          "pnl_q3": 129.5,
           "pnl_max": 176.4,
-          "pnl_total": 1230.55,
-          "pnl_avg": 64.77,
+          "pnl_total": 1120.44,
+          "pnl_avg": 56.02,
           "wins_count": 14,
-          "losses_count": 5,
+          "losses_count": 6,
           "breakeven_count": 0,
-          "win_rate_pct": 73.68,
+          "win_rate_pct": 70,
           "sample_status": "valid"
         },
         {
           "group_index": 2,
           "duration_min": 33.9,
           "duration_max": 50.13,
-          "duration_avg": 42.09,
-          "sample_size": 19,
-          "pnl_min": -145.2,
-          "pnl_q1": -93.68,
-          "pnl_median": -1.1,
-          "pnl_q3": 100.9,
+          "duration_avg": 41.91,
+          "sample_size": 20,
+          "pnl_min": -162.14,
+          "pnl_q1": -109.43,
+          "pnl_median": -13.05,
+          "pnl_q3": 98.85,
           "pnl_max": 157.2,
-          "pnl_total": 13.33,
-          "pnl_avg": 0.7,
+          "pnl_total": -148.81,
+          "pnl_avg": -7.44,
           "wins_count": 9,
-          "losses_count": 10,
+          "losses_count": 11,
           "breakeven_count": 0,
-          "win_rate_pct": 47.37,
+          "win_rate_pct": 45,
           "sample_status": "valid"
         },
         {
@@ -3938,19 +4045,19 @@
           "group_index": 4,
           "duration_min": 73.78,
           "duration_max": 151.78,
-          "duration_avg": 104.68,
-          "sample_size": 19,
+          "duration_avg": 104.22,
+          "sample_size": 20,
           "pnl_min": -126.5,
-          "pnl_q1": -27.81,
-          "pnl_median": 106.8,
-          "pnl_q3": 124.35,
+          "pnl_q1": -23.5,
+          "pnl_median": 100.59,
+          "pnl_q3": 122.18,
           "pnl_max": 170.4,
-          "pnl_total": 949.18,
-          "pnl_avg": 49.96,
-          "wins_count": 13,
+          "pnl_total": 1043.56,
+          "pnl_avg": 52.18,
+          "wins_count": 14,
           "losses_count": 6,
           "breakeven_count": 0,
-          "win_rate_pct": 68.42,
+          "win_rate_pct": 70,
           "sample_status": "valid"
         },
         {
@@ -3979,46 +4086,27 @@
   "instrument": {
     "profit_analysis": [
       {
-        "symbol": "EURUSD",
-        "trades_count": 1,
-        "profit_money": -166.8
-      },
-      {
         "symbol": "GBPUSD",
-        "trades_count": 4,
-        "profit_money": 62.4
+        "trades_count": 3,
+        "profit_money": -177.87
       }
     ],
     "volume_analysis": [
       {
-        "symbol": "EURUSD",
-        "trades_count": 1,
-        "volume": 1.2
-      },
-      {
         "symbol": "GBPUSD",
-        "trades_count": 4,
-        "volume": 4.8
+        "trades_count": 3,
+        "volume": 3.63
       }
     ],
     "items": [
       {
-        "symbol": "EURUSD",
-        "trades_count": 1,
-        "profit_money": -166.8,
-        "volume": 1.2,
-        "profit_share_pct": 159.77,
-        "volume_share_pct": 20,
-        "status": "negative"
-      },
-      {
         "symbol": "GBPUSD",
-        "trades_count": 4,
-        "profit_money": 62.4,
-        "volume": 4.8,
-        "profit_share_pct": -59.77,
-        "volume_share_pct": 80,
-        "status": "positive"
+        "trades_count": 3,
+        "profit_money": -177.87,
+        "volume": 3.63,
+        "profit_share_pct": 100,
+        "volume_share_pct": 100,
+        "status": "negative"
       }
     ]
   },
@@ -4026,39 +4114,39 @@
     "data_status": "live",
     "scope": "cumulative_to_period_end",
     "period_start": "2026-06-05",
-    "period_end": "2026-11-20",
+    "period_end": "2026-11-27",
     "groups": [
       {
         "symbol": "EURUSD",
         "trades": 27,
         "wins": 10,
         "volume": 21.6,
-        "win_contribution_pct": 18.87,
-        "load_volume_pct": 22.81
+        "win_contribution_pct": 18.52,
+        "load_volume_pct": 21.97
       },
       {
         "symbol": "GBPUSD",
-        "trades": 56,
-        "wins": 37,
-        "volume": 61.1,
-        "win_contribution_pct": 69.81,
-        "load_volume_pct": 64.52
+        "trades": 59,
+        "wins": 38,
+        "volume": 64.73,
+        "win_contribution_pct": 70.37,
+        "load_volume_pct": 65.83
       },
       {
         "symbol": "USDCAD",
         "trades": 9,
         "wins": 5,
         "volume": 9,
-        "win_contribution_pct": 9.43,
-        "load_volume_pct": 9.5
+        "win_contribution_pct": 9.26,
+        "load_volume_pct": 9.15
       },
       {
         "symbol": "USDJPY",
         "trades": 3,
         "wins": 1,
         "volume": 3,
-        "win_contribution_pct": 1.89,
-        "load_volume_pct": 3.17
+        "win_contribution_pct": 1.85,
+        "load_volume_pct": 3.05
       }
     ]
   },
@@ -4068,8 +4156,8 @@
     "items": [
       {
         "name": "Direction Balance",
-        "marker_pct": 53.68,
-        "display_value": "44 / 51",
+        "marker_pct": 55.1,
+        "display_value": "44 / 54",
         "status": "neutral",
         "label_left": "Long",
         "label_right": "Short",
@@ -4077,33 +4165,33 @@
           {
             "label": "Long",
             "value": 44,
-            "pct": 46.32
+            "pct": 44.9
           },
           {
             "label": "Short",
-            "value": 51,
-            "pct": 53.68
+            "value": 54,
+            "pct": 55.1
           }
         ]
       },
       {
         "name": "Profitability",
-        "marker_pct": 55.79,
-        "display_value": "55.79%",
+        "marker_pct": 55.1,
+        "display_value": "55.1%",
         "status": "live",
         "label_left": "Losses",
         "label_right": "Wins",
         "segments": [
           {
             "label": "Wins",
-            "value": 53,
-            "pct": 55.79,
+            "value": 54,
+            "pct": 55.1,
             "status": "positive"
           },
           {
             "label": "Losses",
-            "value": 42,
-            "pct": 44.21,
+            "value": 44,
+            "pct": 44.9,
             "status": "negative"
           },
           {
@@ -4116,70 +4204,70 @@
       },
       {
         "name": "Risk Expansion",
-        "marker_pct": 4.26,
-        "display_value": "4.26%",
+        "marker_pct": 4.12,
+        "display_value": "4.12%",
         "status": "expansion",
         "label_left": "Reduced",
         "label_right": "Expanded",
         "segments": [
           {
             "label": "Reduced Risk",
-            "count": 1,
-            "pct": 1.06,
+            "count": 2,
+            "pct": 2.06,
             "status": "reduced"
           },
           {
             "label": "Normal Risk",
-            "count": 89,
-            "pct": 94.68,
+            "count": 91,
+            "pct": 93.81,
             "status": "normal"
           },
           {
             "label": "Risk Expansion",
             "count": 4,
-            "pct": 4.26,
+            "pct": 4.12,
             "status": "expansion"
           }
         ]
       }
     ],
     "history_start": "2026-06-05",
-    "history_end": "2026-11-20",
-    "sample_trades_count": 95,
-    "short_cover_ratio": 1.148406,
+    "history_end": "2026-11-27",
+    "sample_trades_count": 98,
+    "short_cover_ratio": 1.072051,
     "short_cover_status": "live",
-    "short_win_rate_pct": 52.94,
-    "profit_factor": 1.305419,
+    "short_win_rate_pct": 51.85,
+    "profit_factor": 1.250559,
     "profit_factor_status": "live",
-    "total_win_rate_pct": 55.79,
+    "total_win_rate_pct": 55.1,
     "long_cover_ratio": 1.519245,
     "long_cover_status": "live",
     "long_win_rate_pct": 59.09,
     "methodology_version": "BASIC_AUDIT_v1_COVER_CUMULATIVE_v1"
   },
   "comparison": {
-    "previous_period": "2026-11-09 — 2026-11-13",
-    "current_period": "2026-11-16 — 2026-11-20",
+    "previous_period": "2026-11-16 — 2026-11-20",
+    "current_period": "2026-11-23 — 2026-11-27",
     "items": [
       {
         "metric": "QUD TDA Score",
-        "previous": 84,
-        "current": 94.5,
-        "change": 10.5,
-        "status": "improved"
+        "previous": 94.5,
+        "current": 72,
+        "change": -22.5,
+        "status": "worse"
       },
       {
         "metric": "Risk CV",
-        "previous": 0.268323008,
-        "current": 0.1063321875,
-        "change": -0.1619908205,
-        "status": "improved"
+        "previous": 0.1063321875,
+        "current": 0.4555626459,
+        "change": 0.3492304584,
+        "status": "worse"
       },
       {
         "metric": "Avg Risk After Loss",
-        "previous": 1.1778412804,
-        "current": 1.32145,
-        "change": 0.1436087196,
+        "previous": 1.32145,
+        "current": 1.42915,
+        "change": 0.1077,
         "status": "worse"
       },
       {
@@ -4191,17 +4279,17 @@
       },
       {
         "metric": "Plan vs Fact Deviation",
-        "previous": -0.4313662804,
-        "current": 0,
-        "change": 0.4313662804,
+        "previous": 0,
+        "current": 0.2107,
+        "change": 0.2107,
         "status": "worse"
       },
       {
         "metric": "Main Leak",
         "previous": "Performance Leak",
-        "current": "Performance Leak",
-        "change": "unchanged",
-        "status": "unchanged"
+        "current": "SL Leak",
+        "change": "changed",
+        "status": "changed"
       }
     ],
     "score_history": [
@@ -4323,6 +4411,11 @@
       {
         "period": "2026-11-16 — 2026-11-20",
         "value": 94.5,
+        "source": "recalculated_from_raw"
+      },
+      {
+        "period": "2026-11-23 — 2026-11-27",
+        "value": 72,
         "source": "current_report_recalculated"
       }
     ]
@@ -5598,7 +5691,7 @@ function initStrategyInterest(){
     demoBadge=referenceBadge.cloneNode(true);
     demoBadge.id='strategyDemoBadge';
     demoBadge.className='badge neutral';
-    demoBadge.textContent='3 DEMO';
+    demoBadge.textContent='5 DEMO';
     demoBadge.style.position='absolute';
     demoBadge.style.margin='0';
     demoBadge.style.zIndex='20';
@@ -5761,10 +5854,10 @@ initHelp();
 </nav>
 <section class="qd-popover qd-ai-popover" id="qd-panel-ai" role="dialog" aria-modal="false" aria-labelledby="qd-title-ai" tabindex="-1" hidden>
   <header class="qd-ai-head"><h2 id="qd-title-ai">AI Assistant</h2><button type="button" class="qd-close" aria-label="Закрыть AI Assistant">×</button><p class="qd-description">Patterns · обзор торговых закономерностей.</p><button type="button" class="qd-local-open">Открыть Patterns</button></header>
-  <div class="qd-pattern-content"><section class="pt-panel" lang="ru" aria-label="AI Patterns за август — октябрь 2026"><div class="pt-scroll"><p class="pt-intro">1 августа — 30 октября 2026 · 54 закрытые сделки</p>
-<article class="pt-item"><h3>После серии прибылей риск чаще снижался</h3><p>После двух прибыльных закрытий подряд следующий вход открывался с меньшим денежным риском в <strong>6 из 7</strong> пригодных эпизодов. Увеличение встретилось один раз. Эпизоды пришлись на семь разных торговых дней.</p></article>
-<article class="pt-item"><h3>Повторные входы приносили смешанный результат</h3><p>В течение 24 часов после прибыльного закрытия трейдер <strong>12 раз</strong> снова входил в тот же инструмент и направление. Семь повторных входов завершились прибылью, пять — убытком; их суммарный результат <strong>+289,80 USD</strong>. Повторение сценария подтверждено, но закономерности убытка при таком входе данные не показывают.</p></article>
-<article class="pt-item"><h3>Большая часть прибыли компенсировалась убытками</h3><p>28 прибыльных сделок принесли <strong>3 042,29 USD</strong>, а 26 убыточных забрали <strong>2 662,94 USD</strong>. Средняя прибыль (<strong>108,65 USD</strong>) лишь немного превышала средний убыток (<strong>102,42 USD</strong>). Убытки компенсировали <strong>87,53%</strong> прибыли; чистый результат — <strong>+379,35 USD</strong>.</p></article>
+  <div class="qd-pattern-content"><section class="pt-panel" lang="ru" aria-label="AI Patterns за ноябрь 2026"><div class="pt-scroll"><p class="pt-intro">Ноябрь 2026 · 16 закрытых сделок по 27 ноября. Для сравнения — 19 сделок октября.</p>
+<article class="pt-item"><h3>Среднего выигрыша перестало хватать для покрытия среднего убытка.</h3><p>В октябре средняя прибыльная сделка приносила <strong>120,02 USD</strong>, а убыточная стоила <strong>69,56 USD</strong>. В ноябре соотношение развернулось: <strong>72,70 USD</strong> прибыли против <strong>110,10 USD</strong> убытка. Результат в расчёте на одну сделку снизился с <strong>+30,22 до −30,13 USD</strong>. За обе недели ноября, завершившиеся 20 и 27 числа, средний убыток превышал среднюю прибыль.</p></article>
+<article class="pt-item"><h3>Четыре убытка перекрыли все семь выигрышей ноября.</h3><p>Сделки 12, 17, 20 и 24 ноября закрылись с потерей ровно первоначального риска — суммарно <strong>−684,14 USD</strong>. Все семь прибыльных сделок месяца вместе принесли <strong>+508,89 USD</strong>. В более широком сравнении потеря достигала хотя бы 90% первоначального риска в <strong>6 из 9</strong> ноябрьских убытков против <strong>2 из 8</strong> октябрьских с достоверным риском. Даже без крупнейшего убытка ноября (−195,60 USD) итог месяца остался бы отрицательным: <strong>−286,42 USD</strong>.</p></article>
+<article class="pt-item"><h3>Что это означает на дистанции.</h3><p>При ноябрьских размерах выигрыша и убытка для безубыточности требуется <strong>60,2% прибыльных сделок</strong>. В ноябре их было <strong>43,8%</strong>, в октябре — <strong>52,6%</strong>. Даже возврат к октябрьской частоте выигрышей при сохранении ноябрьских сумм дал бы в среднем <strong>−13,89 USD на сделку</strong>. Главный риск для результата — повторение сочетания, при котором убыток часто достигает полного планового риска, а средний выигрыш покрывает лишь две трети среднего убытка.</p></article>
 <p class="pt-note">Аналитические данные обновляются ежемесячно.</p></div></section></div>
 </section>
 <section class="qd-popover" id="qd-panel-map" role="dialog" aria-modal="false" aria-labelledby="qd-title-map" tabindex="-1" hidden><h2 id="qd-title-map">Trader Map</h2><button type="button" class="qd-close" aria-label="Закрыть Trader Map">×</button><p class="qd-description">Дорожная карта развития стратегии в системе QUD.</p><button type="button" class="qd-open" disabled>Открыть страницу ↗</button><small class="qd-pending">Ссылка пока не добавлена</small><small class="qud-document-state" id="qud-doc-state-map" hidden></small></section>
