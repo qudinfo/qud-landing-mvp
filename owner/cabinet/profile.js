@@ -88,38 +88,54 @@
   const noticeForm = el('support-email-form');
   const noticeOpt = el('support-email-opt');
   const noticeSave = el('support-email-save');
+  const noticeEdit = el('support-email-edit');
+  const noticeFeedback = el('support-email-feedback');
   let savingNotice = false;
+  let editingNotice = false;
+
   function renderNotice() {
     noticeForm.hidden = !profile || !owner;
-    noticeOpt.checked = profile?.support_email === true;
+    if (!editingNotice) noticeOpt.checked = profile?.support_email === true;
     noticeOpt.disabled = savingNotice || !profile?.email_verified;
-    noticeSave.disabled = true;
-    el('support-email-address').textContent = profile?.email_verified
-      ? maskedEmail(profile.email) : 'Для уведомлений подтвердите почту.';
+    noticeEdit.hidden = editingNotice || !profile?.email_verified;
+    noticeSave.hidden = !editingNotice;
+    noticeSave.disabled = savingNotice;
+    if (profile && !profile.email_verified) noticeFeedback.textContent = 'Для уведомлений подтвердите почту.';
   }
-  noticeOpt.onchange = () => {
-    noticeSave.disabled = noticeOpt.checked === (profile?.support_email === true);
-    el('support-email-feedback').textContent = '';
+
+  function editNotice() {
+    editingNotice = true;
+    noticeFeedback.textContent = '';
+    renderNotice();
+  }
+  noticeEdit.onclick = () => {
+    editNotice();
+    noticeOpt.focus();
   };
+  noticeOpt.onchange = editNotice;
   noticeForm.onsubmit = async event => {
     event.preventDefault();
-    if (savingNotice || !owner || !profile?.email_verified || noticeSave.disabled) return;
+    if (!editingNotice || savingNotice || !owner || !profile?.email_verified) return;
     const token = generation;
     const enabled = noticeOpt.checked;
-    savingNotice = noticeOpt.disabled = noticeSave.disabled = true;
+    savingNotice = true;
+    noticeFeedback.textContent = '';
+    renderNotice();
     try {
-      const result = await request('POST', {mode:'support_email', enabled});
-      if (token !== generation) return;
-      profile.support_email = result.support_email;
-      if (result.support_email !== enabled) throw Error();
-      el('support-email-feedback').textContent = enabled ? 'Уведомления включены.' : 'Уведомления выключены.';
+      if (enabled !== (profile.support_email === true)) {
+        const result = await request('POST', {mode:'support_email', enabled});
+        if (token !== generation) return;
+        if (result.support_email !== enabled) throw Error();
+        profile.support_email = enabled;
+      }
+      editingNotice = false;
     } catch {
-      if (token === generation) el('support-email-feedback').textContent = 'Не удалось подтвердить сохранение. Попробуйте ещё раз.';
+      if (token === generation) noticeFeedback.textContent = 'Не удалось сохранить. Попробуйте ещё раз.';
     } finally {
       if (token === generation) {
         savingNotice = false;
-        noticeOpt.disabled = false;
-        noticeSave.disabled = noticeOpt.checked === profile.support_email;
+        renderNotice();
+        if (!editingNotice) noticeEdit.focus();
       }
     }
   };
@@ -248,7 +264,8 @@
     editing = false;
     profile = null;
     savingNotice = false;
-    el('support-email-feedback').textContent = '';
+    editingNotice = false;
+    noticeFeedback.textContent = '';
     renderNotice();
     busy = false;
     save.disabled = skip.disabled = input.disabled = false;

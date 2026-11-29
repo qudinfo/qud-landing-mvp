@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070b0e">
   <title>Обзор — QUD Capital Owner</title>
-  <link rel="stylesheet" href="./styles.css?v=fb9f356b636d">
+  <link rel="stylesheet" href="./styles.css?v=593150f933f5">
   <link rel="stylesheet" href="./portfolio.css?v=20261123-neutral-returns">
 <link rel="stylesheet" href="./login-design.css?v=f22d2bc7098e">
 </head>
@@ -344,9 +344,12 @@
                 </form>
               </div>
               <form id="support-email-form" hidden>
-                <label><input type="checkbox" id="support-email-opt"> Получать на почту уведомления о новых сообщениях от QUD</label>
-                <small id="support-email-address"></small>
-                <button type="submit" class="button button-secondary" id="support-email-save" disabled>Сохранить</button>
+                <label for="support-email-opt">
+                  <input type="checkbox" id="support-email-opt">
+                  <span>Получать письма о новых<br>сообщениях от QUD</span>
+                </label>
+                <button type="button" id="support-email-edit" aria-label="Изменить настройку уведомлений" title="Изменить"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></svg></button>
+                <button type="submit" id="support-email-save" hidden>Сохранить</button>
                 <small role="status" id="support-email-feedback"></small>
               </form>
             </section>
@@ -427,7 +430,7 @@
     </form>
   </dialog>
   <div class="toast" id="demo-toast" role="status" aria-live="polite" hidden><strong>Функция появится на следующем этапе</strong><span>Сейчас это только визуальный элемент MVP-каркаса.</span></div>
-  <script src="./profile.js?v=7133fd4f5b34" defer></script>
+  <script src="./profile.js?v=12b06e09608e" defer></script>
   <script src="./app.js?v=aa7980745fbc" defer></script>
   <script src="./login-language.js?v=1"></script>
   <script src="./session.js?v=b56c1a554602" defer></script>
