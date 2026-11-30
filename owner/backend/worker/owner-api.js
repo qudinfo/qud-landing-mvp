@@ -218,7 +218,7 @@ async function handleOwnerProfile(request, env, session) {
     throw apiError('INVALID_UPSTREAM_RESPONSE', 502);
   }
   return jsonResponse({ok: true, profile: {name: p.name, chosen: p.chosen, email: p.email,
-    email_verified: p.email_verified, key_issued: p.key_issued, support_email: p.support_email === true}});
+    access_active: p.access_active === true, access_type: p.access_type, tariff: p.tariff, period_start: p.period_start, period_end: p.period_end, email_verified: p.email_verified, key_issued: p.key_issued, support_email: p.support_email === true}});
 }
 
 async function postProfileAction(env, action) {

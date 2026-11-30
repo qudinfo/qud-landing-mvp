@@ -1,4 +1,4 @@
-const QUD_OWNER_PROFILE_DEFAULT_SHEET = ''; // Set privately at deployment or use the script property.
+const QUD_OWNER_PROFILE_DEFAULT_SHEET = '1UF3oZAUeW-bnwHTy5gWE1qn2d-mjmq8pH0cBUemTNqM'; // Set privately at deployment or use the script property.
 // The spreadsheet ID is configured only in the deployed Apps Script project.
 function doPost(e) {
   try {
@@ -102,7 +102,7 @@ function qudOwnerProfileRow_(sheet, body) {
       chosen = true;
     }
   }
-  return {name: currentName, chosen: chosen, support_email: notices, email: String(values[email] || ''),
+  return {...qudAccessPeriod_(sheet.getParent(), body.owner_id, values[headers.indexOf('Статус доступа')]), name: currentName, chosen: chosen, support_email: notices, email: String(values[email] || ''),
     email_verified: Boolean(values[verified]), key_issued: String(values[issued] instanceof Date ? values[issued].toISOString() : values[issued] || '')};
 }
 
@@ -198,4 +198,24 @@ function qudCommunityCount_(sheet) {
     if (/^QUD-[a-f0-9]{32}$/.test(id) && status === 'Активен' && verified && issued) active.add(id);
   });
   return active.size;
+}
+
+function qudAccessPeriod_(book, owner, status) {
+  const periods = book.getSheetByName('Периоды доступа');
+  if (!periods || periods.getLastRow() < 2)
+    return {owner_enabled:status === 'Активен',access_active:false,access_type:'',period_start:'',period_end:'',tariff:''};
+  const zone = book.getSpreadsheetTimeZone();
+  const day = value => value instanceof Date ? Utilities.formatDate(value, zone, 'yyyy-MM-dd')
+    : typeof value === 'number' ? new Date((value - 25569) * 86400000).toISOString().slice(0, 10) : '';
+  const today = day(new Date());
+  const rows = periods && periods.getLastRow() > 1
+    ? periods.getDataRange().getValues().slice(1).filter(row => row[0] === owner)
+      .map(row => ({type:row[1], start:day(row[2]), end:day(row[3]), tariff:row[5]}))
+      .filter(row => row.start && row.end && row.start <= row.end).sort((a,b)=>a.start.localeCompare(b.start)) : [];
+  const active = rows.filter(row => row.start <= today && today <= row.end);
+  const shown = active[0] || rows.find(row=>row.start > today) || rows[rows.length-1];
+  const type = shown?.type === 'Акция QUD' ? 'Гостевой' : shown?.type === 'Стандартный' ? 'Стандарт' : shown?.type;
+  return {owner_enabled:status === 'Активен', access_active:status === 'Активен' && active.length === 1,
+    access_type:type || '', period_start:shown?.start || '', period_end:shown?.end || '',
+    tariff:type === 'Гостевой' ? 'Без оплаты' : type === 'Клубный' ? 'Персонально' : shown?.tariff || ''};
 }

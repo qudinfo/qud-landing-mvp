@@ -35,10 +35,10 @@ function qudClaimInvitation_(owners, input) {
     history = book.getSheetByName('История доступа'), periods = book.getSheetByName('Периоды доступа');
   function records(sheet, headers) {
     const all = sheet.getDataRange().getValues();
-    if (headers.some((h,i)=>all[0][i]!==h)) throw qudOwnerApiError_('PROFILE_CONFIGURATION',500);
+    if (headers.some((h,i)=>all[0][i]!==h && !(h==='Тип доступа' && all[0][i]==='Основание'))) throw qudOwnerApiError_('PROFILE_CONFIGURATION',500);
     return all.slice(1).map((values,i)=>({values,row:i+2}));
   }
-  const issueRows = records(issue,['ID заявки','Email из заявки','Заявка','Основание','Доступ с','Доступ по\nвключительно',
+  const issueRows = records(issue,['ID заявки','Email из заявки','Заявка','Тип доступа','Доступ с','Доступ по\nвключительно',
     'Приглашение','Отметка отправки','Owner ID','Ключ получен','Первый вход']);
   const matches = issueRows.filter(x=>x.values[0]===id);
   if (matches.length!==1) invalid();
@@ -49,13 +49,19 @@ function qudClaimInvitation_(owners, input) {
   if (issueRows.some(x=>x.row!==row && x.values[8] && (x.values[8]===owner || x.values[1]===email))) invalid();
   const date = d => d instanceof Date ? Utilities.formatDate(d,book.getSpreadsheetTimeZone(),'yyyy-MM-dd') : '';
   if (!date(start) || !date(end) || Utilities.formatDate(new Date(),'Europe/Kirov','yyyy-MM-dd')>date(end)) invalid();
-  const period = records(periods,['Owner ID','Основание','Доступ с','Доступ по\nвключительно','ID заявки']).filter(x=>x.values[4]===id);
+  const period = records(periods,['Owner ID','Тип доступа','Доступ с','Доступ по\nвключительно','ID заявки']).filter(x=>x.values[4]===id);
   if (period.length!==1 || period[0].values[0]!==owner || period[0].values[1]!==basis ||
       date(period[0].values[2])!==date(start) || date(period[0].values[3])!==date(end)) invalid();
+  const recovered = qudTryClaimRecovery_(owners,email,id,token,key);
+  if (recovered) return recovered;
   const events = records(history,['ID события','Owner ID','Дата и время','Действие','Кто выполнил','Результат'])
     .filter(x=>x.values[1]===owner && x.values[3]==='Приглашение');
   const event = events[events.length-1];
-  const ref = 'INV-' + qudInvitationDigest_(JSON.stringify([id,owner,email,basis,date(start),date(end),token]));
+  const reference = type => 'INV-' + qudInvitationDigest_(JSON.stringify([id,owner,email,type,date(start),date(end),token]));
+  let ref = reference(basis);
+  if (basis === 'Гостевой' && event && !qudOwnerApiConstantTimeEqual_(event.values[0],ref)) {
+    ref = reference('Акция QUD');
+  }
   if (!event || !qudOwnerApiConstantTimeEqual_(event.values[0],ref) ||
       !(event.values[2] instanceof Date) || !['Ожидает получения','Ключ получен'].includes(event.values[5])) invalid();
   const age = Date.now()-event.values[2].getTime();

@@ -42,13 +42,6 @@
     }
   }, 60000);
 
-  function renderOwnerAccess(data = {}) {
-    // The MVP session proves cabinet access, not a paid subscription status.
-    const active = data.authenticated === true;
-    const overviewStatus = byId('overview-access-status');
-    overviewStatus.dataset.accessStatus = active ? 'active' : 'inactive';
-    overviewStatus.textContent = active ? 'Активно' : 'Вход не подтверждён';
-  }
 
   function show(name, text = '') {
     Object.entries(screens).forEach(([id, element]) => { element.hidden = id !== name; });
@@ -57,7 +50,7 @@
       byId('demo-toast').hidden = true;
       authenticated = false;
       clearTimeout(expiryTimer);
-      renderOwnerAccess();
+
       window.dispatchEvent(new CustomEvent('owner:session', { detail: { authenticated: false } }));
     }
     if (name !== 'unavailable') {
@@ -99,7 +92,7 @@
       window.scrollTo(0, 0);
       byId('cabinet-content').scrollTop = 0;
     }
-    renderOwnerAccess(data);
+
     authenticated = true;
     window.dispatchEvent(new CustomEvent('owner:session', { detail: { authenticated: true, owner_id: data.owner_id } }));
     key.value = '';

@@ -140,7 +140,20 @@
     }
   };
 
+  function showAccess(data) {
+    const active = data?.access_active === true;
+    const status = el('overview-access-status');
+    status.textContent = data ? (active ? 'Активно' : 'Не активно') : '—';
+    status.dataset.accessStatus = active ? 'active' : 'inactive';
+    el('overview-access-type').textContent = data?.access_type || '—';
+    el('overview-tariff').textContent = data?.tariff || '—';
+    const date = value => value.split('-').reverse().join('.');
+    el('overview-period').textContent = data?.period_start && data?.period_end
+      ? 'с ' + date(data.period_start) + ' по ' + date(data.period_end) : 'Не назначен';
+  }
+
   function render() {
+    showAccess(profile);
     showConfirmation();
     const email = profile?.email || '';
     const name = profile?.name?.trim();
