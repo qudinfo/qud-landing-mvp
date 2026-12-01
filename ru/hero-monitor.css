@@ -271,17 +271,14 @@ html[lang="ru"] .hero-path:focus-visible {
   pointer-events: none;
 }
 
-/* The SVG uses the photograph's native 1672 × 941 coordinates so motion stays
-   inside the monitor while the hero image scales with background-size: cover. */
+/* The screen is laid out in photo pixels, then scaled with the photograph. */
 .hero-monitor-motion {
   position: absolute;
   z-index: 1;
-  top: 0;
-  left: 50%;
-  width: 100vw;
-  height: 100%;
-  max-width: none;
-  transform: translateX(-50%);
+  width: 797px;
+  height: 378px;
+  transform-origin: top left;
+  visibility: hidden;
   overflow: hidden;
   pointer-events: none;
   font-family: Arial, sans-serif;
@@ -469,13 +466,6 @@ html[lang="ru"] .hero-path:focus-visible {
       url("/assets/hero-workstation-compact-dark-v7.png") center / cover no-repeat;
   }
 
-  .hero-monitor-motion {
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    transform: none;
-  }
 }
 
 @media (max-width: 640px) {
@@ -492,10 +482,6 @@ html[lang="ru"] .hero-path:focus-visible {
     background-position: 72% center;
   }
 
-  .hero-monitor-motion {
-    left: -22.75%;
-    width: 131.6%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

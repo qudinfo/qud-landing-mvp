@@ -210,7 +210,15 @@
     const r=host.getBoundingClientRect(),p=parent.getBoundingClientRect();
     const w=host.clientWidth,h=host.clientHeight,scale=Math.max(w/1672,h/941);
     const positionX=mobile?(window.matchMedia('(max-width: 640px)').matches ? .72 : .5):(window.matchMedia('(max-width: 1100px)').matches ? .54 : .5);
-    Object.assign(overlay.style,{width:`${1672*scale}px`,height:`${941*scale}px`,left:`${r.left-p.left+(w-1672*scale)*positionX}px`,top:`${r.top-p.top+(h-941*scale)*.5}px`,transform:'none'});
+    // Origin of the monitor glass within the original 1672 × 941 photograph.
+    const left = r.left - p.left + (w - 1672 * scale) * positionX + 815 * scale;
+    const top = r.top - p.top + (h - 941 * scale) / 2 + 264 * scale;
+    Object.assign(overlay.style, {
+      left: left + 'px',
+      top: top + 'px',
+      transform: 'scale(' + scale + ')',
+      visibility: 'visible'
+    });
   }
   new ResizeObserver(alignScreen).observe(scene);
   new ResizeObserver(alignScreen).observe(visual);
