@@ -13,7 +13,7 @@ const QUD_VP_WEEKLY_CONFIG = Object.freeze({
 /**
  * Manual production entry point.
  *
- * Applies only complete WEEK periods already present in QUD Virtual Portfolio.
+ * Applies confirmed WEEK returns or the observer’s eligible executions from a published week.
  * The main QUD spreadsheet is never opened or modified by this module.
  *
  * The consistency guard is part of this entry point and cannot be bypassed by
@@ -29,7 +29,7 @@ function runQudVirtualPortfolioWeeklyUpdate() {
     const validation = vpw_assertConsistencyWithRetry_({
       historyRowsSinceMs: startedAtMs,
       requireRunHistory: Number(result.applied_strategy_periods) > 0,
-      compareHistory: Number(result.applied_strategy_periods) > 0,
+      compareHistory: result.created_portfolio_snapshots + result.updated_portfolio_snapshots > 0,
       mode: 'WEEKLY_RUN'
     });
 
@@ -205,6 +205,114 @@ function vpw_run_() {
   const portfoliosById = new Map(
     portfolioTable.objects.map((row) => [String(row.portfolio_id), row])
   );
+  let appliedStrategyPeriods = 0;
+  let createdPortfolioSnapshots = 0;
+  let updatedPortfolioSnapshots = 0;
+  let stoppedByDrawdown = 0;
+  let completedRequests = 0;
+
+  function saveSnapshot(portfolioId,periodEndKey) {
+    const portfolio = portfoliosById.get(portfolioId);
+    if (!portfolio) {
+      throw new Error('PORTFOLIO_NOT_FOUND_' + portfolioId);
+    }
+
+    const historyKey = portfolioId + '|' + periodEndKey;
+    const existingHistory = portfolioHistoryByKey.get(historyKey) || null;
+    const snapshot = vpw_buildPortfolioSnapshot_({
+      requests: requestTable.objects,
+      strategyHistoryRows: strategyHistoryRows,
+      portfolioHistoryRows: portfolioHistoryRows,
+      portfolioId: portfolioId,
+      periodEndKey: periodEndKey
+    });
+    const updatedAt = new Date().toISOString();
+    const historyValues = [
+      portfolioId,
+      periodEndKey,
+      snapshot.total_allocated_usd,
+      snapshot.opening_balance_usd,
+      snapshot.profit_loss_usd,
+      snapshot.closing_balance_usd,
+      snapshot.peak_balance_usd,
+      snapshot.portfolio_return_usd,
+      snapshot.portfolio_return_pct,
+      snapshot.drawdown_pct,
+      snapshot.active_strategies_count,
+      String(portfolio.status || 'ACTIVE'),
+      updatedAt
+    ];
+
+    let historyRow = existingHistory;
+    if (existingHistory) {
+      vpw_replaceAndAssert_(
+        portfolioHistorySheet,
+        existingHistory._rowNumber,
+        historyValues
+      );
+      updatedPortfolioSnapshots += 1;
+    } else {
+      const rowNumber = vpw_appendAndAssert_(
+        portfolioHistorySheet,
+        historyValues
+      );
+      historyRow = { _rowNumber: rowNumber };
+      portfolioHistoryRows.push(historyRow);
+      portfolioHistoryByKey.set(historyKey, historyRow);
+      createdPortfolioSnapshots += 1;
+    }
+    Object.assign(historyRow, snapshot, {
+      portfolio_id: portfolioId,
+      period_end_utc: periodEndKey,
+      status_after_update: String(portfolio.status || 'ACTIVE'),
+      updated_at_utc: updatedAt
+    });
+
+    // Columns D:J contain permanent KPI formulas. Only the timestamp is written.
+    portfolio.peak_balance_usd = snapshot.peak_balance_usd;
+    portfolio.last_recalc_utc = updatedAt;
+    vpw_touchPortfolio_(
+      portfolioSheet,
+      portfolioTable.headers,
+      portfolio
+    );
+  }
+
+  function savePortfolioFrom(portfolioId,end) {
+    saveSnapshot(portfolioId,end);
+    // A second strategy may have published more recent periods in this portfolio.
+    // Rebuild those aggregate rows in order, from booked request histories.
+    portfolioHistoryRows.filter(row=>String(row.portfolio_id) === portfolioId &&
+      vpw_dateKey_(row.period_end_utc) > end).map(row=>vpw_dateKey_(row.period_end_utc))
+      .sort().forEach(later=>saveSnapshot(portfolioId,later));
+  }
+
+  const journal = PropertiesService.getScriptProperties();
+  const prefix = 'VP_PENDING_OBSERVATION:';
+  const unfinished = journal.getKeys().filter(key => key.startsWith(prefix));
+  // A history row is the debit/credit receipt. Complete the derived writes from
+  // that receipt instead of applying the percentage to the balance a second time.
+  unfinished.forEach(key => {
+    const [requestId,portfolioId,end] = JSON.parse(journal.getProperty(key));
+    const rows = strategyHistoryRows.filter(row => String(row.request_id) === requestId &&
+      vpw_dateKey_(row.period_end_utc) === end);
+    if (rows.length > 1) throw new Error('DUPLICATE_STRATEGY_HISTORY_'+requestId);
+    if (rows.length) {
+      const row = rows[0];
+      const request = requestTable.objects.find(r => String(r.request_id) === requestId);
+      if (!request || String(row.portfolio_id) !== portfolioId || String(request.portfolio_id) !== portfolioId ||
+          request.strategy_id !== row.strategy_id) throw new Error('PENDING_REQUEST_IDENTITY_CONFLICT');
+      if (request.last_applied_period_end_utc && vpw_dateKey_(request.last_applied_period_end_utc) > end)
+        throw new Error('PENDING_WEEK_OUT_OF_ORDER');
+      const qaColumn = strategyHistoryTable.headers.indexOf('qa_status') + 1;
+      if (!qaColumn || strategyHistorySheet.getRange(row._rowNumber,qaColumn).getDisplayValue() !== 'OK')
+        throw new Error('PENDING_WEEK_QA');
+      if (request.status !== 'CANCELLED') persistRequest(request,row,end);
+      savePortfolioFrom(portfolioId,end);
+      SpreadsheetApp.flush();
+    }
+    journal.deleteProperty(key);
+  });
   const latestRequests = requestTable.objects.filter((row) => (
     vpw_boolean_(row.is_latest_strategy_request) &&
     String(row.status) !== 'CANCELLED'
@@ -213,33 +321,32 @@ function vpw_run_() {
     (row) => String(row.status) === 'ACTIVE'
   );
   const periodsByStrategy = vpw_groupSourcePeriods_(sourcePeriodTable.objects);
+  const pending = new Set();
   const events = vpw_buildEvents_(
     activeRequests,
     periodsByStrategy,
     strategyHistoryKeys,
-    today
+    today, vpw_entryProofs_(spreadsheet), pending, vpw_accessWindows_()
   );
   const groups = vpw_groupEventsByPeriod_(events);
 
-  let appliedStrategyPeriods = 0;
-  let createdPortfolioSnapshots = 0;
-  let updatedPortfolioSnapshots = 0;
-  let stoppedByDrawdown = 0;
-  let completedRequests = 0;
+
+  function persistRequest(request,row,end) {
+    request.current_balance_usd = row.closing_balance_usd;
+    request.peak_balance_usd = row.peak_balance_usd;
+    request.strategy_return_usd = row.closing_balance_usd - Number(request.allocated_balance_usd);
+    request.strategy_return_pct = Number(request.allocated_balance_usd) > 0
+      ? request.strategy_return_usd / Number(request.allocated_balance_usd) * 100 : 0;
+    request.current_drawdown_pct = row.drawdown_pct;
+    request.last_applied_period_end_utc = end;
+    request.status = row.status_after_update;
+    if (request.status !== 'ACTIVE') request.completed_at_utc = row.applied_at_utc;
+    vpw_writeRequestState_(requestSheet, requestTable.headers, request);
+  }
 
   groups.forEach((group, periodEndKey) => {
-    const openingByPortfolio = new Map();
+    const journalKeys = [];
     const appliedPortfolioIds = new Set();
-
-    group.forEach((event) => {
-      const portfolioId = String(event.request.portfolio_id);
-      if (!openingByPortfolio.has(portfolioId)) {
-        openingByPortfolio.set(
-          portfolioId,
-          vpw_aggregatePortfolio_(latestRequests, portfolioId)
-        );
-      }
-    });
 
     group.forEach((event) => {
       const request = event.request;
@@ -288,6 +395,9 @@ function vpw_run_() {
         statusAfterUpdate,
         appliedAt
       ];
+      const receiptKey = prefix + String(request.request_id);
+      journal.setProperty(receiptKey,JSON.stringify([String(request.request_id),String(request.portfolio_id),periodEndKey]));
+      journalKeys.push(receiptKey);
       const strategyHistoryRowNumber = vpw_appendAndAssert_(
         strategyHistorySheet,
         strategyHistoryValues
@@ -309,22 +419,7 @@ function vpw_run_() {
         applied_at_utc: appliedAt
       });
 
-      request.current_balance_usd = closingBalance;
-      request.peak_balance_usd = peakBalance;
-      request.strategy_return_usd =
-        closingBalance - Number(request.allocated_balance_usd);
-      request.strategy_return_pct = Number(request.allocated_balance_usd) > 0
-        ? request.strategy_return_usd /
-          Number(request.allocated_balance_usd) * 100
-        : 0;
-      request.current_drawdown_pct = drawdownPct;
-      request.last_applied_period_end_utc = periodEndKey;
-      request.status = statusAfterUpdate;
-      if (statusAfterUpdate !== 'ACTIVE') {
-        request.completed_at_utc = appliedAt;
-      }
-
-      vpw_writeRequestState_(requestSheet, requestTable.headers, request);
+      persistRequest(request,strategyHistoryRows[strategyHistoryRows.length-1],periodEndKey);
       strategyHistoryKeys.add(historyKey);
       appliedPortfolioIds.add(String(request.portfolio_id));
       appliedStrategyPeriods += 1;
@@ -332,80 +427,17 @@ function vpw_run_() {
 
     SpreadsheetApp.flush();
 
-    appliedPortfolioIds.forEach((portfolioId) => {
-      const portfolio = portfoliosById.get(portfolioId);
-      if (!portfolio) {
-        throw new Error('PORTFOLIO_NOT_FOUND_' + portfolioId);
-      }
-
-      const historyKey = portfolioId + '|' + periodEndKey;
-      const existingHistory = portfolioHistoryByKey.get(historyKey) || null;
-      const snapshot = vpw_buildPortfolioSnapshot_({
-        requests: requestTable.objects,
-        strategyHistoryRows: strategyHistoryRows,
-        portfolioHistoryRows: portfolioHistoryRows,
-        portfolioId: portfolioId,
-        periodEndKey: periodEndKey
-      });
-      const updatedAt = new Date().toISOString();
-      const historyValues = [
-        portfolioId,
-        periodEndKey,
-        snapshot.total_allocated_usd,
-        snapshot.opening_balance_usd,
-        snapshot.profit_loss_usd,
-        snapshot.closing_balance_usd,
-        snapshot.peak_balance_usd,
-        snapshot.portfolio_return_usd,
-        snapshot.portfolio_return_pct,
-        snapshot.drawdown_pct,
-        snapshot.active_strategies_count,
-        String(portfolio.status || 'ACTIVE'),
-        updatedAt
-      ];
-
-      let historyRow = existingHistory;
-      if (existingHistory) {
-        vpw_replaceAndAssert_(
-          portfolioHistorySheet,
-          existingHistory._rowNumber,
-          historyValues
-        );
-        updatedPortfolioSnapshots += 1;
-      } else {
-        const rowNumber = vpw_appendAndAssert_(
-          portfolioHistorySheet,
-          historyValues
-        );
-        historyRow = { _rowNumber: rowNumber };
-        portfolioHistoryRows.push(historyRow);
-        portfolioHistoryByKey.set(historyKey, historyRow);
-        createdPortfolioSnapshots += 1;
-      }
-      Object.assign(historyRow, snapshot, {
-        portfolio_id: portfolioId,
-        period_end_utc: periodEndKey,
-        status_after_update: String(portfolio.status || 'ACTIVE'),
-        updated_at_utc: updatedAt
-      });
-
-      // Columns D:J contain permanent KPI formulas. Only the timestamp is written.
-      portfolio.peak_balance_usd = snapshot.peak_balance_usd;
-      portfolio.last_recalc_utc = updatedAt;
-      vpw_touchPortfolio_(
-        portfolioSheet,
-        portfolioTable.headers,
-        portfolio
-      );
-    });
+    appliedPortfolioIds.forEach(id => savePortfolioFrom(id,periodEndKey));
 
     SpreadsheetApp.flush();
+    journalKeys.forEach(key=>journal.deleteProperty(key));
   });
 
   // A request can expire without a confirmed week ending exactly on its end date.
   activeRequests.forEach((request) => {
     if (String(request.status) !== 'ACTIVE') return;
     if (vpw_date_(request.end_date_utc) > today) return;
+    if (pending.has(String(request.request_id))) return;
 
     request.status = 'COMPLETED';
     request.completed_at_utc = new Date().toISOString();
@@ -432,6 +464,7 @@ function vpw_run_() {
     updated_portfolio_snapshots: updatedPortfolioSnapshots,
     stopped_by_drawdown: stoppedByDrawdown,
     completed_requests: completedRequests,
+    pending_observations: pending.size,
     processed_at_utc: finalTimestamp
   };
 }
@@ -458,7 +491,99 @@ function vpw_groupSourcePeriods_(periods) {
   return result;
 }
 
-function vpw_buildEvents_(requests, periodsByStrategy, historyKeys, today) {
+function vpw_entryProofs_(spreadsheet) {
+  const sheet = spreadsheet.getSheetByName('strategy_observation_week');
+  const proofs = new Map();
+  if (!sheet) return proofs;
+  const parts = new Map();
+  vpw_readTable_(sheet).objects.forEach(row => {
+    const stamp = new Date(row.source_version).getTime();
+    const key = JSON.stringify([String(row.strategy_id),String(row.week_key),stamp]);
+    if (!parts.has(key)) parts.set(key,[]);
+    parts.get(key).push(row);
+  });
+  parts.forEach((rows,key) => {
+    rows.sort((a,b)=>a.part-b.part);
+    if (!rows.every((row,i)=>row.parts === rows.length && row.part === i+1)) return;
+    try {
+      proofs.set(key,JSON.parse(rows.map(row=>JSON.parse(row.payload)).join('')));
+    } catch (_) { /* Incomplete data is retried on the next publication. */ }
+  });
+  return proofs;
+}
+
+function vpw_entryInstant_(request) {
+  const value = request.created_at_utc;
+  if (Object.prototype.toString.call(value) !== '[object Date]' && !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(String(value))) return null;
+  const time = new Date(value).getTime();
+  return Number.isFinite(time) ? Math.max(vpw_date_(request.start_date_utc),time) : null;
+}
+
+function vpw_entryReturn_(proof,period,cutoff,until = Infinity) {
+  if (!proof || proof.start !== vpw_dateKey_(period.period_start_utc) ||
+      proof.end !== vpw_dateKey_(period.period_end_utc) || !Array.isArray(proof.fills) ||
+      !Number.isFinite(proof.opening) || proof.opening <= 0 || !Number.isFinite(proof.closing)) return null;
+  let opening = proof.opening, total = 0, eligible = 0;
+  for (const fill of proof.fills) {
+    if (!Number.isSafeInteger(fill.opened) || !Number.isSafeInteger(fill.closed) ||
+        fill.closed < fill.opened || !Number.isFinite(fill.net)) return null;
+    total += fill.net;
+    if (fill.closed <= cutoff) opening += fill.net;
+    if (fill.opened > cutoff && fill.closed < until) eligible += fill.net;
+  }
+  if (!(opening > 0) || Math.abs(proof.opening + total - proof.closing) > 0.000001 ||
+      Math.abs((proof.closing/proof.opening-1)*100 - Number(period.period_return_pct)) > 0.000001) return null;
+  return eligible/opening*100;
+}
+
+// Calendar boundaries are inclusive in the servicing workbook (Europe/Kirov).
+function vpw_accessWindows_() {
+  const book = SpreadsheetApp.openById('1UF3oZAUeW-bnwHTy5gWE1qn2d-mjmq8pH0cBUemTNqM');
+  const owners = book.getSheetByName('Владельцы').getDataRange().getValues();
+  const periods = book.getSheetByName('Периоды доступа').getDataRange().getValues();
+  const portfolioColumn = owners[0].indexOf('ID портфеля VP');
+  if (owners[0][0] !== 'Owner ID' || portfolioColumn < 0 ||
+      periods[0][0] !== 'Owner ID' || periods[0][2] !== 'Доступ с') throw Error('ACCESS_SCHEMA_CHANGED');
+  const result = new Map(), byOwner = new Map();
+  for (const row of owners.slice(1)) {
+    const id = String(row[0]);
+    if (!id) continue;
+    const windows = [];
+    if (byOwner.has(id)) throw Error('AMBIGUOUS_ACCESS_OWNER');
+    byOwner.set(id,windows);
+    const ids = new Set([String(row[portfolioColumn] || '')]);
+    if (/^QUD-[a-f0-9]{32}$/.test(id)) ids.add('QVP-O-'+id.slice(4));
+    for (const pid of ids) {
+      if (!pid) continue;
+      if (result.has(pid)) throw Error('AMBIGUOUS_ACCESS_PORTFOLIO');
+      result.set(pid,windows);
+    }
+  }
+  function midnight(value) {
+    const day = Utilities.formatDate(value,book.getSpreadsheetTimeZone(),'yyyy-MM-dd');
+    return Date.parse(day+'T00:00:00+03:00');
+  }
+  for (const [owner,,start,end] of periods.slice(1)) {
+    if (!byOwner.has(String(owner))) continue;
+    const from = midnight(start), until = midnight(end)+86400000;
+    if (!Number.isFinite(from) || !Number.isFinite(until) || from >= until) throw Error('INVALID_ACCESS_PERIOD');
+    byOwner.get(String(owner)).push({from,until});
+  }
+  // An uninterrupted renewal is one observation window.
+  for (const windows of byOwner.values()) {
+    windows.sort((a,b)=>a.from-b.from);
+    const merged = [];
+    for (const w of windows) {
+      const prev = merged[merged.length-1];
+      if (prev && prev.until >= w.from) prev.until=Math.max(prev.until,w.until);
+      else merged.push(w);
+    }
+    windows.splice(0,windows.length,...merged);
+  }
+  return result;
+}
+
+function vpw_buildEvents_(requests, periodsByStrategy, historyKeys, today, proofs = new Map(), pending = new Set(), access = new Map()) {
   const events = [];
 
   requests.forEach((request) => {
@@ -468,20 +593,81 @@ function vpw_buildEvents_(requests, periodsByStrategy, historyKeys, today) {
     const periods =
       periodsByStrategy.get(String(request.strategy_id)) || [];
 
+    const windows = access.get(String(request.portfolio_id));
+    if (!windows && String(request.portfolio_id).startsWith('QVP-O-')) throw Error('MISSING_OWNER_ACCESS');
+    const cutoff = vpw_entryInstant_(request);
+    const first = cutoff === null ? null : periods.find(row =>
+      vpw_date_(row.period_start_utc) < cutoff && cutoff < vpw_date_(row.period_end_utc) + 86400000);
+    const firstEnd = first && vpw_dateKey_(first.period_end_utc);
+    // A short request may expire on Friday before its first source is published.
+    if (!first && cutoff !== null && cutoff > startDate && !request.last_applied_period_end_utc) {
+      const day = vpw_utcDate_(new Date(cutoff));
+      const friday = day + ((5 - new Date(day).getUTCDay() + 7) % 7) * 86400000;
+      if (friday <= today && friday <= endDate && !periods.some(row => vpw_date_(row.period_end_utc) === friday)) { pending.add(requestId); return; }
+    }
+    const appliedThrough = request.last_applied_period_end_utc && vpw_dateKey_(request.last_applied_period_end_utc);
+    // Existing settled full weeks are immutable; never insert an earlier debit/credit.
+    if (cutoff === null && !appliedThrough && periods.some(row =>
+      vpw_date_(row.period_start_utc) <= startDate && startDate <= vpw_date_(row.period_end_utc) &&
+      vpw_date_(row.period_end_utc) <= Math.min(today,endDate))) {
+      pending.add(requestId);
+      return;
+    }
+    const tracked = first && (!appliedThrough || appliedThrough < firstEnd ||
+      historyKeys.has(requestId + '|' + firstEnd));
+    let expectedEnd = tracked ? (appliedThrough ? vpw_date_(appliedThrough)+604800000 : vpw_date_(firstEnd)) : null;
     periods.forEach((period) => {
       const periodStart = vpw_date_(period.period_start_utc);
       const periodEnd = vpw_date_(period.period_end_utc);
       const periodEndKey = vpw_dateKey_(period.period_end_utc);
       const historyKey = requestId + '|' + periodEndKey;
 
-      // Never apply a partial week that began before the request.
-      if (periodStart < startDate) return;
+      if (pending.has(requestId) || (appliedThrough && periodEndKey <= appliedThrough)) return;
+      if (periodEnd < startDate || (cutoff !== null && periodEnd + 86400000 <= cutoff)) return;
+      if (periodStart < startDate && !(tracked && period === first)) return;
       if (periodEnd > endDate || periodEnd > today) return;
       if (historyKeys.has(historyKey)) return;
 
+      const weekUntil = periodEnd + 86400000;
+      const eligibleWindows = windows && windows.filter(w=>w.from < weekUntil && periodStart < w.until);
+      if (eligibleWindows && !eligibleWindows.length) {
+        if (expectedEnd !== null && periodEnd === expectedEnd) expectedEnd += 604800000;
+        return;
+      }
+      while (expectedEnd !== null && expectedEnd < periodEnd && windows &&
+          !windows.some(w=>w.from < expectedEnd+86400000 && w.until > expectedEnd-6*86400000)) expectedEnd+=604800000;
+      if (tracked && expectedEnd !== null && windows) {
+        while (expectedEnd < periodEnd && !windows.some(w =>
+          w.from < expectedEnd+86400000 && w.until > expectedEnd-6*86400000)) expectedEnd += 604800000;
+      }
+      let applicable = period;
+      if (tracked && periodEndKey >= firstEnd) {
+        if (periodEnd >= today || periodEnd !== expectedEnd) { pending.add(requestId); return; }
+        expectedEnd = periodEnd + 604800000;
+        const key = JSON.stringify([String(request.strategy_id),'W'+periodEndKey,new Date(period.updated_at_utc).getTime()]);
+        const pct = vpw_entryReturn_(proofs.get(key),period,cutoff);
+        if (pct === null) {
+          pending.add(requestId);
+          return;
+        }
+        applicable = Object.assign({},period,{period_return_pct:pct,
+          period_start_utc:period === first ? new Date(cutoff).toISOString().slice(0,10) : period.period_start_utc});
+      }
+      // Even in a later week a close from a position opened during a gap is excluded.
+      if (eligibleWindows && !eligibleWindows.some(w=>w.from <= startDate && w.until >= weekUntil)) {
+        const key = JSON.stringify([String(request.strategy_id),'W'+periodEndKey,new Date(period.updated_at_utc).getTime()]);
+        let factor = 1;
+        for (const window of eligibleWindows) {
+          const from = Math.max(cutoff ?? startDate-1,window.from-1);
+          const pct = vpw_entryReturn_(proofs.get(key),period,from,window.until);
+          if (pct === null) { pending.add(requestId); return; }
+          factor *= 1+pct/100;
+        }
+        applicable = Object.assign({},applicable,{period_return_pct:(factor-1)*100});
+      }
       events.push({
         request: request,
-        period: period,
+        period: applicable,
         periodEndKey: periodEndKey,
         periodEndDate: periodEnd
       });

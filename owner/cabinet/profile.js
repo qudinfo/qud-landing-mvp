@@ -144,16 +144,34 @@
     const active = data?.access_active === true;
     const status = el('overview-access-status');
     status.textContent = data ? (active ? 'Активно' : 'Не активно') : '—';
+    el('access-pause-note').hidden = !data || active || !data.period_end;
     status.dataset.accessStatus = active ? 'active' : 'inactive';
     el('overview-access-type').textContent = data?.access_type || '—';
     el('overview-tariff').textContent = data?.tariff || '—';
     const date = value => value.split('-').reverse().join('.');
     el('overview-period').textContent = data?.period_start && data?.period_end
       ? 'с ' + date(data.period_start) + ' по ' + date(data.period_end) : 'Не назначен';
+    window.dispatchEvent(new CustomEvent('owner:access', {detail:{active, loaded:Boolean(data)}}));
   }
 
+  let refreshing = false;
+  async function refreshAccess() {
+    if (!owner || !profile || refreshing || document.hidden) return;
+    const token = generation;
+    refreshing = true;
+    try {
+      const current = await request('GET');
+      if (generation === token) {
+        for (const field of ['access_active','access_type','tariff','period_start','period_end']) profile[field] = current[field];
+        showAccess(profile);
+      }
+    } catch { if (generation === token) showAccess(null); }
+    finally { refreshing = false; }
+  }
+  window.addEventListener('focus', refreshAccess);
+  window.setInterval(refreshAccess, 60000);
+
   function render() {
-    showAccess(profile);
     showConfirmation();
     const email = profile?.email || '';
     const name = profile?.name?.trim();
@@ -166,6 +184,7 @@
     emailStatus.classList.toggle('is-unverified', Boolean(profile && !profile.email_verified));
     emailStatus.textContent = profile
       ? (profile.email_verified ? 'Подтверждена' : 'Ожидает подтверждения') : '—';
+    showAccess(profile);
     el('profile-key-issued').textContent = formatKeyIssued(profile?.key_issued);
     const first = profile && !profile.chosen;
     if (!first && firstDialog.open) firstDialog.close();

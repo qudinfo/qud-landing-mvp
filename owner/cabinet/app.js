@@ -1128,6 +1128,20 @@
   const mobileBack = document.getElementById('mobile-back');
   const visitedViews = [];
   let currentView;
+  let accessReady = false, fullAccess = false;
+  const basicViews = new Set(['overview','profile']);
+  window.addEventListener('owner:access', ({detail}) => {
+    const previouslyReady = accessReady;
+    accessReady = detail.loaded;
+    fullAccess = detail.active;
+    for (const button of viewTriggers) {
+      const view = button.dataset.view || button.dataset.openView;
+      if (view === 'strategies' || view === 'portfolio') button.disabled = !fullAccess;
+    }
+    for (const block of document.querySelectorAll('.portfolio-summary,.overview-vp-lower')) block.hidden = !fullAccess;
+    if (!fullAccess && !basicViews.has(currentView)) activateView('overview');
+    else if (!previouslyReady && accessReady) activateView(location.hash.slice(1));
+  });
   mobileBack.addEventListener('click', () => {
     if (currentView === 'strategies' && selectedStrategyId) {
       showStrategyList();
@@ -1137,7 +1151,7 @@
   });
 
   function activateView(requestedView, { updateHash = true, moveFocus = false, returning = false } = {}) {
-    const viewName = allowedViews.has(requestedView) ? requestedView : 'overview';
+    const viewName = allowedViews.has(requestedView) && (basicViews.has(requestedView) || fullAccess) ? requestedView : 'overview';
     const activeView = views.get(viewName);
     if (!activeView) return;
     if (currentView && currentView !== viewName && !returning) visitedViews.push(currentView);
@@ -1162,7 +1176,7 @@
     if (viewName !== 'real-account') hideDemoPassword();
     document.title = `${viewTitle.textContent} — QUD Capital Owner`;
 
-    if ((updateHash || (requestedView && requestedView !== viewName)) && window.location.hash !== `#${viewName}`) {
+    if ((accessReady || basicViews.has(requestedView)) && (updateHash || (requestedView && requestedView !== viewName)) && window.location.hash !== `#${viewName}`) {
       window.history.replaceState(null, '', `#${viewName}`);
     }
 

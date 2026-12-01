@@ -167,12 +167,7 @@ function qudPilotLogin_(owners, body) {
   if (periods.length !== 1 || periods[0][0] !== verified.owner) return null;
   const [, ,start,end] = periods[0];
   if (!(start instanceof Date) || !(end instanceof Date)) return null;
-  const text = d => Utilities.formatDate(d,book.getSpreadsheetTimeZone(),'yyyy-MM-dd');
-  const tz = 'Europe/Kirov';
-  const today = Utilities.formatDate(new Date(),tz,'yyyy-MM-dd');
-  if (today < text(start) || today > text(end)) return null;
-  const until = Utilities.parseDate(text(end)+' 23:59:59',tz,'yyyy-MM-dd HH:mm:ss').getTime() / 1000 + 1;
-  return {owner_id:verified.owner, until:until};
+  return {owner_id:verified.owner};
 }
 
 function qudPilotFirstVisit_(owners, ownerId, email) {

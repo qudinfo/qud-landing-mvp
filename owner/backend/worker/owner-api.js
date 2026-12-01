@@ -72,6 +72,14 @@ export default {
         );
       }
 
+      const permission = await postProfileAction(env, {action:'owner_profile', mode:'read', owner_id:session.owner_id});
+      const permissionError = normalizeUpstreamError(permission);
+      if (permissionError) return permissionError;
+      const profile = permission.payload?.profile;
+      if (profile?.owner_enabled !== true) return jsonResponse({ok:false,error:'OWNER_BLOCKED'},403);
+      const basic = ['/owner/api/profile','/owner/api/community','/owner/api/support','/owner/api/support/read'];
+      if (!basic.includes(url.pathname) && profile.access_active !== true) return jsonResponse({ok:false,error:'ACCESS_PAUSED'},403);
+
       if (url.pathname === '/owner/api/support' || url.pathname === '/owner/api/support/read') {
         const isRead = url.pathname.endsWith('/read');
         if (request.method !== 'POST' && (request.method !== 'GET' || isRead)) {
@@ -218,7 +226,7 @@ async function handleOwnerProfile(request, env, session) {
     throw apiError('INVALID_UPSTREAM_RESPONSE', 502);
   }
   return jsonResponse({ok: true, profile: {name: p.name, chosen: p.chosen, email: p.email,
-    access_active: p.access_active === true, access_type: p.access_type, tariff: p.tariff, period_start: p.period_start, period_end: p.period_end, email_verified: p.email_verified, key_issued: p.key_issued, support_email: p.support_email === true}});
+    access_active:p.access_active === true, period_start:p.period_start, period_end:p.period_end, tariff:p.tariff, access_type: ['Гостевой','Стандарт','Клубный'].includes(p.access_type) ? p.access_type : '', email_verified: p.email_verified, key_issued: p.key_issued, support_email: p.support_email === true}});
 }
 
 async function postProfileAction(env, action) {
@@ -243,6 +251,10 @@ async function handleSession(request, env) {
       return jsonResponse({ ok: true, authenticated: false }, 200);
     }
 
+    const permission = await postProfileAction(env,{action:'owner_profile',owner_id:session.owner_id,mode:'read'});
+    const failure = normalizeUpstreamError(permission);
+    if (failure) return failure;
+    if (permission.payload?.profile?.owner_enabled !== true) return jsonResponse({ok:true,authenticated:false});
     return jsonResponse({
       ok: true,
       authenticated: true,
@@ -704,15 +716,15 @@ async function resolveOwnerLogin(key, email, env) {
   if (legacy) {
     const {response,payload} = await postProfileAction(env,{action:'owner_profile', mode:'read', owner_id:legacy.ownerId});
     if (!response.ok || payload?.ok !== true) throw apiError('UPSTREAM_UNAVAILABLE',502);
-    return payload.profile?.email?.trim().toLowerCase() === email ? legacy : null;
+    return payload.profile?.owner_enabled === true && payload.profile.email?.trim().toLowerCase() === email ? legacy : null;
   }
   if (key.length !== 10) return null;
   const {response,payload} = await postProfileAction(env,{action:'pilot_login', email, access_key:key});
   if (!response.ok || payload?.ok !== true) throw apiError('UPSTREAM_UNAVAILABLE',502);
   const login = payload.login;
   if (login === null) return null;
-  if (!/^(TEST-OWNER-002|QUD-[a-f0-9]{32})$/.test(login?.owner_id) || !Number.isSafeInteger(login.until)) throw apiError('INVALID_UPSTREAM_RESPONSE',502);
-  return login.until > Date.now()/1000 ? {ownerId:login.owner_id,until:login.until} : null;
+  if (!/^(TEST-OWNER-002|QUD-[a-f0-9]{32})$/.test(login?.owner_id) || (login.until !== undefined && !Number.isSafeInteger(login.until))) throw apiError('INVALID_UPSTREAM_RESPONSE',502);
+  return login.until === undefined || login.until > Date.now()/1000 ? {ownerId:login.owner_id,until:login.until} : null;
 }
 
 function authenticateOwnerAccessKey(suppliedKey, env) {

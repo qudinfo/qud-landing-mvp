@@ -10,7 +10,7 @@ const directory = path.dirname(fileURLToPath(import.meta.url));
 const sourcePath = path.join(directory, '..', 'owner-api.js');
 const source = fs.readFileSync(sourcePath, 'utf8');
 const moduleUrl = `data:text/javascript;base64,${Buffer.from(source).toString('base64')}`;
-const { default: worker } = await import(moduleUrl);
+const { default: service } = await import(moduleUrl);
 
 const env = {
   QUD_OWNER_ACCESS_KEY: 'test-owner-access-key',
@@ -20,6 +20,21 @@ const env = {
     'https://script.google.com/macros/s/test-deployment-id/exec',
   QUD_OWNER_PROXY_SECRET: 'test-owner-proxy-secret'
 };
+
+// Serve the entitlement read independently of each test's endpoint-specific upstream.
+let accessActive = true;
+const worker = {async fetch(request, settings) {
+  const upstream = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    const body = init?.body && JSON.parse(init.body);
+    if (body?.action === 'owner_profile' && body.mode === 'read') {
+      return Response.json({ok:true,profile:{owner_enabled:true,access_active:accessActive}});
+    }
+    return upstream(url,init);
+  };
+  try {return await service.fetch(request,{QUD_OWNER_PROFILE_URL:env.QUD_OWNER_APPS_SCRIPT_URL,...settings});}
+  finally {globalThis.fetch=upstream;}
+}};
 
 function request(pathname, init = {}) {
   return new Request(`https://fx-qud.com${pathname}`, init);
@@ -115,6 +130,13 @@ assert.match(setCookie, /Secure/);
 assert.match(setCookie, /SameSite=Strict/);
 assert.equal(setCookie.includes('qud_vp_session'), false);
 const sessionCookie = cookiePair(setCookie);
+accessActive = false;
+for (const path of ['strategies','vp/portfolios']) {
+  const denied = await worker.fetch(request('/owner/api/'+path,{headers:{cookie:sessionCookie}}),env);
+  assert.equal(denied.status,403);
+  assert.equal((await payload(denied)).error,'ACCESS_PAUSED');
+}
+accessActive = true;
 
 {
   const profileEnv = {...env, QUD_OWNER_PROFILE_URL: env.QUD_OWNER_APPS_SCRIPT_URL};
