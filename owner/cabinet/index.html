@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070b0e">
   <title>Обзор — QUD Capital Owner</title>
-  <link rel="stylesheet" href="./styles.css?v=57a070bf5aa0">
+  <link rel="stylesheet" href="./styles.css?v=a117ee2562ff">
   <link rel="stylesheet" href="./portfolio.css?v=20261123-neutral-returns">
 <link rel="stylesheet" href="./login-design.css?v=f22d2bc7098e">
 </head>
@@ -356,12 +356,43 @@
             <section class="settings-card">
               <h3 class="eyebrow">Состояние доступа</h3>
               <dl>
-                <div><dt>Авторизация<small>Подтверждает право входа в кабинет по ключу доступа.</small></dt><dd>Вход выполнен</dd></div>
+                <div><dt>Авторизация</dt><dd>Вход выполнен</dd></div>
                 <div><dt>Дата выдачи ключа доступа</dt><dd id="profile-key-issued">—</dd></div>
-                <div><dt>Электронная почта владельца<small>На этот адрес будут направляться письма от QUD.</small></dt><dd id="profile-email">—</dd></div>
-                <div><dt>Подтверждение почты</dt><dd id="profile-email-status" aria-live="polite">—</dd></div>
+                <div><dt>Электронная почта владельца</dt><dd><span id="profile-email">—</span><br><span id="profile-email-status" aria-live="polite">—</span></dd></div>
               </dl>
               <p id="profile-email-feedback" role="status" hidden></p>
+              <section class="profile-plans" aria-labelledby="plans-heading">
+                <h3 class="eyebrow" id="plans-heading">Тарифы доступа</h3>
+                <div class="plans-intro">
+                  <span><span id="profile-plan-label">Текущий</span><span class="plan-separator"> · </span><span class="plan-status" id="profile-plan-type">—</span></span>
+                  <span class="plan-price"><span id="profile-plan-tariff">—</span><br><span id="profile-plan-period"></span><span class="plan-status" id="profile-plan-paid" hidden>Оплачено</span></span>
+                </div>
+                <form id="standard-plan">
+                  <fieldset>
+                    <legend class="renew-title">Продлить доступ</legend>
+                    <small class="renew-caption">Выбрать тариф</small>
+                    <div class="plan-columns">
+                      <div>
+                        <label><input type="radio" name="plan" value="standard" aria-describedby="standard-description">Стандарт</label>
+                        <small id="standard-description">Наблюдение за стратегиями<br>в Virtual Portfolio</small>
+                      </div>
+                      <fieldset id="standard-terms" aria-label="Срок Стандарта" disabled>
+                        <label><input type="radio" name="months" value="3"><span>3 мес<small>$30</small></span></label>
+                        <label><input type="radio" name="months" value="6"><span>6 мес<small>$50</small></span></label>
+                      </fieldset>
+                      <div>
+                        <label><input id="club-plan" type="radio" name="plan" value="club" aria-describedby="club-condition" disabled>Клубный</label>
+                        <small id="club-condition">После активации <span class="broker-caption">брокерского счёта</span></small>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <div class="plan-actions">
+                    <button type="submit" class="button button-primary" aria-describedby="plan-destination" disabled>Отправить заявку</button>
+                    <small id="plan-destination">Заявка появится<br> в чате поддержки</small>
+                  </div>
+                  <small id="plan-preview-result" role="status"></small>
+                </form>
+              </section>
             </section>
           </div>
         </section>
@@ -430,7 +461,7 @@
     </form>
   </dialog>
   <div class="toast" id="demo-toast" role="status" aria-live="polite" hidden><strong>Функция появится на следующем этапе</strong><span>Сейчас это только визуальный элемент MVP-каркаса.</span></div>
-  <script src="./profile.js?v=8eea5bff972a" defer></script>
+  <script src="./profile.js?v=b1a209a9f043" defer></script>
   <script src="./app.js?v=ee486c1b8000" defer></script>
   <script src="./login-language.js?v=1"></script>
   <script src="./session.js?v=cd33ac8f2afc" defer></script>

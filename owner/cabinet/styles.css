@@ -1106,3 +1106,84 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
   #support-email-form:not([hidden]) { column-gap: 4px; }
   #support-email-save { min-width: 0; padding-inline: 5px; }
 }
+
+.profile-plans { margin-top: 72px; }
+.profile-plans .plans-intro { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin: 24px 0 16px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.plans-intro .plan-price { color: var(--text-soft); text-align: right; margin-left: auto; }
+.plans-intro .plan-status { color: var(--green); }
+.profile-plans p { color: var(--muted, #929aa1); font-size: 14px; line-height: 1.5; margin: 6px 0 16px; }
+.profile-plans form { border-top: 1px solid var(--line, #292e32); padding-top: 22px; }
+.profile-plans fieldset { min-width: 0; border: 0; padding: 0 0 10px; margin: 0 0 20px; }
+.profile-plans legend { color: var(--muted); font-size: 11px; font-weight: 400; padding: 0; }
+.profile-plans label { display: flex; align-items: center; gap: 14px; padding: 14px; min-height: 44px; cursor: pointer; border-radius: 6px; }
+
+.profile-plans input { width: 16px; height: 16px; margin: 0; accent-color: #d7dce0; }
+.plan-columns { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1fr); gap: 8px; }
+#standard-terms { display: flex; padding: 0; margin: 0; border: 0; }
+#standard-terms label { flex: 1; align-items: flex-start; line-height: 16px; white-space: nowrap; }
+.plan-columns { align-items: start; }
+.profile-plans .renew-title { color: var(--text); font-size: 13px; }
+.renew-caption { display: block; margin: 4px 0; color: var(--muted); }
+#support-email-opt, .plan-columns input[type="radio"] { appearance: none; flex: none; border: 1px solid currentColor; border-radius: 3px; }
+#support-email-opt:checked, .plan-columns input[type="radio"]:checked { border-color: transparent; background: transparent; color: var(--green); }
+#support-email-opt:checked::before, .plan-columns input[type="radio"]:checked::before { content: ""; display: block; width: 6px; height: 12px; margin: -1px auto 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#standard-terms small { display: block; color: var(--muted); }
+#plan-preview-result:empty { display: none; }
+
+.profile-plans form, .profile-plans form p, .profile-plans form button { font-size: 11px; }
+.profile-plans label:has(input:disabled) { color: var(--muted); opacity: .65; cursor: default; }
+#standard-description, #club-condition { margin-left: 14px; color: var(--muted); }
+@media (max-width: 650px) { .plan-columns { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); } #standard-terms label { padding-inline: 2px; gap: 4px; } }
+
+#standard-description { display: block; text-align: left; }
+.plan-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+#plan-destination { align-self: flex-start; line-height: 16px; color: var(--muted); }
+
+.profile-plans .plan-actions button {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 10px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  border-color: #89939d;
+  background: #2e3237;
+  color: #f2f3f5;
+}
+.profile-plans .plan-actions button:disabled {
+  transform: none;
+  border-color: #414a53;
+  background: #15181b;
+  color: #969da5;
+  cursor: default;
+}
+
+@media (max-width: 650px) {
+  .plan-separator, #plan-destination br { display: none; }
+  .plans-intro .plan-separator + .plan-status, .broker-caption { display: block; }
+  .plan-actions { flex-direction: column; align-items: stretch; gap: 4px; }
+  .plan-columns { grid-template-columns: minmax(max-content, .9fr) minmax(0, 1.1fr); }
+  .plan-columns > div > label { min-height: 32px; padding: 8px 0 2px 6px; justify-content: flex-start; }
+  #standard-terms label { padding-top: 11px; }
+  #standard-description, #club-condition:not([hidden]) {
+    display: block;
+    margin-left: 6px;
+    font-size: 8px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+}
+
+#support-email-opt { width: 13px; height: 13px; background: transparent; }
+@media (min-width: 821px) {
+  .content:has(#view-profile:not([hidden])) { padding-block: 12px; }
+  .profile-plans { margin-top: clamp(16px, calc(100dvh - 690px), 34px); }
+}
+
+.plan-columns label, #standard-terms label { padding-inline-start: 0; }
+.plan-columns > div > label { padding-inline-start: 0; }
+#standard-description, #club-condition:not([hidden]) { margin-inline-start: 0; }
+
+#plan-preview-result:not(:empty) { display: block; margin-top: 6px; line-height: 16px; color: var(--muted); }
+
+#profile-plan-paid:not([hidden]) { display: block; }
