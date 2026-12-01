@@ -284,6 +284,7 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.65; stro
 .aside-label svg { width: 42px; height: 42px; border-radius: 50%; background: var(--gold-soft); padding: 9px; }
 .next-step-card h3 { margin: 14px 0 8px; font-size: 18px; font-weight: 540; }
 .next-step-card p { min-height: 65px; margin: 0 0 20px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+#access-pause-note { margin: 0; color: var(--red); font-size: 12px; line-height: 1.45; }
 .access-card dl { display: grid; gap: 17px; margin: 21px 0 24px; }
 .access-card dl div { display: flex; justify-content: space-between; gap: 20px; }
 .access-card dt { color: var(--muted); font-size: 11px; }
