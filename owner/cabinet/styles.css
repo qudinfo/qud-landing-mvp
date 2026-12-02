@@ -280,7 +280,7 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.65; stro
 .strategy-preview .button { align-self: flex-end; width: auto; min-height: 40px; margin-top: 18px; }
 
 .next-step-card, .access-card, .help-card { padding: 24px; }
-.aside-label { display: flex; align-items: flex-start; justify-content: space-between; color: var(--gold); font-size: 10px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+.aside-label { display: flex; align-items: center; gap: 12px; color: var(--gold); font-size: 10px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
 .aside-label svg { width: 42px; height: 42px; border-radius: 50%; background: var(--gold-soft); padding: 9px; }
 .next-step-card h3 { margin: 14px 0 8px; font-size: 18px; font-weight: 540; }
 .next-step-card p { min-height: 65px; margin: 0 0 20px; color: var(--muted); font-size: 11px; line-height: 1.55; }
