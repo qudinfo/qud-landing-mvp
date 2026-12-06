@@ -15,7 +15,7 @@
 
   window.qudSendTraderLead = async ({email, telegram = '', message = '', referral = storedPilotCode(), entryPoint}) => {
     const code = normalizeCode(referral);
-    const payload = {role:'strategy_owner', email:email.trim(), telegram:telegram.trim(), message:message.trim(), consent:true, source:'landing', entry_point:entryPoint, lead_intent:'tda_trial', referral_code:code};
+    const payload = {role:'strategy_owner', email:email.trim(), telegram:telegram.trim(), message:message.trim(), consent:true, source:'trader_map_ru', entry_point:entryPoint, lead_intent:'tda_trial', referral_code:code};
     const response = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)});
     if (!response.ok) throw new Error('Lead submission failed');
     if (entryPoint === 'trader_map_trial') {
