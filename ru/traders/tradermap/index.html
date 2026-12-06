@@ -1365,7 +1365,7 @@ Private Capital — отдельный контур для стратегий, �
 QUD предоставляет аналитическую инфраструктуру для независимых трейдеров. Исторические результаты не гарантируют будущих результатов, а статус стратегии, доступ к капиталу и размер выплат не являются гарантированными. Условия участия и выплат определяются действующими регламентами QUD и могут изменяться в установленном порядке. Трейдер самостоятельно принимает торговые решения и несёт связанные с ними рыночные риски.
 </div>
 
-<script src="./trader-leads.js?v=2"></script>
+<script src="./trader-leads.js?v=3"></script>
 <script>
 (() => {
 'use strict';
@@ -1530,7 +1530,7 @@ event.preventDefault(); formStatus.textContent='';
 if(!validateEmail()){emailInput.focus();return;}
 if(!form.elements.consent.checked){formStatus.textContent='Подтвердите согласие на обработку данных.';form.elements.consent.focus();return;}
 submitButton.disabled=true;formStatus.textContent='Отправляем заявку…';
-try{await window.qudSendTraderLead({email:emailInput.value,referral:referralInput.value,entryPoint:'trader_map_trial'});form.reset();formStatus.textContent='Заявка отправлена. Мы свяжемся с вами по электронной почте.';}
+try{await window.qudSendTraderLead({email:emailInput.value,referral:referralInput.value,message:'TDA Trial',entryPoint:'trader_map_trial'});form.reset();formStatus.textContent='Заявка отправлена. Мы свяжемся с вами по электронной почте.';}
 catch(error){console.error(error);formStatus.textContent='Не удалось отправить заявку. Попробуйте ещё раз.';}
 finally{submitButton.disabled=false;}
 });
