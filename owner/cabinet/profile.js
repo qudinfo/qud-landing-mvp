@@ -145,24 +145,42 @@
     return 'с ' + date(start) + ' по ' + date(end);
   }
 
+  function currentAccess(data) {
+    // Older responses keep the active brokerage period beside the ordinary plan.
+    const start = data.club_period_start;
+    const end = data.club_period_end;
+    if (data.broker_account_active !== true || !start || !end ||
+        (data.access_type === 'Клубный' && ['3 мес','6 мес'].includes(data.tariff))) return data;
+    const [year, month, day] = start.split('-').map(Number);
+    const months = [3,6].find(term => {
+      const anniversaryMonth = month - 1 + term;
+      const beforeAnniversary = Date.UTC(year, anniversaryMonth, day - 1);
+      const monthEnd = Date.UTC(year, anniversaryMonth + 1, 0);
+      return Math.min(beforeAnniversary, monthEnd) === Date.parse(end);
+    });
+    return {...data, access_active:true, access_type:'Клубный', period_start:start, period_end:end,
+      tariff:months ? months + ' мес' : ''};
+  }
+
   function showAccess(data) {
     const active = data?.access_active === true;
+    const period = data?.period_start && data?.period_end ? formatPeriod(data.period_start, data.period_end) : '';
     const status = el('overview-access-status');
     status.textContent = data ? (active ? 'Активно' : 'Не активно') : '—';
     el('access-pause-note').hidden = !data || active || !data.period_end;
     status.dataset.accessStatus = active ? 'active' : 'inactive';
     el('overview-access-type').textContent = data?.access_type || '—';
     el('overview-tariff').textContent = data?.tariff || '—';
-    el('overview-period').textContent = data?.period_start && data?.period_end
-      ? formatPeriod(data.period_start, data.period_end) : 'Не назначен';
+    el('overview-period').textContent = period || 'Не назначен';
     el('profile-plan-label').textContent = data && !active ? 'Период доступа' : 'Текущий';
     el('profile-plan-type').textContent = data?.access_type || '—';
     el('profile-plan-tariff').textContent = data?.tariff || '—';
-    el('profile-plan-period').textContent = data?.period_start && data?.period_end
-      ? formatPeriod(data.period_start, data.period_end) : '';
-    el('profile-plan-paid').hidden = !data?.renewals?.some(r =>
+    el('profile-plan-period').textContent = period;
+    const paidClub = active && data.access_type === 'Клубный' && data.broker_account_active === true;
+    const paidStandard = data?.renewals?.some(r =>
       r.start === data.period_start && r.end === data.period_end &&
       r.type === data.access_type && r.tariff === data.tariff);
+    el('profile-plan-paid').hidden = !(paidClub || paidStandard);
     window.dispatchEvent(new CustomEvent('owner:access', {detail:{active, loaded:Boolean(data)}}));
   }
 
@@ -185,7 +203,7 @@
   window.setInterval(refreshAccess, 60000);
 
   const planForm = el('standard-plan');
-  const clubPlan = el('club-plan');
+  const standardPlan = planForm.querySelector('input[value=standard]');
   const terms = el('standard-terms');
   const planResult = el('plan-preview-result');
   const planOptions = planForm.querySelector('fieldset');
@@ -196,10 +214,18 @@
   let sendingFor = '';
   const draftKey = key => key + '.delivery';
 
+  function storedStandard(key) {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(key)); } catch { saved = null; }
+    if (saved?.type === 'Стандарт') return saved;
+    if (localStorage.getItem(key) !== null) localStorage.removeItem(key);
+    return null;
+  }
+
   function pendingPlan() {
     if (!owner) return null;
     if (profile?.open_renewal) return profile.open_renewal;
-    const pending = JSON.parse(localStorage.getItem(pendingKey()));
+    const pending = storedStandard(pendingKey());
     if (!pending) return null;
     if (pending.id && profile?.renewals?.some(r => r.id === pending.id)) {
       localStorage.removeItem(pendingKey());
@@ -211,25 +237,25 @@
   function updatePlan() {
     const pending = pendingPlan();
     const scheduled = profile?.renewals?.find(r => r.state === 'scheduled');
-    if (pending || scheduled) planForm.reset();
-    const draft = owner && JSON.parse(localStorage.getItem(draftKey(pendingKey())));
-    if (draft && !pending) {
-      planForm.elements.plan.value = draft.type === 'Стандарт' ? 'standard' : 'club';
+    const club = profile?.broker_account_active === true;
+    if (pending || scheduled || club) planForm.reset();
+    const draft = owner && storedStandard(draftKey(pendingKey()));
+    if (draft && !pending && !club) {
+      standardPlan.checked = true;
       planForm.elements.months.value = draft.months;
     }
     const sending = Boolean(owner) && sendingFor === owner;
-    planOptions.disabled = !profile || Boolean(pending || scheduled || draft || sending);
-    clubPlan.disabled = profile?.broker_account_active !== true;
-    el('club-condition').hidden = !clubPlan.disabled;
-    if (clubPlan.disabled) clubPlan.checked = false;
-    const standard = planForm.elements.plan.value === 'standard';
-    terms.disabled = !standard;
-    planButton.disabled = !profile || Boolean(pending || scheduled || sending) || !(clubPlan.checked || (standard && planForm.elements.months.value));
+    planOptions.disabled = !profile || club || Boolean(pending || scheduled || draft || sending);
+    terms.disabled = !standardPlan.checked;
+    planButton.disabled = !profile || club || Boolean(pending || scheduled || sending) ||
+      !standardPlan.checked || !['3','6'].includes(planForm.elements.months.value);
     planHint.hidden = Boolean(pending || scheduled);
+    el('plan-chat-hint').hidden = club;
+    el('plan-club-hint').hidden = !club;
     planResult.textContent = pending ? 'Заявка отправлена в чат поддержки.'
       : scheduled ? 'Продление оформлено. ' + scheduled.type + ' · ' + scheduled.tariff + ' · ' + formatPeriod(scheduled.start, scheduled.end)
       : sending ? 'Отправляем заявку…'
-      : draft ? 'Доставка пока не подтверждена. Повторите отправку.' : '';
+      : draft && !club ? 'Доставка пока не подтверждена. Повторите отправку.' : '';
   }
   window.addEventListener('storage', event => {
     if (event.key === pendingKey() || event.key === draftKey(pendingKey()) || event.key === null) updatePlan();
@@ -242,23 +268,21 @@
     const sender = owner;
     const key = pendingKey();
     const months = planForm.elements.months.value;
-    const club = clubPlan.checked;
     const draft = {
       id: crypto.randomUUID(),
       months,
-      type: club ? 'Клубный' : 'Стандарт',
-      tariff: club ? 'Персонально' : months + ' мес',
+      type: 'Стандарт',
+      tariff: months + ' мес',
       previousStart: profile.period_start,
       previousEnd: profile.period_end,
-      message: club ? 'Отправляю заявку на продление доступа. Клубный · Персонально.'
-        : 'Отправляю заявку на продление доступа. Стандарт · ' + months + ' мес · $' + (months === '3' ? '30' : '50') + '.'
+      message: 'Отправляю заявку на продление доступа. Стандарт · ' + months + ' мес · $' + (months === '3' ? '30' : '50') + '.'
     };
     sendingFor = sender;
     updatePlan();
     try {
       await navigator.locks.request(key, async () => {
-        if (owner !== sender || pendingPlan()) return;
-        const saved = JSON.parse(localStorage.getItem(draftKey(key))) || draft;
+        if (owner !== sender || profile?.broker_account_active || pendingPlan()) return;
+        const saved = storedStandard(draftKey(key)) || draft;
         localStorage.setItem(draftKey(key), JSON.stringify(saved));
         const response = await fetch('/owner/api/support', {
           method: 'POST', credentials: 'same-origin', cache: 'no-store',
@@ -266,6 +290,11 @@
           body: JSON.stringify({message_id: saved.id, message: saved.message})
         });
         const result = await response.json();
+        if (result?.error === 'CLUB_ACCESS_INCLUDES_VP') {
+          localStorage.removeItem(draftKey(key));
+          if (owner === sender) await refreshAccess();
+          return;
+        }
         if (!response.ok || result.ok !== true) throw Error('Delivery unconfirmed');
         const accepted = result.renewal_request || saved;
         localStorage.setItem(key, JSON.stringify(accepted));
@@ -323,12 +352,13 @@
   async function request(method, body) {
     const response = await fetch('/owner/api/profile', {
       method, credentials: 'same-origin', cache: 'no-store',
+      ...(method === 'GET' ? {signal:AbortSignal.timeout(25000)} : {}),
       headers: {'X-QUD-Profile-Owner': owner, ...(body ? {'Content-Type': 'application/json'} : {})},
       ...(body ? {body: JSON.stringify(body)} : {})
     });
     const data = await response.json();
     if (!response.ok || !data.ok || !data.profile) throw new Error(data.error || 'PROFILE_UNAVAILABLE');
-    return data.profile;
+    return currentAccess(data.profile);
   }
 
   async function load() {
@@ -346,6 +376,7 @@
       if (generation !== token) return;
       el('owner-profile-state').textContent = 'Не удалось загрузить профиль.';
       retry.hidden = false;
+      if (!profile) window.dispatchEvent(new Event('owner:profile-unavailable'));
     }
   }
 
@@ -419,6 +450,18 @@
     status.textContent = el('owner-profile-state').textContent = '';
     retry.hidden = true;
     render();
-    if (owner) load();
+    if (owner && event.detail.profile) {
+      // Let the other session listeners set their owner before enabling owner views.
+      const currentGeneration = generation;
+      queueMicrotask(() => {
+        if (generation !== currentGeneration) return;
+        profile = currentAccess(event.detail.profile);
+        renderNotice();
+        render();
+      });
+    } else if (owner) {
+      load();
+    }
   });
 })();
+

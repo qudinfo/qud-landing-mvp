@@ -7,8 +7,8 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070b0e">
   <title>Обзор — QUD Capital Owner</title>
-  <link rel="stylesheet" href="./styles.css?v=a117ee2562ff">
-  <link rel="stylesheet" href="./portfolio.css?v=20261123-neutral-returns">
+  <link rel="stylesheet" href="./styles.css?v=7178416c94b6">
+  <link rel="stylesheet" href="./portfolio.css?v=e45c53c1ca4c">
 <link rel="stylesheet" href="./login-design.css?v=f22d2bc7098e">
 </head>
 <body>
@@ -85,7 +85,7 @@
         <button class="nav-item is-active" type="button" data-view="overview" aria-label="Обзор" aria-current="page"><svg class="nav-icon"><use href="#icon-overview"></use></svg><span class="nav-text">Обзор</span></button>
         <button class="nav-item" type="button" data-view="strategies" aria-label="Стратегии"><svg class="nav-icon"><use href="#icon-strategies"></use></svg><span class="nav-text">Стратегии</span></button>
         <button class="nav-item" type="button" data-view="portfolio" aria-label="Virtual Portfolio"><svg class="nav-icon"><use href="#icon-portfolio"></use></svg><span class="nav-text">Virtual Portfolio</span></button>
-        <button class="nav-item" type="button" disabled title="Раздел готовится" aria-label="Брокерский счёт"><svg class="nav-icon"><use href="#icon-account"></use></svg><span class="nav-text">Брокерский счёт</span></button>
+        <button class="nav-item" type="button" data-view="real-account" aria-label="Брокерский счёт"><svg class="nav-icon"><use href="#icon-account"></use></svg><span class="nav-text">Брокерский счёт</span></button>
         <button class="nav-item" type="button" disabled title="Раздел готовится" aria-label="Документы и регламенты"><svg class="nav-icon"><use href="#icon-documents"></use></svg><span class="nav-text">Документы<br>и регламенты</span></button>
       </nav>
 
@@ -148,7 +148,7 @@
             </div>
 
             <aside class="overview-aside">
-              <section class="next-step-card panel"><div class="aside-label"><svg aria-hidden="true"><use href="#icon-account"></use></svg><span>Инвестиционный<br>уровень</span></div><h3>Брокерский счёт</h3><p>Переход к работе с реальным капиталом через брокерский счёт — для участия в стратегиях QUD с целью потенциального прироста капитала.</p><button class="button button-outline full-width" type="button" disabled>Раздел готовится</button></section>
+              <section class="next-step-card panel"><div class="aside-label"><svg aria-hidden="true"><use href="#icon-account"></use></svg><span>Инвестиционный<br>уровень</span></div><h3>Брокерский счёт</h3><p>Переход к работе с реальным капиталом через брокерский счёт — для участия в стратегиях QUD с целью потенциального прироста капитала.</p><button class="button button-outline full-width" type="button" data-open-view="real-account">Открыть раздел</button></section>
               <section class="access-card panel"><p class="eyebrow">Ваш доступ</p><dl><div><dt>Статус</dt><dd id="overview-access-status" data-access-status="inactive">Вход не подтверждён</dd></div><div><dt>Тип доступа</dt><dd id="overview-access-type">—</dd></div><div><dt>Тариф</dt><dd id="overview-tariff">—</dd></div><div><dt>Период</dt><dd id="overview-period">—</dd></div></dl><p id="access-pause-note" hidden>Наблюдение остановлено.<br>Доступ завершен, обратитесь в поддержку</p></section>
               <section class="help-card panel"><p class="eyebrow">Ответы на вопросы</p><small>Раздел готовится</small><button type="button" disabled><svg><use href="#icon-help"></use></svg><span><strong>Как работает QUD</strong></span></button><button type="button" disabled><svg><use href="#icon-help"></use></svg><span><strong>Частые вопросы</strong></span></button><button type="button" disabled><svg><use href="#icon-shield"></use></svg><span><strong>Регламент QUD</strong></span></button><button type="button" disabled><svg><use href="#icon-file"></use></svg><span><strong>Условия доступа</strong></span></button><button type="button" disabled><svg><use href="#icon-help"></use></svg><span><strong>Риски</strong></span></button></section>
             </aside>
@@ -175,7 +175,7 @@
           <div id="access-view" hidden><p role="status" id="access-message">Для просмотра портфеля войдите в кабинет.</p></div>
           <div id="workspace" hidden>
             <section class="vp-summary" aria-labelledby="vp-summary-title">
-              <div class="vp-summary-toolbar"><h2 class="eyebrow" id="vp-summary-title">Мой Virtual Portfolio</h2><div class="vp-summary-refresh"><button id="vp-refresh" type="button" aria-label="Обновить данные портфеля" title="Обновить данные портфеля"><svg aria-hidden="true"><use href="#icon-refresh"></use></svg></button><span id="update-label" role="status">Загрузка данных…</span></div><span class="status-badge" id="portfolio-status" hidden>—</span></div>
+              <div class="vp-summary-toolbar"><h2 class="eyebrow" id="vp-summary-title">Мой Virtual Portfolio</h2><div class="vp-summary-refresh"><button id="vp-refresh" class="refresh-icon" type="button" aria-label="Обновить данные портфеля" title="Обновить данные портфеля"><svg aria-hidden="true"><use href="#icon-refresh"></use></svg></button><span id="update-label" role="status">Загрузка данных…</span></div><span class="status-badge" id="portfolio-status" hidden>—</span></div>
               <span id="portfolio-identity" hidden>Получение портфеля…</span>
               <div class="vp-summary-body">
                 <div class="vp-metrics">
@@ -239,20 +239,63 @@
         </section>
 
         <section class="view broker-view" id="view-real-account" data-title="Брокерский счёт" aria-labelledby="account-title" hidden>
+          <div class="broker-intro">
+            <p>Подключение стратегии QUD к брокерскому счёту позволяет совершать сделки с вашим капиталом по правилам выбранной стратегии. До подключения вы можете оценить её результаты и риски в Virtual Portfolio.</p>
+            <p>Для подключения стратегии вы самостоятельно открываете счёт у лицензированного брокера с поддержкой терминала MetaTrader 5 и подаёте заявку в этом разделе. Стратегии предусматривают торговлю валютными парами на международном валютном рынке (Forex). Средства остаются на вашем счёте, и право на их вывод принадлежит только вам. QUD отвечает за подключение стратегии и контролирует соблюдение установленных лимитов риска.</p>
+          </div>
           <div class="page-heading broker-heading">
             <p class="eyebrow" id="account-title">Документы и инструкции</p>
             <div class="broker-documents" aria-label="Регламенты по брокерскому счёту">
               <details class="broker-document-card panel" name="broker-document">
-                <summary><svg><use href="#icon-file"></use></svg><span><strong>Порядок открытия счёта</strong><small>Краткая инструкция и регламент</small></span><span class="broker-document-chevron" aria-hidden="true">⌄</span></summary>
-                <div class="broker-document-content"><p>Изучите порядок открытия, подготовьте необходимые сведения и пройдите оформление через официальный канал выбранного брокера. После открытия сохраните данные счёта для дальнейшего подключения в QUD.</p><button type="button" data-demo-action="document">Открыть регламент ↗</button><small>Ссылка на внешний регламент будет добавлена.</small></div>
+                <summary><svg><use href="#icon-file"></use></svg><span><strong>Порядок открытия счёта</strong><small>Шаг 1. Откройте счёт у брокера</small></span><span class="broker-document-chevron" aria-hidden="true">⌄</span></summary>
+                <div class="broker-document-content">
+                  <ol>
+                    <li>Выберите лицензированного брокера с поддержкой MetaTrader 5. Зарегистрируйтесь и подтвердите личность на официальном сайте или в приложении брокера.</li>
+                    <li>В кабинете брокера выберите торговый счёт MT5 для валютных пар. Ознакомьтесь с условиями и оформите заявку на открытие счёта.</li>
+                    <li>Дождитесь подтверждения об открытии счёта и получите у брокера реквизиты MT5. Для добавления счёта в QUD понадобятся логин и главный пароль.</li>
+                  </ol>
+                </div>
               </details>
               <details class="broker-document-card panel" name="broker-document">
-                <summary><svg><use href="#icon-shield"></use></svg><span><strong>Условия подключения</strong><small>Краткая инструкция и регламент</small></span><span class="broker-document-chevron" aria-hidden="true">⌄</span></summary>
-                <div class="broker-document-content"><p>Перед подачей заявки проверьте требования к владельцу, брокеру и типу счёта. Точные критерии и порядок проверки будут приведены в утверждённом регламенте.</p><button type="button" data-demo-action="document">Открыть регламент ↗</button><small>Ссылка на внешний регламент будет добавлена.</small></div>
+                <summary><svg><use href="#icon-shield"></use></svg><span><strong>Условия подключения</strong><small>Шаг 2. Добавьте счёт в QUD</small></span><span class="broker-document-chevron" aria-hidden="true">⌄</span></summary>
+                <div class="broker-document-content">
+                  <ol>
+                    <li>В кабинете QUD перейдите в «Мои брокерские счета» и нажмите «Добавить счёт». Укажите название брокера, логин MT5 в поле «Номер счёта» и мастер-пароль. Сохраните счёт.</li>
+                    <li>В разделе «Подключение к стратегиям» нажмите «Новая заявка». Выберите стратегию, период обслуживания и добавленный счёт.</li>
+                    <li>Укажите торговые инструменты и предел риска на одну позицию. Перед отправкой сверьте стратегию, период и стоимость в блоке «Предварительный расчёт».</li>
+                  </ol>
+                </div>
+              </details>
+              <details class="broker-document-card panel" name="broker-document">
+                <summary><svg aria-hidden="true"><use href="#icon-shield"></use></svg><span><strong>Про риски</strong><small>Как QUD контролирует риск</small></span><span class="broker-document-chevron" aria-hidden="true">⌄</span></summary>
+                <div class="broker-document-content">
+                  <p>QUD настраивает ваш брокерский счёт по параметрам заявки и подключает его к выбранной стратегии, которой управляет трейдер. Сведения о вашем счёте, включая реквизиты и баланс, трейдеру недоступны.</p>
+                  <p>Подключением управляет QUD и на своих серверах обеспечивает его непрерывную работу и автоматизированный двухфакторный контроль соблюдения лимитов риска<sup aria-describedby="broker-risk-footnote">*</sup>. При достижении лимитов просадки ваш брокерский счёт автоматически отключается от стратегии.</p>
+                  <p>Вывод и пополнение средств вы самостоятельно проводите через брокера. <strong>Обязательно заранее уведомите поддержку QUD о каждой такой операции</strong>, поскольку на счёте могут быть открытые позиции.</p>
+                  <small id="broker-risk-footnote">* При резком критическом изменении цены убыток может превысить расчётный предел.</small>
+                  <button type="button" disabled aria-describedby="broker-risk-regulation-note">Подробней о рисках ↗</button>
+                  <small id="broker-risk-regulation-note">Справочная информация, в т.ч. налоги</small>
+                </div>
               </details>
               <details class="broker-document-card panel" id="broker-tariffs" name="broker-document">
-                <summary><svg><use href="#icon-percent"></use></svg><span><strong>Тарифы</strong><small>Краткое описание и регламент</small></span><span class="broker-document-chevron" aria-hidden="true">⌄</span></summary>
-                <div class="broker-document-content"><p>Здесь появятся стоимость подключения, периодические платежи и другие применимые расходы после утверждения тарифов. До публикации регламента суммы не показываются.</p><button type="button" data-demo-action="document">Открыть регламент ↗</button><small>Ссылка на внешний регламент будет добавлена.</small></div>
+                <summary><svg aria-hidden="true"><use href="#icon-percent"></use></svg><span><strong>Тарифы</strong><small>Стоимость на 3 и 6 месяцев</small></span><span class="broker-document-chevron" aria-hidden="true">⌄</span></summary>
+                <div class="broker-document-content">
+                  <p>Вы оплачиваете сервисное обслуживание. QUD подключает ваш счёт к выбранной стратегии, поддерживает работу подключения и контролирует лимиты риска.</p>
+                  <table class="broker-tariff-table">
+                    <caption>Стоимость за весь период, USD</caption>
+                    <thead>
+                      <tr><th scope="col">Trust Score</th><th scope="col">3 мес.</th><th scope="col">6 мес.</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr data-tariff-level="59"><th scope="row">До 59</th><td data-months="3" data-amount="195">$195</td><td data-months="6" data-amount="345">$345</td></tr>
+                      <tr data-tariff-level="79"><th scope="row">До 79</th><td data-months="3" data-amount="295">$295</td><td data-months="6" data-amount="525">$525</td></tr>
+                      <tr data-tariff-level="100"><th scope="row">Все уровни (до 100)</th><td><span aria-hidden="true">—</span><span class="visually-hidden">Недоступно</span></td><td data-months="6" data-amount="675">$675</td></tr>
+                    </tbody>
+                  </table>
+                  <p>Trust Score (TS) — оценка QUD от 0 до 100 баллов. Она показывает, как трейдер управляет риском по данным его торговой истории. Тариф включает все стратегии с оценкой до указанного балла включительно. Посмотреть TS можно в карточке каждой стратегии в разделе <a href="#strategies" data-open-view="strategies">«Стратегии»</a>.</p>
+                  <button type="button" disabled aria-describedby="broker-tariff-regulation-note">Подробнее о тарифах и оплате ↗</button>
+                  <small id="broker-tariff-regulation-note">Ссылка появится после публикации регламента.</small>
+                </div>
               </details>
             </div>
           </div>
@@ -262,56 +305,99 @@
               <div class="section-heading broker-accounts-heading">
                 <p class="eyebrow" id="broker-accounts-title">Мои брокерские счета</p>
               </div>
-              <div class="broker-account-card panel">
-                <details class="broker-account-entry">
-                  <summary><strong id="broker-account-name">Новый брокерский счёт</strong><svg class="broker-account-chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
-                  <div class="broker-account-detail">
-                    <div class="broker-account-detail-head"><span class="broker-account-badge" id="broker-account-badge">Заявка № —</span><span class="status-chip" id="broker-account-status">Не подключён</span></div>
-                    <p id="broker-account-description">После подключения здесь появятся подтверждённые данные счёта и выбранной стратегии.</p>
-                    <div class="broker-account-fields">
-                      <div class="broker-account-field-group" role="group" aria-label="Реквизиты брокера">
-                        <span>Брокер <strong id="broker-account-broker">—</strong></span>
-                        <span>Номер счёта <strong id="broker-account-number">—</strong></span>
-                        <span class="broker-password-field" id="broker-password-field" hidden>Мастер-пароль <span class="broker-password-control"><strong id="broker-password-value">••••••••</strong><button id="broker-password-toggle" type="button" aria-label="Показать мастер-пароль" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-eye"></use></svg></button></span></span>
-                      </div>
-                      <div class="broker-account-field-group" role="group" aria-label="Подключение стратегии">
-                        <span>Состояние <strong id="broker-account-state">Ожидает подключения</strong></span>
-                        <span>Стратегия <strong>—</strong></span>
-                        <span>Дата подключения <strong>—</strong></span>
+              <div class="broker-account-grid">
+                <button class="broker-add-account" id="open-broker-account" type="button" aria-haspopup="dialog" aria-controls="broker-account-dialog" disabled>
+                  <span class="broker-add-icon" aria-hidden="true"></span>
+                  <span>Добавить счёт</span>
+                </button>
+                <p class="broker-account-status" id="broker-accounts-status" role="status"></p>
+                <button class="button button-secondary" id="retry-broker-accounts" type="button" hidden>Повторить</button>
+                <div class="broker-account-card" hidden></div>
+                <template id="broker-account-template">
+                  <details class="broker-account-entry panel">
+                    <summary>
+                      <strong data-account-name></strong>
+                      <small data-account-active-strategy hidden title="Активная стратегия"></small>
+                      <svg class="broker-account-chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                    </summary>
+                    <div class="broker-account-detail">
+                      <div class="broker-account-fields">
+                        <div class="broker-account-field-group" role="group" aria-label="Реквизиты брокера">
+                          <span>Брокер <strong data-account-broker></strong></span>
+                          <span>Номер счёта <strong data-account-number></strong></span>
+                        </div>
+                        <div class="broker-account-field-group" role="group" aria-label="Подключение стратегии">
+                          <span>Состояние <strong data-account-status></strong></span>
+                          <span>Стратегия <strong data-account-strategy>—</strong></span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </details>
+                  </details>
+                </template>
               </div>
-              <button class="button button-secondary broker-add-account" id="open-broker-account" type="button">+ Добавить брокерский счёт</button>
             </section>
 
             <section class="broker-connect broker-connect-aside" aria-labelledby="broker-application-title">
-              <h3 class="eyebrow" id="broker-application-title">Новое подключение к стратегии</h3>
-              <div class="broker-connect-actions"><button class="button button-primary" id="open-broker-application" type="button">Новая заявка <svg><use href="#icon-arrow"></use></svg></button><details class="broker-guide"><summary>Как подать заявку <span aria-hidden="true">⌄</span></summary><div class="broker-guide-content panel"><ol><li>Изучите документы и условия подключения.</li><li>Выберите стратегию, брокерский счёт и параметры обслуживания.</li><li>Проверьте данные перед отправкой в QUD.</li></ol><button type="button" data-demo-action="document">Полная инструкция ↗</button><small>Внешняя ссылка будет добавлена после утверждения документа.</small></div></details></div>
-              <div class="broker-terminal-context"><p class="eyebrow">Сделки на графике</p>
+              <h3 class="eyebrow" id="broker-application-title">Подключение к стратегиям</h3>
+              <div class="broker-connect-actions">
+                <div class="broker-application-inline"><button class="broker-add-account" id="open-broker-application" type="button" aria-haspopup="dialog" aria-controls="broker-application-dialog"><span class="broker-add-icon" aria-hidden="true"></span><span>Новая заявка</span></button><details class="broker-guide"><summary class="metric-help" aria-label="Как подать заявку">?</summary><div class="broker-guide-content panel"><ol><li>Изучите документы и условия подключения.</li><li>Выберите стратегию, брокерский счёт и параметры обслуживания.</li><li>Проверьте данные перед отправкой в QUD.</li></ol><button type="button" data-demo-action="document">Полная инструкция ↗</button><small>Внешняя ссылка будет добавлена после утверждения документа.</small></div></details></div>
                 <div class="broker-terminal-inline">
                   <a class="broker-terminal-wordmark" href="https://web.metatrader.app/terminal" target="_blank" rel="noopener noreferrer" aria-label="Открыть WebTerminal в новой вкладке"><svg aria-hidden="true"><use href="#icon-globe"></use></svg>WebTerminal</a>
                   <details class="broker-terminal-guide">
-                    <summary>Как войти <span aria-hidden="true">⌄</span></summary>
+                    <summary class="metric-help" aria-label="Как войти">?</summary>
                     <div class="broker-terminal-guide-content panel"><ol><li>Откройте WebTerminal по ссылке.</li><li>Выберите сервер брокера и укажите номер счёта.</li><li>Введите инвесторский пароль, затем откройте график, позиции или историю операций.</li></ol><p>Если сервер брокера недоступен, используйте WebTerminal на его сайте. Пароль вводится только в терминале, не в кабинете QUD.</p></div>
                   </details>
                 </div>
               </div>
+              <section class="broker-history" aria-labelledby="broker-history-title">
+                <div class="broker-history-heading">
+                  <h4 id="broker-history-title">История</h4>
+                  <button class="refresh-icon" id="refresh-broker-history" type="button" aria-label="Обновить историю заявок" title="Обновить историю заявок"><svg aria-hidden="true"><use href="#icon-refresh"></use></svg></button>
+                </div>
+                <p class="broker-account-status" id="broker-history-status" role="status"></p>
+                <ul id="broker-history-list" aria-live="polite"></ul>
+              </section>
             </section>
 
             <section class="broker-recommendations" aria-labelledby="broker-recommendations-title">
               <h3 class="eyebrow" id="broker-recommendations-title">Выбор брокера</h3>
               <details class="broker-side" open>
                 <summary class="broker-side-heading"><strong>Рекомендуемые брокеры</strong><span class="broker-side-toggle"><span class="broker-toggle-close">Свернуть</span><span class="broker-toggle-open">Показать</span><span class="broker-side-chevron" aria-hidden="true"></span></span></summary>
-                <div class="recommended-brokers panel">
+                <div class="recommended-brokers">
                   <div class="broker-recommendation-list">
-                    <article class="broker-recommendation"><div><strong>Брокер 01</strong><small>Описание условий будет добавлено после согласования.</small></div><button type="button" disabled>Перейти ↗</button></article>
-                    <article class="broker-recommendation"><div><strong>Брокер 02</strong><small>Описание условий будет добавлено после согласования.</small></div><button type="button" disabled>Перейти ↗</button></article>
-                    <article class="broker-recommendation"><div><strong>Брокер 03</strong><small>Описание условий будет добавлено после согласования.</small></div><button type="button" disabled>Перейти ↗</button></article>
+                    <article class="broker-recommendation broker-recommendation-expandable">
+                      <button class="broker-recommendation-toggle" type="button" id="bcs-broker-toggle" aria-label="Сведения о БКС Форекс" aria-expanded="false" aria-controls="bcs-broker-details">
+                        <svg aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                      </button>
+                      <img src="bcs-forex-icon.png" width="32" height="32" alt="">
+                      <div>
+                        <strong>БКС Форекс</strong>
+                        <small><span class="broker-dealer-country">Российский</span> форекс-дилер.<br>Лицензия Банка России<br>№&nbsp;045-14117-020000</small>
+                      </div>
+                      <a class="broker-site-button" href="https://bcs-forex.ru/" target="_blank" rel="noopener noreferrer">На сайт брокера ↗</a>
+                      <section class="broker-recommendation-details" id="bcs-broker-details" aria-label="О БКС Форекс" hidden>
+                        <p>ООО «Брокеркредитсервис – Форекс».<br>Торговля осуществляется через терминал MetaTrader 5.</p>
+                        <dl>
+                          <div><dt>Лицензия с</dt><dd>18.11.2021</dd></div>
+                          <div><dt>ИНН</dt><dd>7702387224</dd></div>
+                          <div><dt>ОГРН</dt><dd>1157746674920</dd></div>
+                        </dl>
+                        <a href="https://cbr.ru/finorg/foinfo?ogrn=1157746674920" target="_blank" rel="noopener noreferrer">Проверить на сайте Банка России</a>
+                        <button class="button button-secondary" type="button" id="open-bcs-instructions" aria-haspopup="dialog" aria-controls="bcs-instructions-dialog">Как подключиться</button>
+                      </section>
+                    </article>
+                    <article class="broker-recommendation">
+                      <img src="alfa-forex-icon.png" width="32" height="32" alt="">
+                      <div><strong>Альфа Форекс</strong><small>Российский форекс-дилер. Торговля валютными парами через MetaTrader 5.</small></div>
+                      <button class="broker-site-button" type="button" disabled>На сайт брокера ↗</button>
+                    </article>
+                    <article class="broker-recommendation">
+                      <img src="finam-forex-icon.png" width="32" height="32" alt="">
+                      <div><strong>Финам Форекс</strong><small>Российский форекс-дилер. Торговля валютными парами через MetaTrader 4 и 5.</small></div>
+                      <button class="broker-site-button" type="button" disabled>На сайт брокера ↗</button>
+                    </article>
                   </div>
-                  <p class="broker-benefit">Владельцам, открывшим счёт у рекомендованного брокера, QUD предоставляет сниженные тарифы на сервисное обслуживание в течение первых двух месяцев после подключения.</p>
-                  <p class="broker-partner-note">Переходы к брокерам могут быть партнёрскими; QUD может получать вознаграждение.</p>
+                  <p class="broker-choice-note">Вы можете выбрать брокера вне списка.<br>Проверьте в официальном реестре финансового регулятора, вправе ли компания, указанная в договоре, оказывать услуги на рынке Форекс. Уточните, обслуживает ли она клиентов из вашей страны. Сравните комиссии и спреды, проверьте условия и сроки вывода средств. Для подключения к QUD нужен счёт с поддержкой MetaTrader 5.</p>
                 </div>
               </details>
             </section>
@@ -370,28 +456,26 @@
                 <form id="standard-plan">
                   <fieldset>
                     <legend class="renew-title">Продлить доступ</legend>
-                    <small class="renew-caption">Выбрать тариф</small>
                     <div class="plan-columns">
                       <div>
-                        <label><input type="radio" name="plan" value="standard" aria-describedby="standard-description">Стандарт</label>
+                        <label>
+                          <input type="radio" name="plan" value="standard" aria-describedby="standard-description">
+                          <span><small>Тариф</small>Стандарт</span>
+                        </label>
                         <small id="standard-description">Наблюдение за стратегиями<br>в Virtual Portfolio</small>
                       </div>
                       <fieldset id="standard-terms" aria-label="Срок Стандарта" disabled>
                         <label><input type="radio" name="months" value="3"><span>3 мес<small>$30</small></span></label>
                         <label><input type="radio" name="months" value="6"><span>6 мес<small>$50</small></span></label>
                       </fieldset>
-                      <div>
-                        <label><input id="club-plan" type="radio" name="plan" value="club" aria-describedby="club-condition" disabled>Клубный</label>
-                        <small id="club-condition">После активации <span class="broker-caption">брокерского счёта</span></small>
-                      </div>
                     </div>
                   </fieldset>
                   <div class="plan-actions">
                     <button type="submit" class="button button-primary" aria-describedby="plan-destination" disabled>Отправить заявку</button>
-                    <small id="plan-destination">Заявка появится<br> в чате поддержки</small>
+                    <small id="plan-destination"><span id="plan-chat-hint">Заявка появится<br> в чате поддержки</span><span id="plan-club-hint" hidden>Стандарт можно оформить<br> после окончания Клубного тарифа.</span></small>
                   </div>
-                  <small id="plan-preview-result" role="status"></small>
                 </form>
+                <small id="plan-preview-result" role="status"></small>
               </section>
             </section>
           </div>
@@ -412,59 +496,256 @@
   </dialog>
 
   <dialog class="broker-application-dialog broker-account-dialog panel" id="broker-account-dialog" aria-labelledby="broker-account-dialog-title">
-    <div class="broker-dialog-header"><div><p class="eyebrow">Мои брокерские счета</p><h2 id="broker-account-dialog-title">Добавить брокерский счёт</h2></div><button class="icon-button" id="close-broker-account" type="button" aria-label="Закрыть форму счёта"><svg><use href="#icon-close"></use></svg></button></div>
-    <form class="broker-application-form" id="broker-account-form" autocomplete="off">
+    <div class="broker-dialog-header"><h2 id="broker-account-dialog-title">Добавить брокерский счёт</h2><button class="icon-button" id="close-broker-account" type="button" aria-label="Закрыть форму счёта"><svg><use href="#icon-close"></use></svg></button></div>
+    <form class="broker-application-form" id="broker-account-form" method="dialog" autocomplete="off">
       <div class="broker-form-field"><label for="broker-account-input-broker">Брокер</label><input id="broker-account-input-broker" name="broker" type="text" maxlength="120" placeholder="Название брокера" required></div>
-      <div class="broker-form-field"><label for="broker-account-input-number">Номер счёта</label><input id="broker-account-input-number" name="account_number" type="text" inputmode="numeric" maxlength="40" placeholder="Номер брокерского счёта" required></div>
-      <div class="broker-form-field"><label for="broker-account-input-password">Мастер-пароль</label><input id="broker-account-input-password" type="password" autocomplete="new-password" maxlength="256" placeholder="Только тестовое значение" aria-describedby="broker-password-help broker-demo-help" required><small id="broker-password-help">Для технического подключения стратегии QUD нужен мастер-пароль. QUD не передаёт данные брокерского счёта трейдеру и другим лицам; информация конфиденциальна.</small></div>
-      <p class="broker-credential-warning" id="broker-demo-help">Демонстрационный режим: пароль виден по нажатию на значок глаза и остаётся только в памяти этой вкладки до выхода или обновления страницы. В QUD он не отправляется. Не вводите действующий мастер-пароль.</p>
-      <div class="broker-account-dialog-actions"><button class="button button-secondary" id="cancel-broker-account" type="button">Отмена</button><button class="button button-primary" type="submit">Добавить тестовый счёт</button></div>
+      <div class="broker-form-field"><label for="broker-account-input-number">Номер счёта</label><input id="broker-account-input-number" name="account_number" type="text" inputmode="numeric" pattern="[0-9]{1,40}" maxlength="40" placeholder="Логин MT5" required></div>
+      <div class="broker-form-field"><label for="broker-account-input-password">Мастер-пароль</label><input id="broker-account-input-password" type="password" autocomplete="new-password" maxlength="256" placeholder="Главный пароль для MT5" aria-describedby="broker-password-help" required><small id="broker-password-help">Уполномоченный администратор QUD использует главный пароль для подключения счёта в MetaTrader 5. После сохранения пароль не отображается в кабинете.</small></div>
+      <p class="broker-account-status" id="broker-account-feedback" role="status"></p>
+      <div class="broker-account-dialog-actions"><button class="button button-secondary" id="cancel-broker-account" type="button">Отмена</button><button class="button button-primary" type="submit">Добавить счёт</button></div>
     </form>
   </dialog>
 
   <dialog class="broker-application-dialog panel" id="broker-application-dialog" aria-labelledby="broker-dialog-title">
-    <div class="broker-dialog-header"><div><p class="eyebrow">Новая заявка</p><h2 id="broker-dialog-title">Заявка на сервисное обслуживание</h2></div><button class="icon-button" id="close-broker-application" type="button" aria-label="Закрыть форму"><svg><use href="#icon-close"></use></svg></button></div>
-    <form class="broker-application-form" id="broker-application-form">
-      <div class="broker-form-field">
-        <label for="application-strategy">Стратегия</label>
-        <select id="application-strategy" name="strategy" required disabled><option value="">Загрузка стратегий…</option></select>
-        <small>QUD выполнит настройку обслуживания для выбранной стратегии.</small>
-      </div>
-      <div class="broker-form-field">
-        <label for="application-period">Период обслуживания</label>
-        <select id="application-period" name="period_months" required><option value="">Выберите период</option><option value="1">1 месяц</option><option value="3">3 месяца</option></select>
-        <small>Для стратегии категории Elite автоматически устанавливается 3 месяца.</small>
-      </div>
-      <div class="broker-form-field">
-        <label for="application-account">Ваш брокерский счёт</label>
-        <select id="application-account" name="broker_account" required disabled><option value="">Нет брокерских счетов</option></select>
-        <small id="application-account-help">Выберите счёт из блока «Мои брокерские счета».</small>
-      </div>
-      <fieldset class="broker-form-field broker-instruments">
-        <legend>Инструменты</legend>
-        <div class="broker-instrument-option">
-          <label for="application-instruments-liquid"><input id="application-instruments-liquid" type="radio" name="instruments" value="liquid" required><span><strong>Основные ликвидные</strong><small>Валютные пары majors; условия проверяет QUD</small></span></label>
-          <details class="broker-instrument-info"><summary aria-label="Показать основные инструменты"><svg aria-hidden="true"><use href="#icon-chevron"></use></svg></summary><div><p>Предварительный перечень основных валютных пар:</p><ul><li>EUR/USD</li><li>GBP/USD</li><li>USD/JPY</li><li>USD/CHF</li><li>USD/CAD</li><li>AUD/USD</li><li>NZD/USD</li></ul><small>Окончательный набор и условия по спреду QUD проверит для выбранного брокера.</small></div></details>
+    <div class="broker-dialog-header"><h2 id="broker-dialog-title">Заявка на сервисное обслуживание</h2><button class="icon-button" id="close-broker-application" type="button" aria-label="Закрыть форму"><svg><use href="#icon-close"></use></svg></button></div>
+    <form class="broker-application-form" id="broker-application-form" method="dialog" novalidate>
+      <section class="broker-application-fields" aria-labelledby="broker-conditions-title">
+        <h3 class="eyebrow" id="broker-conditions-title">Условия обслуживания</h3>
+        <div class="broker-application-inputs">
+          <div class="broker-form-field">
+            <div class="broker-field-heading">
+              <label for="application-strategy">Стратегия</label>
+              <button type="button" class="metric-help" aria-label="Откуда берутся стратегии" data-term-help="Для нового подключения доступны стратегии из каталога QUD. При продлении сохраняется подключённая стратегия.">?</button>
+            </div>
+            <div class="broker-select">
+              <select id="application-strategy" name="strategy" required disabled><option value="">Загрузка стратегий…</option></select>
+              <svg aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg>
+            </div>
+          </div>
+          <div class="broker-form-field">
+            <div class="broker-field-heading">
+              <label for="application-period">Период обслуживания</label>
+              <button type="button" class="metric-help" aria-label="Как выбрать период обслуживания" data-term-help="Выберите 3 или 6 месяцев. Для стратегий с Trust Score выше 79 доступен срок 6 месяцев.">?</button>
+            </div>
+            <div class="broker-select">
+              <select id="application-period" name="period_months" required><option value="">Выберите период</option><option value="3">3 месяца</option><option value="6">6 месяцев</option></select>
+              <svg aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg>
+            </div>
+          </div>
+          <div class="broker-form-field">
+            <div class="broker-field-heading">
+              <label for="application-account">Ваш брокерский счёт</label>
+              <button type="button" class="metric-help" id="application-account-help" aria-label="Как выбрать брокерский счёт" data-term-help="">?</button>
+            </div>
+            <div class="broker-select">
+              <select id="application-account" name="broker_account" required disabled><option value="">Нет брокерских счетов</option></select>
+              <svg aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg>
+            </div>
+          </div>
+          <fieldset class="broker-form-field broker-instruments" aria-labelledby="application-instruments-heading">
+            <legend>
+              <span class="broker-instrument-heading">
+                <span class="broker-field-heading">
+                  <span id="application-instruments-heading">Инструменты</span>
+                  <button type="button" class="metric-help" aria-label="Что определяет выбор инструментов" data-term-help="Выберите, какими инструментами стратегия сможет торговать на вашем счёте. QUD проверит условия у вашего брокера.">?</button>
+                </span>
+                <span class="broker-spread-limit"><button type="button" class="broker-guide-term" aria-label="Что такое спред" data-term-help="Спред — это разница между ценой покупки и ценой продажи одного и того же инструмента в один и тот же момент. Чем меньше спред, тем ближе эти цены.">Спред</button> до 100 пунктов</span>
+              </span>
+            </legend>
+            <div class="broker-instrument-option">
+              <div class="broker-instrument-choice">
+                <label for="application-instruments-liquid"><input id="application-instruments-liquid" type="radio" name="instruments" value="liquid" aria-describedby="application-liquid-note" required>Основные ликвидные</label>
+                <button type="button" class="metric-help" aria-label="Об основных ликвидных инструментах" data-term-help="К торговле допускаются основные ликвидные валютные пары со спредом до 100 пунктов включительно.">?</button>
+              </div>
+              <small id="application-liquid-note">Рекомендуемый выбор</small>
+            </div>
+            <div class="broker-instrument-option">
+              <div class="broker-instrument-choice">
+                <label for="application-instruments-custom"><input id="application-instruments-custom" type="radio" name="instruments" value="custom">Индивидуальный перечень</label>
+                <button type="button" class="metric-help" aria-label="Об индивидуальном перечне" data-term-help="Укажите один или несколько торговых инструментов. Для каждого действует тот же предельный спред — 100 пунктов.">?</button>
+              </div>
+            </div>
+            <div class="broker-custom-instruments" id="application-custom-instruments" hidden>
+              <label for="application-instrument-list">Торговые инструменты</label>
+              <div class="broker-instrument-editor">
+                <textarea id="application-instrument-list" rows="2" maxlength="600" placeholder="Например, EUR/USD, USD/JPY" aria-describedby="application-instrument-feedback"></textarea>
+                <button type="button" id="save-instrument-list">Сохранить</button>
+                <button type="button" id="edit-instrument-list" aria-label="Изменить перечень инструментов" hidden>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></svg>
+                </button>
+              </div>
+              <p id="application-instrument-feedback" role="status"></p>
+              <input type="hidden" name="instrument_list" id="application-saved-instruments" disabled>
+            </div>
+          </fieldset>
+          <div class="broker-form-field">
+            <div class="broker-field-heading">
+              <label for="application-risk">Предел риска на одну позицию</label>
+              <button type="button" class="metric-help" aria-label="Что означает предел риска" data-term-help="Это предел расчётного убытка по одной позиции при срабатывании стоп-лосса. Для открытия сделки её объём должен быть не меньше минимума брокера.">?</button>
+            </div>
+            <div class="broker-select">
+              <select id="application-risk" name="risk_limit" required><option value="">Выберите значение</option><option value="1">1%</option><option value="2">2%</option><option value="3">3%</option><option value="4">4%</option><option value="5">5%</option></select>
+              <svg aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg>
+            </div>
+          </div>
         </div>
-        <div class="broker-instrument-option">
-          <label for="application-instruments-broker"><input id="application-instruments-broker" type="radio" name="instruments" value="broker_all"><span><strong>Все доступные у брокера</strong><small>С обязательными проверками QUD</small></span></label>
-          <details class="broker-instrument-info"><summary aria-label="Показать пояснение об инструментах брокера"><svg aria-hidden="true"><use href="#icon-chevron"></use></svg></summary><div><p>Со списком доступных инструментов можно ознакомиться на сайте выбранного брокера, в разделе спецификаций контрактов. QUD проверит выбранные инструменты и условия торговли перед настройкой.</p></div></details>
+      </section>
+      <section class="broker-application-summary broker-cost-preview" aria-labelledby="broker-cost-title">
+        <h3 class="eyebrow" id="broker-cost-title">Предварительный расчёт</h3>
+        <div class="broker-cost-details">
+          <div class="broker-cost-row"><span>Стратегия</span><strong id="broker-cost-strategy" class="is-empty">Не выбрана</strong></div>
+          <div class="broker-cost-row"><span>Период</span><strong id="broker-cost-period" class="is-empty">Не выбран</strong></div>
+          <div class="broker-cost-row broker-cost-total"><span>Стоимость</span><strong id="broker-cost-amount" class="is-empty">—</strong></div>
+          <p id="broker-cost-note" role="status"></p>
+          <button class="button button-secondary" id="retry-broker-quote" type="button" hidden>Повторить загрузку стоимости</button>
+          <div class="broker-dialog-footer">
+            <button class="button button-primary" id="submit-broker-application" type="submit" aria-describedby="broker-submit-note" disabled>Отправить заявку</button>
+            <p class="broker-submit-note" id="broker-submit-note" role="status"></p>
+          </div>
         </div>
-      </fieldset>
-      <div class="broker-form-field">
-        <label for="application-risk">Предел риска на одну позицию</label>
-        <select id="application-risk" name="risk_limit" required><option value="">Выберите значение</option><option value="1">1%</option><option value="2">2%</option><option value="3">3%</option><option value="4">4%</option><option value="5">5%</option></select>
-        <small>Предел расчётного риска по Stop Loss; он не гарантирует открытие сделки, если объём ниже минимума брокера.</small>
-      </div>
-      <section class="broker-cost-preview" aria-labelledby="broker-cost-title"><p class="eyebrow">Предварительный расчёт</p><h3 id="broker-cost-title">Стоимость обслуживания</h3><div class="broker-cost-row"><span>Период</span><strong id="broker-cost-period">Не выбран</strong></div><div class="broker-cost-row broker-cost-total"><span>Предварительная стоимость</span><strong id="broker-cost-amount">—</strong></div><p id="broker-cost-note" role="status">Выберите стратегию и период обслуживания.</p></section>
-      <div class="broker-dialog-footer"><p class="broker-submit-note" id="broker-submit-note" role="status">Отправка заявки пока не подключена; доступен предварительный выбор параметров.</p><button class="button button-primary" id="submit-broker-application" type="submit" disabled>Отправить заявку на настройку</button></div>
+      </section>
     </form>
   </dialog>
+
+  <dialog class="broker-application-dialog broker-instructions-dialog panel" id="bcs-instructions-dialog" aria-labelledby="bcs-instructions-title">
+    <div class="broker-dialog-header">
+      <h2 id="bcs-instructions-title">Как подключить счёт БКС Форекс</h2>
+      <button class="icon-button" id="close-bcs-instructions" type="button" aria-label="Закрыть инструкцию" autofocus>
+        <svg aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+    </div>
+    <ol class="broker-instruction-steps">
+      <li>
+        <h3>Зарегистрируйтесь в БКС Форекс и подтвердите личность</h3>
+        <p>Перейдите на <a href="https://bcs-forex.ru/" target="_blank" rel="noopener noreferrer">сайт БКС Форекс ↗</a> и нажмите «Стать клиентом». Укажите свой номер телефона и подтвердите его кодом из СМС. Как при открытии счёта в банке, вы сами заполняете анкету на своё имя и подтверждаете личность по подсказкам брокера.</p>
+        <div class="broker-guide-gallery">
+          <button class="broker-guide-thumbnail" type="button" data-broker-preview="Кнопка «Стать клиентом» на сайте БКС Форекс" aria-label="Увеличить скриншот с кнопкой «Стать клиентом»" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./bcs-guide/start-registration.png" width="2882" height="1636" loading="lazy" decoding="async" alt="Главная страница БКС Форекс с кнопкой «Стать клиентом» в правом верхнем углу">
+            <span>Кнопка «Стать клиентом»</span>
+          </button>
+          <button class="broker-guide-thumbnail" type="button" data-broker-preview="Подтверждение номера телефона" aria-label="Увеличить скриншот формы подтверждения телефона" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./bcs-guide/confirm-phone.png" width="2892" height="1634" loading="lazy" decoding="async" alt="Поле «Номер телефона» и кнопка «Далее» в форме регистрации БКС Форекс">
+            <span>Подтверждение телефона</span>
+          </button>
+        </div>
+      </li>
+      <li>
+        <h3>Откройте торговый счёт</h3>
+        <p>После регистрации войдите в личный кабинет БКС. Сохраните пароль от кабинета в надёжном месте и никому его не передавайте. <strong>QUD не запрашивает этот пароль.</strong></p>
+        <div class="broker-account-walkthrough">
+          <section>
+            <h4>Начните заявку</h4>
+            <p>На главной странице кабинета нажмите «Новый торговый счет».</p>
+            <button class="broker-guide-thumbnail" type="button" data-broker-preview="Новый торговый счёт · учебный пример" aria-label="Увеличить пример главной страницы БКС" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+              <img src="./bcs-guide/account-dashboard-demo.png" width="1630" height="965" loading="lazy" decoding="async" alt="Главная страница кабинета БКС. Кнопка «Новый торговый счет» находится в центре нижнего ряда.">
+            </button>
+          </section>
+          <section>
+            <h4>Выберите счёт для торговли валютными парами</h4>
+            <p>Включите «Открыть торговый счет» с подписью «Валютные пары, драгоценные металлы, сырье». Переключатель «Открыть счет CFD» оставьте выключенным.</p>
+            <button class="broker-guide-thumbnail" type="button" data-broker-preview="Выбор типа счёта и документы" aria-label="Увеличить форму заявки с выбранным типом счёта" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+              <img src="./bcs-guide/account-application.png" width="980" height="1120" loading="lazy" decoding="async" alt="Форма БКС с включённым переключателем «Открыть торговый счет», документами и кнопкой «Открыть».">
+            </button>
+          </section>
+          <section>
+            <h4>Выберите валюту и способ учёта сделок</h4>
+            <p>QUD рекомендует «Торговый счет в Долларах с <button type="button" class="broker-guide-term" data-term-help="Неттинг объединяет сделки по одной валютной паре. Например, вы купили 2 000 евро за доллары, а затем продали 1 000 евро. В терминале останется одна покупка на 1 000 евро.">неттингом</button> по открытым позициям». Доллар часто используется в валютных парах. Если результат сделки уже рассчитан в долларах, для его учёта на долларовом счёте пересчёт не требуется.</p>
+            <button class="broker-guide-thumbnail" type="button" data-broker-preview="Долларовый счёт с неттингом" aria-label="Увеличить список валют и вариантов учёта сделок" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+              <img src="./bcs-guide/account-currency.png" width="1040" height="620" loading="lazy" decoding="async" alt="В списке валют БКС выбран торговый счёт в долларах с неттингом по открытым позициям.">
+            </button>
+          </section>
+          <section>
+            <h4>Проверьте документы и отправьте заявку</h4>
+            <p>Сверьте свои данные с анкетой. Если они актуальны, отметьте «У меня не поменялись анкетные данные». Если сведения изменились, сначала обновите их у брокера.</p>
+            <p>Прочитайте заявление о присоединении к рамочному договору, анкету клиента, операционный протокол и уведомление о рисках. Подтвердите ознакомление. Дополнительные опции рекомендуем оставить выключенными. Чтобы отправить заявку, нажмите «Открыть».</p>
+          </section>
+          <section>
+            <h4>Подпишите поручение кодом из СМС</h4>
+            <p>После отправки заявки откройте в левом меню раздел «Документооборот» → «На подпись». Рядом с этим пунктом появится красный счётчик. Перейти к поручению можно и по кнопке «Подписать поручение» в уведомлении о создании заявки.</p>
+            <p>Проверьте валюту и условия счёта. Если всё верно, подпишите поручение кодом из СМС в кабинете БКС. Если заявка создана по ошибке, до подписания нажмите «Отменить поручение» внизу окна.</p>
+            <div class="broker-guide-gallery">
+              <button class="broker-guide-thumbnail" type="button" data-broker-preview="Уведомление в кабинете БКС" aria-label="Увеличить полный экран кабинета с уведомлением о подписи" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+                <img src="./bcs-guide/account-signature.png?v=full" width="2618" height="1532" loading="lazy" decoding="async" alt="Кабинет БКС целиком. Слева у пункта «На подпись» виден красный счётчик, в основной части — уведомление о создании заявки.">
+                <span>Уведомление в кабинете</span>
+              </button>
+              <button class="broker-guide-thumbnail" type="button" data-broker-preview="Проверка и отмена поручения" aria-label="Увеличить окно поручения с кнопкой отмены" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+                <img class="broker-portrait-preview" src="./bcs-guide/account-order-review.png" width="1042" height="1206" loading="lazy" decoding="async" alt="Окно поручения до подписания. Внизу расположена кнопка «Отменить поручение».">
+                <span>Проверка и отмена поручения</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </li>
+      <li>
+        <h3>Найдите реквизиты MetaTrader 5</h3>
+        <p>После открытия счёта БКС пришлёт СМС на номер телефона, который вы указали при регистрации. Найдите сообщение от BCS-FOREX, которое начинается с «MT5».</p>
+        <div class="broker-account-walkthrough">
+          <section>
+            <h4>Номер счёта и пароль</h4>
+            <p><strong>«Логин»</strong> — номер вашего торгового счёта. <strong>«Главный»</strong> — мастер-пароль, который позволяет совершать сделки на вашем счёте через MetaTrader 5.</p>
+            <button class="broker-guide-thumbnail" type="button" data-broker-preview="СМС с реквизитами MetaTrader 5" aria-label="Увеличить СМС с логином и торговым паролем" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+              <img class="broker-portrait-preview" src="./bcs-guide/mt5-sms.png" width="900" height="900" loading="lazy" decoding="async" alt="В сообщении от BCS-FOREX номер счёта указан после слова «Логин», а торговый пароль — после слова «Главный».">
+              <span>Где найти логин и пароль</span>
+            </button>
+          </section>
+          <section>
+            <h4>Если СМС не пришло</h4>
+            <p>В личном кабинете БКС откройте «Торговые операции» → «Восстановить пароль MT5». Выберите номер нужного счёта и нажмите «Восстановить пароль».</p>
+            <p>Когда появится сообщение «Пароль изменен», БКС пришлёт новый мастер-пароль по СМС. Сохраните его в надёжном месте. Если СМС так и не пришло, на главной странице кабинета БКС выберите «Написать поддержке».</p>
+            <div class="broker-guide-gallery">
+              <button class="broker-guide-thumbnail" type="button" data-broker-preview="Запрос нового пароля MT5" aria-label="Увеличить форму восстановления пароля MT5" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+                <img src="./bcs-guide/mt5-reset-request.png" width="2612" height="1540" loading="lazy" decoding="async" alt="В разделе «Восстановить пароль MT5» под списком торговых счетов находится кнопка «Восстановить пароль».">
+                <span>Выбор счёта</span>
+              </button>
+              <button class="broker-guide-thumbnail" type="button" data-broker-preview="Подтверждение смены пароля MT5" aria-label="Увеличить подтверждение отправки нового пароля" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+                <img src="./bcs-guide/mt5-reset-confirmation.png" width="2622" height="1540" loading="lazy" decoding="async" alt="БКС сообщает, что пароль изменён и новый пароль отправлен на ваш телефон.">
+                <span>Подтверждение отправки</span>
+              </button>
+            </div>
+          </section>
+          <section>
+            <h4>Зачем QUD нужны реквизиты MT5</h4>
+            <p>Доступ к торговому счёту нужен QUD, чтобы подключить выбранную стратегию и настроить её лимиты риска. Реквизиты конфиденциальны. QUD не передаёт их трейдеру или другим третьим лицам.</p>
+            <p>Пароль от личного кабинета БКС и одноразовые коды из СМС QUD не запрашивает.</p>
+          </section>
+        </div>
+      </li>
+      <li>
+        <h3>Добавьте счёт в QUD</h3>
+        <p>Вернитесь в раздел «Брокерский счёт» и в блоке «Мои брокерские счета» нажмите «Добавить счет».</p>
+        <button class="broker-guide-preview" type="button" data-broker-preview="Добавление счёта в QUD" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+          <span>Скриншот добавления счёта будет добавлен</span>
+        </button>
+      </li>
+      <li>
+        <h3>Пополнение и вывод средств</h3>
+        <p>Способ пополнения и вывода выбирайте в официальном кабинете БКС Форекс. Перед подтверждением проверьте реквизиты, валюту, комиссии и сроки.</p>
+        <button class="broker-guide-preview" type="button" data-broker-preview="Пополнение счёта" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+          <span>Скриншот пополнения будет добавлен</span>
+        </button>
+        <button class="broker-guide-preview" type="button" data-broker-preview="Вывод средств" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+          <span>Скриншот вывода будет добавлен</span>
+        </button>
+      </li>
+    </ol>
+  </dialog>
+
+  <dialog class="broker-application-dialog broker-screenshot-dialog panel" id="bcs-screenshot-dialog" aria-labelledby="bcs-screenshot-title">
+    <div class="broker-dialog-header">
+      <h2 id="bcs-screenshot-title">Скриншот инструкции</h2>
+      <button class="icon-button" id="close-bcs-screenshot" type="button" aria-label="Закрыть скриншот" autofocus>
+        <svg aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+    </div>
+    <div class="broker-screenshot" id="bcs-screenshot"></div>
+  </dialog>
+
   <div class="toast" id="demo-toast" role="status" aria-live="polite" hidden><strong>Функция появится на следующем этапе</strong><span>Сейчас это только визуальный элемент MVP-каркаса.</span></div>
-  <script src="./profile.js?v=b1a209a9f043" defer></script>
-  <script src="./app.js?v=ee486c1b8000" defer></script>
+  <script src="./profile.js?v=b5b85853b1ba" defer></script>
+  <script src="./app.js?v=3272cf3ce7ec" defer></script>
+  <script src="./application-picker.js?v=20261203-application-picker" defer></script>
   <script src="./login-language.js?v=1"></script>
-  <script src="./session.js?v=cd33ac8f2afc" defer></script>
+  <script src="./session.js?v=17d0e54909e4" defer></script>
   <script src="/portal/portfolio/mvp/app.js?v=27c19dd930ec" defer></script>
 </body>
 </html>

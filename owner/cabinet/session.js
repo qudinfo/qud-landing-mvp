@@ -68,7 +68,7 @@
     try {
       const response = await fetch('/owner/api/session', {
         method, credentials: 'same-origin', cache: 'no-store', signal: controller.signal,
-        headers: { Accept: 'application/json', ...(method === 'POST' ? { 'Content-Type': 'application/json' } : {}) },
+        headers: { Accept: 'application/json', ...(method === 'GET' && !authenticated ? {'X-QUD-Include-Profile':'1'} : {}), ...(method === 'POST' ? { 'Content-Type': 'application/json' } : {}) },
         ...(method === 'POST' ? { body: JSON.stringify({ access_key: accessKey, email: byId('owner-email').value.trim() }) } : {})
       });
       const data = await response.json();
@@ -94,7 +94,7 @@
     }
 
     authenticated = true;
-    window.dispatchEvent(new CustomEvent('owner:session', { detail: { authenticated: true, owner_id: data.owner_id } }));
+    window.dispatchEvent(new CustomEvent('owner:session', { detail: { authenticated: true, owner_id: data.owner_id, profile: data.profile } }));
     key.value = '';
     clearTimeout(expiryTimer);
     if (Number.isFinite(data.expires_at)) {
@@ -110,6 +110,13 @@
     catch { show('unavailable'); }
     finally { busy = false; }
   }
+
+  window.addEventListener('owner:profile-unavailable', () => {
+    if (authenticated) {
+      show('unavailable');
+      byId('unavailable-title').textContent = t('Не удалось загрузить профиль', 'Unable to load your profile');
+    }
+  });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();

@@ -72,11 +72,25 @@ export default {
         );
       }
 
+      // Each broker registry operation verifies the owner's current permissions inside Apps Script.
+      if (url.pathname === '/owner/api/broker-accounts') {
+        return await handleBrokerAccounts(request, env, session.owner_id);
+      }
+      if (url.pathname === '/owner/api/broker-applications') {
+        return await handleBrokerApplications(request, env, session.owner_id);
+      }
       const permission = await postProfileAction(env, {action:'owner_profile', mode:'read', owner_id:session.owner_id});
       const permissionError = normalizeUpstreamError(permission);
       if (permissionError) return permissionError;
       const profile = permission.payload?.profile;
       if (profile?.owner_enabled !== true) return jsonResponse({ok:false,error:'OWNER_BLOCKED'},403);
+      if (url.pathname === '/owner/api/broker-encryption') {
+        if (request.method !== 'GET') return methodNotAllowed('GET');
+        const error = brokerRequestError(request, session.owner_id);
+        if (error) return error;
+        if (profile.access_active !== true) return jsonResponse({ok:false,error:'ACCESS_PAUSED'},403);
+        return jsonResponse({ok:true,owner_id:session.owner_id,...await brokerEncryptionConfig(env)});
+      }
       const basic = ['/owner/api/profile','/owner/api/community','/owner/api/support','/owner/api/support/read'];
       if (!basic.includes(url.pathname) && profile.access_active !== true) return jsonResponse({ok:false,error:'ACCESS_PAUSED'},403);
 
@@ -128,7 +142,7 @@ export default {
       }
 
       if (url.pathname === '/owner/api/profile') {
-        return await handleOwnerProfile(request, env, session);
+        return await handleOwnerProfile(request, env, session, profile);
       }
 
       if (url.pathname === STRATEGIES_PATH) {
@@ -160,6 +174,198 @@ export default {
   }
 };
 
+const BROKER_ACCOUNT_ID = /^brk-[a-f0-9]{64}$/;
+const BROKER_SEALED_FIELDS = ['request_id','broker','login_suffix','key_id','login_box','password_box'];
+const BROKER_REQUEST_ID = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
+const BROKER_STRATEGY_ID = /^QST-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+const BROKER_APPLICATION_FIELDS = ['request_id','account_id','strategy_id','period_months','instruments','instrument_list','risk_limit','request_type'];
+
+function validBrokerName(value) {
+  return typeof value === 'string' && value.trim().length > 0 && value.length <= 120 &&
+    !/[\u0000-\u001f\u007f]/.test(value) && !value.trimStart().startsWith('=');
+}
+
+function validSealedField(value, maxLength) {
+  if (typeof value !== 'string' || value.length > 530 + maxLength) return false;
+  const parts = value.split('.');
+  if (parts.length !== 3 || !/^[A-Za-z0-9_-]{512}$/.test(parts[0]) || !/^[A-Za-z0-9_-]{16}$/.test(parts[1])) return false;
+  const text = parts[2];
+  if (text.length < 23 || text.length > maxLength || !/^[A-Za-z0-9_-]+$/.test(text)) return false;
+  // Reject excess trailing bits and invalid unpadded base64 lengths.
+  switch (text.length % 4) {
+    case 0: return true;
+    case 2: return /[AQgw]$/.test(text);
+    case 3: return /[AEIMQUYcgkosw048]$/.test(text);
+    default: return false;
+  }
+}
+
+async function brokerEncryptionConfig(env) {
+  const keyId = env.BROKER_SHEET_KEY_ID;
+  const publicKey = env.BROKER_SHEET_PUBLIC_KEY;
+  try {
+    if (typeof keyId !== 'string' || !/^[0-9a-f]{64}$/.test(keyId) ||
+        typeof publicKey !== 'string' || publicKey.length > 1024 || !/^[A-Za-z0-9+/]+={0,2}$/.test(publicKey)) throw Error();
+    const der = Uint8Array.from(atob(publicKey), c => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey('spki', der, {name:'RSA-OAEP',hash:'SHA-256'}, false, ['wrapKey']);
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', der));
+    if (Array.from(digest, byte => byte.toString(16).padStart(2,'0')).join('') !== keyId ||
+        key.algorithm.modulusLength !== 3072 || key.algorithm.publicExponent.join(',') !== '1,0,1') throw Error();
+    return {key_id:keyId, public_key:publicKey};
+  } catch {
+    throw apiError('BROKER_ENCRYPTION_UNAVAILABLE',503);
+  }
+}
+
+function brokerRequestError(request, ownerId) {
+  if (request.method !== 'POST' && request.method !== 'GET') return methodNotAllowed('GET, POST');
+  const expectedOwner = request.headers.get('x-qud-broker-owner');
+  if ((request.method === 'POST' || expectedOwner !== null) && expectedOwner !== ownerId) {
+    return jsonResponse({ok: false, error: 'SESSION_CHANGED'}, 409);
+  }
+  if (request.method === 'POST' && (request.headers.get('origin') !== new URL(request.url).origin ||
+      request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json')) {
+    return jsonResponse({ok: false, error: 'INVALID_REQUEST'}, 403);
+  }
+  return null;
+}
+
+async function handleBrokerAccounts(request, env, ownerId) {
+  const error = brokerRequestError(request, ownerId);
+  if (error) return error;
+  const action = {action: 'owner_broker_accounts', mode: 'list', owner_id: ownerId};
+  if (request.method === 'POST') {
+    const body = await readJson(request);
+    const {key_id} = await brokerEncryptionConfig(env);
+    if (Object.keys(body).some(key => !BROKER_SEALED_FIELDS.includes(key)) ||
+        typeof body.request_id !== 'string' || !BROKER_REQUEST_ID.test(body.request_id) ||
+        body.request_id !== body.request_id.toLowerCase() || !validBrokerName(body.broker) ||
+        typeof body.login_suffix !== 'string' || !/^(?:[0-9]{4})?$/.test(body.login_suffix) ||
+        body.key_id !== key_id || !validSealedField(body.login_box,75) ||
+        !validSealedField(body.password_box,1387) || body.password_box === body.login_box) {
+      return jsonResponse({ok:false, error:'INVALID_REQUEST'},400);
+    }
+    Object.assign(action, body, {broker:body.broker.trim(), mode:'save_encrypted'});
+  }
+  const accounts = await brokerRegistryAccounts(env, action);
+  return jsonResponse({ok: true, accounts});
+}
+
+async function brokerRegistryAction(env, action) {
+  let upstream;
+  try {
+    upstream = await postProfileAction(env, action);
+  } catch {
+    throw apiError('BROKER_REGISTRY_UNAVAILABLE', 503);
+  }
+  const result = upstream.payload;
+  if (!upstream.response.ok) throw apiError('BROKER_REGISTRY_UNAVAILABLE', 503);
+  if (result?.ok !== true) {
+    const statuses = {INVALID_REQUEST:400, ACCESS_PAUSED:403, OWNER_BLOCKED:403, BROKER_ACCOUNT_CONFLICT:409, BROKER_REQUEST_CONFLICT:409,
+      BROKER_APPLICATION_CONFLICT:409, BROKER_CONNECTION_CONFLICT:409, BROKER_ACCOUNT_NOT_FOUND:404,
+      STRATEGY_NOT_FOUND:404, BROKER_TARIFF_UNAVAILABLE:422};
+    if (result?.ok === false && typeof result.error === 'string' && Object.hasOwn(statuses, result.error)) {
+      throw apiError(result.error, statuses[result.error]);
+    }
+    throw apiError('BROKER_REGISTRY_UNAVAILABLE', 503);
+  }
+  return result;
+}
+
+async function brokerRegistryAccounts(env, action) {
+  const result = await brokerRegistryAction(env, action);
+  if (!Array.isArray(result.accounts)) throw apiError('BROKER_REGISTRY_UNAVAILABLE', 503);
+  const accounts = result.accounts.map(row => {
+    if (typeof row?.account_id !== 'string' || !BROKER_ACCOUNT_ID.test(row.account_id) || !validBrokerName(row.broker) ||
+        typeof row.login_suffix !== 'string' || !/^(?:[0-9]{1,4})?$/.test(row.login_suffix) ||
+        (row.owner_id !== undefined && row.owner_id !== action.owner_id)) {
+      throw apiError('BROKER_REGISTRY_UNAVAILABLE', 503);
+    }
+    const account = {account_id: row.account_id, broker: row.broker, login_suffix: row.login_suffix};
+    if (row.strategy_id) {
+      if (typeof row.strategy_id !== 'string' || !BROKER_STRATEGY_ID.test(row.strategy_id)) {
+        throw apiError('BROKER_REGISTRY_UNAVAILABLE', 503);
+      }
+      account.strategy_id = row.strategy_id;
+    }
+    return account;
+  });
+  if (action.mode === 'save_encrypted' && !accounts.some(account => account.account_id === result.account_id &&
+      account.broker === action.broker && account.login_suffix === action.login_suffix)) {
+    throw apiError('BROKER_REGISTRY_UNAVAILABLE', 503);
+  }
+  return accounts;
+}
+
+async function handleBrokerApplications(request, env, ownerId) {
+  const error = brokerRequestError(request, ownerId);
+  if (error) return error;
+  const action = {action:'owner_broker_applications', mode:'list', owner_id:ownerId};
+  if (request.method === 'POST') {
+    const body = await readJson(request);
+    if (Object.keys(body).some(key => !BROKER_APPLICATION_FIELDS.includes(key)) ||
+        typeof body.request_id !== 'string' || !BROKER_REQUEST_ID.test(body.request_id) ||
+        typeof body.account_id !== 'string' || !BROKER_ACCOUNT_ID.test(body.account_id) ||
+        typeof body.strategy_id !== 'string' || !BROKER_STRATEGY_ID.test(body.strategy_id) ||
+        ![3,6].includes(body.period_months) || !['initial','renewal'].includes(body.request_type) ||
+        !Number.isInteger(body.risk_limit) || body.risk_limit < 1 || body.risk_limit > 5 ||
+        !['liquid','custom'].includes(body.instruments) || typeof body.instrument_list !== 'string' ||
+        body.instrument_list.length > 600 ||
+        (body.instruments === 'liquid' ? body.instrument_list !== '' : !body.instrument_list.trim())) {
+      return jsonResponse({ok:false, error:'INVALID_REQUEST'}, 400);
+    }
+    for (const key of BROKER_APPLICATION_FIELDS) action[key] = body[key];
+    action.request_id = body.request_id.toLowerCase();
+    action.mode = 'submit';
+  }
+  const result = await brokerRegistryAction(env, action);
+  if (!Array.isArray(result.applications) || !Array.isArray(result.periods)) throw apiError('BROKER_REGISTRY_UNAVAILABLE', 503);
+  const applications = result.applications.map(row => publicBrokerServiceRow(row, ownerId, false));
+  const periods = result.periods.map(row => publicBrokerServiceRow(row, ownerId, true));
+  const paidAccounts = new Set(periods.filter(row => row.start && row.end).map(row => row.account_id + '/' + row.strategy_id));
+  const connected = new Set(applications.filter(row => row.status === 'Подключение выполнено' &&
+    paidAccounts.has(row.account_id + '/' + row.strategy_id)).map(row => row.strategy_id));
+  const quotes = Array.isArray(result.renewal_strategies) ? result.renewal_strategies : [];
+  const renewalStrategies = quotes.filter(row => connected.has(row?.strategy_id) &&
+    Number.isFinite(row.trust_score) && row.trust_score >= 0 && row.trust_score <= 100)
+    .map(row => ({strategy_id:row.strategy_id, trust_score:row.trust_score}));
+  const output = {ok:true, applications, periods, renewal_strategies:renewalStrategies};
+  if (action.mode === 'submit') {
+    if (!applications.some(row => row.application_id === result.application_id && row.account_id === action.account_id &&
+        row.strategy_id === action.strategy_id)) throw apiError('BROKER_REGISTRY_UNAVAILABLE', 503);
+    output.application_id = result.application_id;
+  }
+  return jsonResponse(output);
+}
+
+function publicBrokerServiceRow(row, ownerId, period) {
+  if (typeof row?.application_id !== 'string' || !row.application_id.startsWith('QBA-') ||
+      !BROKER_REQUEST_ID.test(row.application_id.slice(4)) || typeof row.account_id !== 'string' ||
+      !BROKER_ACCOUNT_ID.test(row.account_id) || typeof row.strategy_id !== 'string' ||
+      !BROKER_STRATEGY_ID.test(row.strategy_id) || ![3,6].includes(row.period_months) ||
+      ![59,79,100].includes(row.tariff_level) || !Number.isFinite(row.amount) || row.amount <= 0 ||
+      row.currency !== 'USD' || (row.owner_id !== undefined && row.owner_id !== ownerId)) {
+    throw apiError('BROKER_REGISTRY_UNAVAILABLE', 503);
+  }
+  const result = {
+    application_id:row.application_id, account_id:row.account_id, strategy_id:row.strategy_id,
+    tariff_level:row.tariff_level, period_months:row.period_months, amount:row.amount, currency:row.currency, status:row.status
+  };
+  if (period) {
+    if (!['Ожидает подключения','Активен','Предстоящий','Завершён'].includes(row.status)) throw apiError('BROKER_REGISTRY_UNAVAILABLE', 503);
+    if (row.start === '' && row.end === '' && row.status === 'Ожидает подключения') return {...result, start:'', end:''};
+    if (typeof row.start !== 'string' || typeof row.end !== 'string' || row.start > row.end) throw apiError('BROKER_REGISTRY_UNAVAILABLE', 503);
+    return {...result, start:requiredDateOnly(row.start), end:requiredDateOnly(row.end)};
+  }
+  if (!['Заявка получена','Оплата поступила','Подключение выполнено'].includes(row.status) ||
+      !Number.isFinite(row.trust_score) || row.trust_score < 0 || row.trust_score > 100 ||
+      !['initial','renewal'].includes(row.request_type) || typeof row.created_at !== 'string' ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(row.created_at)) {
+    throw apiError('BROKER_REGISTRY_UNAVAILABLE', 503);
+  }
+  return {...result, trust_score:row.trust_score, request_type:row.request_type, created_at:row.created_at};
+}
+
 async function handleEmailLink(request, env) {
   if (request.method !== 'POST') return methodNotAllowed('POST');
   if (request.headers.get('origin') !== new URL(request.url).origin ||
@@ -184,12 +390,13 @@ async function handleEmailLink(request, env) {
   return jsonResponse({ok: true, verified: true});
 }
 
-async function handleOwnerProfile(request, env, session) {
+async function handleOwnerProfile(request, env, session, checkedProfile) {
   const method = request.method;
   if (method !== 'GET' && method !== 'POST') return methodNotAllowed('GET, POST');
   if (request.headers.get('x-qud-profile-owner') !== session.owner_id) {
     return jsonResponse({ok: false, error: 'SESSION_CHANGED'}, 409);
   }
+  if (method === 'GET') return jsonResponse({ok:true, profile:publicOwnerProfile(checkedProfile)});
   let mode = 'read';
   let name = '';
   let verificationToken;
@@ -220,13 +427,36 @@ async function handleOwnerProfile(request, env, session) {
     owner_id: session.owner_id, mode, name, enabled, token: verificationToken});
   const failure = normalizeUpstreamError({response, payload});
   if (failure) return failure;
-  const p = payload?.profile;
-  if (payload.ok !== true || !p || typeof p.name !== 'string' || typeof p.chosen !== 'boolean' ||
+  return jsonResponse({ok:true, profile:publicOwnerProfile(payload.profile)});
+}
+
+function publicOwnerProfile(p) {
+  if (!p || typeof p.name !== 'string' || typeof p.chosen !== 'boolean' ||
       typeof p.email !== 'string' || typeof p.email_verified !== 'boolean' || typeof p.key_issued !== 'string') {
     throw apiError('INVALID_UPSTREAM_RESPONSE', 502);
   }
-  return jsonResponse({ok: true, profile: {name: p.name, chosen: p.chosen, email: p.email,
-    access_active:p.access_active === true, period_start:p.period_start, period_end:p.period_end, tariff:p.tariff, access_type: ['Гостевой','Стандарт','Клубный'].includes(p.access_type) ? p.access_type : '', email_verified: p.email_verified, key_issued: p.key_issued, support_email: p.support_email === true}});
+  const renewals = (Array.isArray(p.renewals) ? p.renewals : []).map(r => {
+    if (!r || typeof r.id !== 'string' || !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(r.id) ||
+        r.type !== 'Стандарт' || !['3 мес','6 мес'].includes(r.tariff) || !['scheduled','active','ended'].includes(r.state)) {
+      throw apiError('INVALID_UPSTREAM_RESPONSE', 502);
+    }
+    const start = requiredDateOnly(r.start), end = requiredDateOnly(r.end);
+    if (start > end) throw apiError('INVALID_UPSTREAM_RESPONSE', 502);
+    return {id:r.id, type:r.type, tariff:r.tariff, start, end, state:r.state};
+  });
+  const open = p.open_renewal;
+  if (open != null && (!open || typeof open.id !== 'string' ||
+      !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(open.id) ||
+      open.type !== 'Стандарт' || !['3 мес','6 мес'].includes(open.tariff))) {
+    throw apiError('INVALID_UPSTREAM_RESPONSE', 502);
+  }
+  const openRenewal = open ? {id:open.id, type:open.type, tariff:open.tariff} : null;
+  return {renewals, open_renewal:openRenewal, name: p.name, chosen: p.chosen, email: p.email,
+    broker_account_active:p.broker_account_active === true, club_period_start:p.club_period_start ? requiredDateOnly(p.club_period_start) : '',
+    club_period_end:p.club_period_end ? requiredDateOnly(p.club_period_end) : '', base_access_active:p.base_access_active === true,
+    base_access_type:['Стандарт','Гостевой'].includes(p.base_access_type) ? p.base_access_type : '',
+    base_period_start:p.base_period_start ? requiredDateOnly(p.base_period_start) : '', base_period_end:p.base_period_end ? requiredDateOnly(p.base_period_end) : '',
+    access_active:p.access_active === true, period_start:p.period_start, period_end:p.period_end, tariff:p.tariff, access_type: ['Гостевой','Стандарт','Клубный'].includes(p.access_type) ? p.access_type : '', email_verified: p.email_verified, key_issued: p.key_issued, support_email: p.support_email === true};
 }
 
 async function postProfileAction(env, action) {
@@ -259,7 +489,8 @@ async function handleSession(request, env) {
       ok: true,
       authenticated: true,
       owner_id: session.owner_id,
-      expires_at: session.expires_at
+      expires_at: session.expires_at,
+      ...(request.headers.get('x-qud-include-profile') === '1' ? {profile:publicOwnerProfile(permission.payload.profile)} : {})
     });
   }
 

@@ -6,6 +6,7 @@
     'overview',
     'strategies',
     'portfolio',
+    'real-account',
     'profile'
   ]);
 
@@ -20,20 +21,42 @@
   const brokerAccountDialog = document.getElementById('broker-account-dialog');
   const brokerAccountForm = document.getElementById('broker-account-form');
   const brokerAccountCard = document.querySelector('.broker-account-card');
-  const brokerAccountEntry = document.querySelector('.broker-account-entry');
-  const brokerAccountTemplate = brokerAccountEntry.cloneNode(true);
+  const brokerAccountTemplate = document.getElementById('broker-account-template');
+  const brokerAccountButton = document.getElementById('open-broker-account');
+  const brokerAccountsStatus = document.getElementById('broker-accounts-status');
+  const brokerAccountsRetry = document.getElementById('retry-broker-accounts');
+  const brokerAccountFeedback = document.getElementById('broker-account-feedback');
   const brokerAccountBroker = document.getElementById('broker-account-input-broker');
   const brokerAccountNumber = document.getElementById('broker-account-input-number');
   const brokerAccountPassword = document.getElementById('broker-account-input-password');
+  const brokerAccountClose = document.getElementById('close-broker-account');
   const applicationStrategy = document.getElementById('application-strategy');
   const applicationPeriod = document.getElementById('application-period');
   const applicationAccount = document.getElementById('application-account');
   const applicationAccountHelp = document.getElementById('application-account-help');
+  const customInstruments = document.getElementById('application-custom-instruments');
+  const instrumentList = document.getElementById('application-instrument-list');
+  const savedInstrumentList = document.getElementById('application-saved-instruments');
+  const saveInstrumentList = document.getElementById('save-instrument-list');
+  const editInstrumentList = document.getElementById('edit-instrument-list');
+  const instrumentFeedback = document.getElementById('application-instrument-feedback');
+  const costStrategy = document.getElementById('broker-cost-strategy');
   const costPeriod = document.getElementById('broker-cost-period');
   const costAmount = document.getElementById('broker-cost-amount');
   const costNote = document.getElementById('broker-cost-note');
+  const submitNote = document.getElementById('broker-submit-note');
   const tariffBlock = document.getElementById('broker-tariffs');
-  const oneMonthOption = applicationPeriod.querySelector('option[value="1"]');
+  const threeMonthOption = applicationPeriod.querySelector('option[value="3"]');
+  const brokerApplicationClose = document.getElementById('close-broker-application');
+  const brokerApplicationButton = document.getElementById('open-broker-application');
+  const brokerApplicationSubmit = document.getElementById('submit-broker-application');
+  const brokerApplicationTitle = document.getElementById('broker-dialog-title');
+  const brokerApplicationFields = brokerApplicationForm.querySelector('.broker-application-fields');
+  const brokerQuoteRetry = document.getElementById('retry-broker-quote');
+  const brokerHistory = document.getElementById('broker-history-list');
+  const brokerHistoryStatus = document.getElementById('broker-history-status');
+  const brokerHistoryRefresh = document.getElementById('refresh-broker-history');
+  const brokerCurrency = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 0});
   const content = document.getElementById('cabinet-content');
   const ownerShell = document.getElementById('owner-shell');
   const ownerLogin = document.getElementById('owner-login');
@@ -63,10 +86,26 @@
   let strategyDetailRequest = 0;
   let strategyDetailController;
   let applicationStrategies = null;
+  let applicationSubmitAttempted = false;
   let applicationRequest = 0;
   let applicationController;
-  const maxDemoBrokerAccounts = 3;
-  let demoBrokerAccounts = [];
+  const brokerAccountsPath = '/owner/api/broker-accounts';
+  const brokerApplicationsPath = '/owner/api/broker-applications';
+  let brokerApplications = [];
+  let brokerPeriods = [];
+  let brokerRenewalStrategies = [];
+  let brokerApplicationsState = 'idle';
+  let brokerApplicationsLoad;
+  let brokerApplicationSave;
+  let brokerApplicationRequestId;
+  let brokerRenewalAccount;
+  let brokerOwner = '';
+  let brokerAccounts = [];
+  let brokerAccountsState = 'idle';
+  let brokerAccountsLoad;
+  let brokerAccountSave;
+  let brokerAccountRequestId;
+  let sealedBrokerSubmission;
   const metricTip = document.createElement('div');
   metricTip.id = 'catalog-metric-tip';
   metricTip.className = 'metric-tooltip';
@@ -89,15 +128,17 @@
   function positionMetricHelp() {
     if (!helpAnchor) return;
     const anchor = helpAnchor.getBoundingClientRect();
-    const width = document.documentElement.clientWidth;
-    const height = document.documentElement.clientHeight;
-    if (!anchor.width || anchor.bottom < 0 || anchor.top > height || anchor.right < 0 || anchor.left > width) {
+    const dialog = helpAnchor.closest('dialog');
+    const bounds = dialog ? dialog.getBoundingClientRect() : {
+      left: 0, top: 0, right: document.documentElement.clientWidth, bottom: document.documentElement.clientHeight
+    };
+    if (!anchor.width || anchor.bottom <= bounds.top || anchor.top >= bounds.bottom || anchor.right <= bounds.left || anchor.left >= bounds.right) {
       closeMetricHelp();
       return;
     }
     const box = metricTip.getBoundingClientRect();
-    const left = Math.min(width - box.width - 8, Math.max(8, anchor.left + anchor.width / 2 - box.width / 2));
-    const top = anchor.bottom + 6 + box.height <= height - 8 ? anchor.bottom + 6 : Math.max(8, anchor.top - box.height - 6);
+    const left = Math.min(bounds.right - box.width - 8, Math.max(bounds.left + 8, anchor.left + anchor.width / 2 - box.width / 2));
+    const top = anchor.bottom + 6 + box.height <= bounds.bottom - 8 ? anchor.bottom + 6 : Math.max(bounds.top + 8, anchor.top - box.height - 6);
     metricTip.style.left = left + 'px';
     metricTip.style.top = top + 'px';
   }
@@ -116,15 +157,21 @@
     button.textContent = '?';
     button.setAttribute('aria-label', 'Пояснение: ' + labelElement.textContent.trim().replace(/\s+/g, ' '));
     labelElement.append(button);
+    bindHelp(button, description);
+  }
 
+  function bindHelp(button, description) {
     function show() {
       closeMetricHelp();
       helpAnchor = button;
+      const dialog = button.closest('dialog');
+      const host = dialog || document.body;
+      if (metricTip.parentNode !== host) host.append(metricTip);
       metricTip.textContent = typeof description === 'function' ? description() : description;
       metricTip.hidden = false;
       button.setAttribute('aria-describedby', metricTip.id);
       positionMetricHelp();
-      helpObserver.observe(button.closest('.view') || strategyView, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
+      helpObserver.observe(dialog || button.closest('.view') || strategyView, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
     }
     button.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') show(); });
     button.addEventListener('focus', show);
@@ -172,12 +219,19 @@
     addMetricHelp(label, label.dataset.portfolioHelp);
   });
 
+  document.querySelectorAll('[data-term-help]').forEach(button => bindHelp(button, () => button.dataset.termHelp));
+
   metricTip.addEventListener('pointerenter', () => clearTimeout(helpHideTimer));
   metricTip.addEventListener('pointerleave', deferHelpClose);
   document.addEventListener('pointerdown', event => {
     if (helpAnchor && !helpAnchor.contains(event.target) && !metricTip.contains(event.target)) closeMetricHelp();
   }, true);
-  document.addEventListener('keydown', event => { if (helpAnchor && event.key === 'Escape') closeMetricHelp(); });
+  document.addEventListener('keydown', event => {
+    if (helpAnchor && event.key === 'Escape') {
+      if (helpAnchor.closest('dialog[open]')) event.preventDefault();
+      closeMetricHelp();
+    }
+  });
   document.addEventListener('scroll', positionMetricHelp, true);
   window.addEventListener('resize', positionMetricHelp);
   window.addEventListener('hashchange', closeMetricHelp);
@@ -191,45 +245,6 @@
     documents: '#icon-documents',
     profile: '#icon-users'
   };
-
-  function accountField(entry, id) {
-    return entry.querySelector(`[id^="${id}"]`);
-  }
-
-  function hideDemoPassword(entry) {
-    const entries = entry ? [entry] : Array.from(brokerAccountCard.querySelectorAll('.broker-account-entry'));
-    entries.forEach((accountEntry) => {
-      accountField(accountEntry, 'broker-password-value').textContent = '••••••••';
-      const toggle = accountField(accountEntry, 'broker-password-toggle');
-      toggle.setAttribute('aria-pressed', 'false');
-      toggle.setAttribute('aria-label', 'Показать мастер-пароль');
-      toggle.querySelector('use').setAttribute('href', '#icon-eye');
-    });
-  }
-
-  function clearDemoBrokerAccount() {
-    brokerAccountForm.reset();
-    if (brokerAccountDialog.open) brokerAccountDialog.close();
-    hideDemoPassword();
-    if (!demoBrokerAccounts.length) return;
-    demoBrokerAccounts = [];
-    brokerAccountCard.querySelectorAll('.broker-account-entry[data-demo-id]').forEach((entry) => {
-      if (entry !== brokerAccountEntry) entry.remove();
-    });
-    accountField(brokerAccountEntry, 'broker-password-field').hidden = true;
-    delete brokerAccountEntry.dataset.demoId;
-    delete brokerAccountEntry.dataset.connected;
-    document.getElementById('broker-account-name').textContent = 'Новый брокерский счёт';
-    document.getElementById('broker-account-badge').textContent = 'Заявка № —';
-    document.getElementById('broker-account-status').textContent = 'Не подключён';
-    document.getElementById('broker-account-description').textContent =
-      'После подключения здесь появятся подтверждённые данные счёта и выбранной стратегии.';
-    document.getElementById('broker-account-broker').textContent = '—';
-    document.getElementById('broker-account-number').textContent = '—';
-    document.getElementById('broker-account-state').textContent = 'Ожидает подключения';
-    document.getElementById('open-broker-account').hidden = false;
-    brokerAccountEntry.open = false;
-  }
 
   function closeSidebar({ restoreFocus = false } = {}) {
     sidebar.classList.remove('is-open');
@@ -1018,80 +1033,135 @@
     });
     applicationStrategy.disabled = strategies.length === 0;
     updateApplicationCost();
+    updateApplicationFeedback();
+  }
+
+  function hasPendingBrokerApplication(accountId) {
+    return brokerApplications.some((item) => item.account_id === accountId && item.status !== 'Подключение выполнено');
   }
 
   function renderApplicationAccounts() {
-    const connected = Array.from(document.querySelectorAll('.broker-account-entry[data-connected="true"]'))
-      .filter((entry) => ['accountId', 'broker', 'server', 'accountNumber']
-        .every((key) => entry.dataset[key]?.trim()));
-    const availableDemoAccounts = demoBrokerAccounts.filter((account) =>
-      !connected.some((entry) => entry.dataset.demoId === account.id)
-    );
-    const accountCount = connected.length + availableDemoAccounts.length;
-    applicationAccount.replaceChildren(new Option(
-      accountCount ? 'Выберите брокерский счёт' : 'Нет брокерских счетов',
-      ''
-    ));
-    connected.forEach((entry) => {
-      const { accountId, broker, server, accountNumber } = entry.dataset;
-      applicationAccount.add(new Option(`${broker} · ${server} · ${accountNumber}`, accountId));
+    if (brokerApplicationDialog.open && brokerApplicationForm.dataset.submitState !== 'editing') return;
+    const selection = applicationAccount.value;
+    const available = brokerAccountsState !== 'ready' ? [] : brokerRenewalAccount
+      ? brokerAccounts.filter((account) => account.account_id === brokerRenewalAccount.account_id)
+      : brokerAccounts.filter((account) => !account.strategy_id && !hasPendingBrokerApplication(account.account_id));
+    const placeholder = brokerAccountsState === 'error'
+      ? 'Не удалось загрузить счета'
+      : brokerAccountsState !== 'ready'
+        ? 'Загрузка счетов…'
+        : available.length ? 'Выберите счёт' : 'Нет счетов для нового подключения';
+    applicationAccount.replaceChildren(new Option(placeholder, ''));
+    available.forEach((account) => {
+      applicationAccount.add(new Option(brokerAccountLabel(account), account.account_id));
     });
-    availableDemoAccounts.forEach((account) => {
-      applicationAccount.add(new Option(
-        `${account.broker} · ${account.accountNumber} (тестовый счёт)`,
-        account.id
-      ));
-    });
-    applicationAccount.disabled = accountCount === 0;
-    applicationAccountHelp.textContent = availableDemoAccounts.length
-      ? 'Тестовые счета доступны для предварительного выбора; заявка пока не отправляется в QUD.'
-      : 'Выберите счёт из блока «Мои брокерские счета».';
+    const wanted = brokerRenewalAccount?.account_id || selection;
+    if (available.some((account) => account.account_id === wanted)) applicationAccount.value = wanted;
+    applicationAccount.disabled = Boolean(brokerRenewalAccount) || available.length === 0;
+    applicationAccountHelp.dataset.termHelp = brokerRenewalAccount
+      ? 'Продление действует для выбранного подключённого счёта.'
+      : 'Выберите счёт без подключённой стратегии и открытой заявки.';
+  }
+
+  function getApplicationStrategy() {
+    if (brokerRenewalAccount && brokerApplicationsState !== 'ready') return undefined;
+    const choices = brokerRenewalAccount ? brokerRenewalStrategies : applicationStrategies;
+    return choices?.find((strategy) => strategy.strategy_id === applicationStrategy.value);
+  }
+
+  function applicationQuote(strategy, months) {
+    const trust = strategy?.trust_score;
+    if (!Number.isFinite(trust) || trust < 0 || trust > 100) return null;
+    const tier = Array.from(tariffBlock.querySelectorAll('[data-tariff-level]'))
+      .find((row) => trust <= Number(row.dataset.tariffLevel));
+    const rate = tier?.querySelector(`[data-months="${months}"][data-amount]`);
+    const amount = Number(rate?.dataset.amount);
+    return Number.isSafeInteger(amount) && amount > 0 ? amount : null;
   }
 
   function updateApplicationCost() {
+    const strategyLabel = applicationStrategy.value ? applicationStrategy.selectedOptions[0].label : '';
+    costStrategy.textContent = strategyLabel || 'Не выбрана';
+    costStrategy.classList.toggle('is-empty', !strategyLabel);
     const months = Number(applicationPeriod.value);
-    costPeriod.textContent = months === 1 ? '1 месяц' : months === 3 ? '3 месяца' : 'Не выбран';
-    costAmount.textContent = '—';
-    if (!applicationStrategy.value || !months) {
-      costNote.textContent = 'Выберите стратегию и период обслуживания.';
-      return;
+    costPeriod.textContent = months === 3 ? '3 месяца' : months === 6 ? '6 месяцев' : 'Не выбран';
+    costPeriod.classList.toggle('is-empty', !months);
+    const strategy = getApplicationStrategy();
+    const amount = applicationQuote(strategy, months);
+    costAmount.textContent = amount ? brokerCurrency.format(amount) : '—';
+    costAmount.classList.toggle('is-empty', !amount);
+    brokerQuoteRetry.hidden = !brokerRenewalAccount || Boolean(strategy);
+    brokerQuoteRetry.disabled = brokerApplicationsState === 'loading';
+    if (brokerRenewalAccount && !strategy) {
+      costNote.textContent = brokerApplicationsState === 'loading'
+        ? 'Загружаем актуальную стоимость…'
+        : 'Не удалось получить актуальную стоимость продления.';
+    } else if (strategyLabel && months && !amount) {
+      costNote.textContent = 'Для выбранного срока нет тарифа.';
+    } else if (Number.isFinite(strategy?.trust_score)) {
+      costNote.textContent = 'Текущий Trust Score стратегии: ' + helpNumber.format(strategy.trust_score);
+    } else {
+      costNote.textContent = '';
     }
+  }
 
-    const strategy = applicationStrategies?.find((item) => item.strategy_id === applicationStrategy.value);
-    const category = typeof strategy?.category === 'string' ? strategy.category.trim().toLowerCase() : '';
-    // Published tariff rows belong to the visible "Тарифы" block; no rate is inferred from placeholder text.
-    const rates = Array.from(tariffBlock.querySelectorAll('[data-service-tariff]'));
-    const rate = rates.find((item) => Number(item.dataset.periodMonths) === months &&
-      item.dataset.strategyCategory?.trim().toLowerCase() === category) ||
-      rates.find((item) => Number(item.dataset.periodMonths) === months &&
-        item.dataset.strategyCategory?.trim().toLowerCase() === 'all');
-    const amount = rate?.dataset.priceRub ? Number(rate.dataset.priceRub) : NaN;
-    if (!Number.isSafeInteger(amount) || amount <= 0) {
-      costNote.textContent = 'Утверждённый тариф для выбранных параметров пока не опубликован.';
-      return;
+  function syncInstrumentEditor() {
+    const custom = brokerApplicationForm.elements.instruments.value === 'custom';
+    const saved = Boolean(savedInstrumentList.value);
+    customInstruments.hidden = !custom;
+    instrumentList.disabled = !custom;
+    instrumentList.readOnly = saved;
+    savedInstrumentList.disabled = !custom || !saved;
+    saveInstrumentList.hidden = saved;
+    editInstrumentList.hidden = !saved;
+  }
+
+  function updateApplicationFeedback() {
+    if (!applicationSubmitAttempted || brokerApplicationForm.dataset.submitState !== 'editing') return false;
+    const values = brokerApplicationForm.elements;
+    const missing = [
+      [applicationStrategy, 'стратегию'],
+      [applicationPeriod, 'период обслуживания'],
+      [applicationAccount, 'брокерский счёт'],
+      [values.instruments, 'инструменты'],
+      [values.risk_limit, 'предел риска на одну позицию']
+    ].filter(([field]) => !field.disabled && !field.value).map(([, label]) => label);
+    const messages = [];
+    if (missing.length) {
+      messages.push('Выберите ' + new Intl.ListFormat('ru').format(missing) + '.');
     }
-    costAmount.textContent = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(amount);
-    costNote.textContent = 'Предварительная сумма по опубликованному тарифу; окончательные условия подтвердит QUD.';
+    if (applicationStrategy.disabled && !applicationStrategy.value) {
+      const status = applicationStrategy.options[0]?.label || 'Выберите стратегию';
+      messages.push(status.endsWith('…') ? status : status + '.');
+    }
+    if (applicationAccount.disabled && !applicationAccount.value) {
+      messages.push(brokerAccountsState === 'ready'
+        ? 'Выберите сохранённый счёт без подключённой стратегии и открытой заявки.'
+        : 'Список брокерских счетов пока недоступен.');
+    }
+    if (values.instruments.value === 'custom' && !savedInstrumentList.value) {
+      messages.push(instrumentList.value.trim()
+        ? 'Сохраните перечень инструментов.'
+        : 'Введите хотя бы один инструмент и сохраните перечень.');
+    }
+    if (!messages.length && !applicationQuote(getApplicationStrategy(), Number(applicationPeriod.value))) {
+      messages.push('Проверьте, что для заявки доступна актуальная стоимость.');
+    }
+    submitNote.textContent = messages.join(' ');
+    return messages.length === 0;
   }
 
   function syncApplicationPeriod() {
-    const selected = applicationStrategies?.find((strategy) =>
-      strategy.strategy_id === applicationStrategy.value
-    );
-    const isElite = typeof selected?.category === 'string' &&
-      selected.category.trim().toLowerCase() === 'elite';
-    oneMonthOption.disabled = isElite;
-    if (isElite) applicationPeriod.value = '3';
+    const strategy = getApplicationStrategy();
+    threeMonthOption.disabled = Boolean(strategy && strategy.trust_score > 79);
+    if (threeMonthOption.disabled) applicationPeriod.value = '6';
     updateApplicationCost();
   }
 
   async function loadApplicationStrategies() {
-    if (strategyCache || applicationStrategies) {
-      renderApplicationStrategies(strategyCache || applicationStrategies);
-      return;
-    }
     applicationStrategy.disabled = true;
     applicationStrategy.replaceChildren(new Option('Загрузка стратегий…', ''));
+    updateApplicationCost();
     const requestId = ++applicationRequest;
     const controller = new AbortController();
     applicationController = controller;
@@ -1119,6 +1189,7 @@
     } catch {
       if (requestId !== applicationRequest || !brokerApplicationDialog.open) return;
       applicationStrategy.replaceChildren(new Option('Не удалось загрузить стратегии', ''));
+      updateApplicationFeedback();
     } finally {
       window.clearTimeout(timeout);
       if (applicationController === controller) applicationController = undefined;
@@ -1134,12 +1205,20 @@
     const previouslyReady = accessReady;
     accessReady = detail.loaded;
     fullAccess = detail.active;
+    if (!fullAccess) {
+      if (brokerAccountDialog.open) closeBrokerAccount();
+      if (brokerApplicationDialog.open && !brokerRenewalAccount) closeBrokerApplication();
+    }
+    renderBrokerAccounts();
+    refreshBrokerApplicationAccess();
     for (const button of viewTriggers) {
       const view = button.dataset.view || button.dataset.openView;
       if (view === 'strategies' || view === 'portfolio') button.disabled = !fullAccess;
+      if (view === 'real-account') button.disabled = !accessReady || !brokerOwner;
     }
     for (const block of document.querySelectorAll('.portfolio-summary,.overview-vp-lower')) block.hidden = !fullAccess;
-    if (!fullAccess && !basicViews.has(currentView)) activateView('overview');
+    if (!fullAccess && !basicViews.has(currentView) &&
+        !(currentView === 'real-account' && accessReady && brokerOwner)) activateView('overview');
     else if (!previouslyReady && accessReady) activateView(location.hash.slice(1));
   });
   mobileBack.addEventListener('click', () => {
@@ -1151,10 +1230,13 @@
   });
 
   function activateView(requestedView, { updateHash = true, moveFocus = false, returning = false } = {}) {
-    const viewName = allowedViews.has(requestedView) && (basicViews.has(requestedView) || fullAccess) ? requestedView : 'overview';
+    const brokerViewAllowed = requestedView === 'real-account' && accessReady && Boolean(brokerOwner);
+    const viewName = allowedViews.has(requestedView) && (basicViews.has(requestedView) || fullAccess || brokerViewAllowed)
+      ? requestedView : 'overview';
     const activeView = views.get(viewName);
     if (!activeView) return;
-    if (currentView && currentView !== viewName && !returning) visitedViews.push(currentView);
+    const viewChanged = currentView !== viewName;
+    if (currentView && viewChanged && !returning) visitedViews.push(currentView);
     currentView = viewName;
     mobileBack.hidden = !visitedViews.length && viewName === 'overview';
 
@@ -1173,7 +1255,15 @@
 
     viewTitle.textContent = activeView.dataset.title || 'Owner Cabinet';
     topbarSectionIcon.setAttribute('href', viewIcons[viewName]);
-    if (viewName !== 'real-account') hideDemoPassword();
+    if (viewName === 'real-account') {
+      if (viewChanged) {
+        loadBrokerAccounts();
+        loadBrokerApplications();
+      }
+    } else {
+      if (brokerAccountDialog.open) closeBrokerAccount();
+      if (brokerApplicationDialog.open) closeBrokerApplication();
+    }
     document.title = `${viewTitle.textContent} — QUD Capital Owner`;
 
     if ((accessReady || basicViews.has(requestedView)) && (updateHash || (requestedView && requestedView !== viewName)) && window.location.hash !== `#${viewName}`) {
@@ -1207,107 +1297,618 @@
     });
   });
 
-  function appendDemoBrokerAccount(broker, accountNumber, masterPassword) {
-    const index = demoBrokerAccounts.length + 1;
-    const account = { id: `demo-local-account-${index}`, broker, accountNumber, masterPassword };
-    const entry = index === 1 ? brokerAccountEntry : brokerAccountTemplate.cloneNode(true);
-    if (index > 1) {
-      entry.querySelectorAll('[id]').forEach((node) => { node.id = `${node.id}-${index}`; });
-      brokerAccountCard.append(entry);
-    }
-    hideDemoPassword();
-    entry.dataset.demoId = account.id;
-    entry.dataset.connected = 'false';
-    accountField(entry, 'broker-account-name').textContent = `${broker} · ${accountNumber}`;
-    accountField(entry, 'broker-account-badge').textContent = 'Тестовый счёт';
-    accountField(entry, 'broker-account-status').textContent = 'Без стратегии';
-    accountField(entry, 'broker-account-description').textContent =
-      'Счёт добавлен только для локального предпросмотра. Данные не отправлены QUD; стратегия не подключена.';
-    accountField(entry, 'broker-account-broker').textContent = broker;
-    accountField(entry, 'broker-account-number').textContent = accountNumber;
-    accountField(entry, 'broker-account-state').textContent = 'Тестовый режим';
-    accountField(entry, 'broker-password-field').hidden = false;
-    entry.addEventListener('toggle', () => {
-      if (!entry.open) hideDemoPassword(entry);
+  const bcsToggle = document.getElementById('bcs-broker-toggle');
+  const bcsDetails = document.getElementById('bcs-broker-details');
+  const bcsInstructions = document.getElementById('bcs-instructions-dialog');
+  const bcsScreenshotDialog = document.getElementById('bcs-screenshot-dialog');
+  const bcsScreenshotTitle = document.getElementById('bcs-screenshot-title');
+  const bcsScreenshot = document.getElementById('bcs-screenshot');
+
+  bcsToggle.addEventListener('click', () => {
+    const expanded = bcsDetails.hidden;
+    bcsDetails.hidden = !expanded;
+    bcsToggle.setAttribute('aria-expanded', String(expanded));
+  });
+
+  document.querySelectorAll('button[aria-controls="bcs-instructions-dialog"]').forEach(button => {
+    button.addEventListener('click', () => bcsInstructions.showModal());
+  });
+  document.getElementById('close-bcs-instructions').addEventListener('click', () => bcsInstructions.close());
+  document.getElementById('close-bcs-screenshot').addEventListener('click', () => bcsScreenshotDialog.close());
+
+  bcsInstructions.querySelectorAll('[data-broker-preview]').forEach((preview) => {
+    preview.addEventListener('click', () => {
+      bcsScreenshotTitle.textContent = preview.dataset.brokerPreview;
+      bcsScreenshot.replaceChildren(preview.firstElementChild.cloneNode(true));
+      bcsScreenshotDialog.showModal();
     });
-    demoBrokerAccounts.push(account);
-    entry.open = true;
-    document.getElementById('open-broker-account').hidden = demoBrokerAccounts.length >= maxDemoBrokerAccounts;
+  });
+  bcsScreenshotDialog.addEventListener('close', () => bcsScreenshot.replaceChildren());
+
+  const brokerGuides = document.querySelectorAll('.broker-connect-aside details');
+  document.addEventListener('click', (event) => {
+    for (const guide of brokerGuides) {
+      if (guide.open && !guide.contains(event.target)) guide.open = false;
+    }
+  }, true);
+
+  function brokerAccountMask(account) {
+    return account.login_suffix ? `•••• ${account.login_suffix}` : '••••';
   }
 
-  document.getElementById('open-broker-account').addEventListener('click', () => {
-    if (demoBrokerAccounts.length >= maxDemoBrokerAccounts) return;
+  function brokerAccountLabel(account) {
+    const label = account.broker + ' · ' + brokerAccountMask(account);
+    const matches = brokerAccounts.filter(item => item.login_suffix === account.login_suffix &&
+      item.broker.trim().toLowerCase() === account.broker.trim().toLowerCase());
+    if (matches.length < 2) return label;
+    const id = account.account_id.slice(4);
+    let length = 4;
+    while (length < id.length && matches.some(item => item.account_id !== account.account_id &&
+      item.account_id.slice(4,4+length) === id.slice(0,length))) length++;
+    return label + ' · № ' + id.slice(0,length);
+  }
+
+  function brokerBase64Url(bytes) {
+    return btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+  }
+
+  async function brokerSha256(bytes) {
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+    return Array.from(digest, value => value.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function sealBrokerAccount(owner, controller, requestId, broker, login, password) {
+    if (!window.isSecureContext || !window.crypto?.subtle) {
+      throw new Error('BROKER_ENCRYPTION_UNAVAILABLE');
+    }
+    const encode = new TextEncoder();
+    const config = await requestBrokerData('/owner/api/broker-encryption', owner, controller);
+    if (config.owner_id !== owner || !/^[0-9a-f]{64}$/.test(config.key_id) ||
+        typeof config.public_key !== 'string' || config.public_key.length > 1024) throw new Error('INVALID_BROKER_KEY');
+    const spki = Uint8Array.from(atob(config.public_key), char => char.charCodeAt(0));
+    if (await brokerSha256(spki) !== config.key_id) throw new Error('INVALID_BROKER_KEY');
+    const publicKey = await crypto.subtle.importKey('spki', spki,
+      {name:'RSA-OAEP', hash:'SHA-256'}, false, ['wrapKey']);
+    if (publicKey.algorithm.modulusLength !== 3072 || publicKey.algorithm.publicExponent.join(',') !== '1,0,1') throw new Error('INVALID_BROKER_KEY');
+
+    async function sealField(field, value) {
+      const aes = await crypto.subtle.generateKey({name:'AES-GCM', length:256}, true, ['encrypt']);
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const additionalData = encode.encode(JSON.stringify(['qud-mt5-v1',config.key_id,owner,requestId,field]));
+      const [wrappedKey, sealed] = await Promise.all([
+        crypto.subtle.wrapKey('raw', aes, publicKey, {name:'RSA-OAEP'}),
+        crypto.subtle.encrypt({name:'AES-GCM', iv, additionalData, tagLength:128}, aes, encode.encode(value))
+      ]);
+      return [wrappedKey,iv,sealed].map(brokerBase64Url).join('.');
+    }
+    const [loginBox,passwordBox] = await Promise.all([sealField('login', login), sealField('master_password', password)]);
+    return {request_id:requestId, broker, login_suffix:login.length > 4 ? login.slice(-4) : '',
+      key_id:config.key_id, login_box:loginBox, password_box:passwordBox};
+  }
+
+  async function requestBrokerData(path, owner, controller, body) {
+    const headers = { Accept: 'application/json', 'X-QUD-Broker-Owner': owner };
+    const options = { credentials: 'same-origin', cache: 'no-store', signal: controller.signal, headers };
+    if (body) {
+      headers['Content-Type'] = 'application/json';
+      options.method = 'POST';
+      options.body = JSON.stringify(body);
+    }
+    const timeoutMs = path === brokerAccountsPath && !body ? 25000 : 90000;
+    const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetch(path, options);
+      const data = await response.json().catch(() => null);
+      if (!response.ok || data?.ok !== true) {
+        const error = new Error('BROKER_REQUEST_FAILED');
+        error.code = data?.error;
+        error.status = response.status;
+        throw error;
+      }
+      return data;
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
+  async function requestBrokerAccounts(owner, controller, body) {
+    const data = await requestBrokerData(brokerAccountsPath, owner, controller, body);
+    if (!Array.isArray(data.accounts)) throw new Error('INVALID_BROKER_ACCOUNTS_RESPONSE');
+    return data.accounts.map((account) => {
+      if (typeof account?.account_id !== 'string' || !account.account_id ||
+          typeof account.broker !== 'string' || !account.broker ||
+          typeof account.login_suffix !== 'string' || !/^[0-9]{0,4}$/.test(account.login_suffix)) {
+        throw new Error('INVALID_BROKER_ACCOUNTS_RESPONSE');
+      }
+      return {
+        account_id: account.account_id,
+        broker: account.broker,
+        login_suffix: account.login_suffix,
+        strategy_id: typeof account.strategy_id === 'string' ? account.strategy_id : ''
+      };
+    });
+  }
+
+  function updateBrokerAccountStates() {
+    for (const entry of brokerAccountCard.children) {
+      const label = entry.querySelector('[data-account-active-strategy]');
+      const active = brokerPeriods.some(period => period.account_id === entry.dataset.accountId &&
+        period.strategy_id === label.textContent && period.status === 'Активен');
+      label.hidden = !active;
+      const status = entry.querySelector('[data-account-status]');
+      status.textContent = active ? 'Активно' : 'Сохранён';
+      status.classList.toggle('is-active', active);
+    }
+  }
+
+  function renderBrokerAccounts(openAccountId) {
+    const expanded = new Set(Array.from(brokerAccountCard.querySelectorAll('details[open]'),
+      (entry) => entry.dataset.accountId));
+    brokerAccountCard.replaceChildren(...brokerAccounts.map((account) => {
+      const entry = brokerAccountTemplate.content.firstElementChild.cloneNode(true);
+      entry.dataset.accountId = account.account_id;
+      entry.querySelector('[data-account-name]').textContent = brokerAccountLabel(account);
+      entry.querySelector('[data-account-active-strategy]').textContent = account.strategy_id;
+      entry.querySelector('[data-account-broker]').textContent = account.broker;
+      entry.querySelector('[data-account-number]').textContent = brokerAccountMask(account);
+      entry.querySelector('[data-account-strategy]').textContent = account.strategy_id || '—';
+      entry.open = account.account_id === openAccountId || expanded.has(account.account_id);
+      return entry;
+    }));
+    updateBrokerAccountStates();
+    brokerAccountCard.hidden = brokerAccounts.length === 0;
+    brokerAccountButton.disabled = brokerAccountsState !== 'ready' || !fullAccess;
+    brokerAccountsRetry.hidden = brokerAccountsState !== 'error';
+    brokerAccountsStatus.textContent = brokerAccountsState === 'loading'
+      ? 'Загрузка брокерских счетов…'
+      : brokerAccountsState === 'error' ? 'Не удалось загрузить счета. Нажмите «Повторить», чтобы обновить список.' : '';
+    renderApplicationAccounts();
+    renderBrokerHistory();
+    if (brokerApplicationDialog.open) updateApplicationFeedback();
+  }
+
+  async function loadBrokerAccounts() {
+    if (!brokerOwner || brokerAccountsLoad || brokerAccountSave) return;
+    const controller = new AbortController();
+    brokerAccountsLoad = controller;
+    brokerAccountsState = 'loading';
+    renderBrokerAccounts();
+    try {
+      const accounts = await requestBrokerAccounts(brokerOwner, controller);
+      if (brokerAccountsLoad !== controller) return;
+      brokerAccounts = accounts;
+      brokerAccountsState = 'ready';
+    } catch {
+      if (brokerAccountsLoad !== controller) return;
+      brokerAccountsState = 'error';
+    } finally {
+      if (brokerAccountsLoad === controller) {
+        brokerAccountsLoad = undefined;
+        renderBrokerAccounts();
+      }
+    }
+  }
+
+  function setBrokerAccountBusy(busy) {
+    Array.from(brokerAccountForm.elements).forEach((input) => { input.disabled = busy; });
+    brokerAccountClose.disabled = busy;
+  }
+
+  function resetBrokerAccountForm() {
+    brokerAccountSave?.abort();
+    brokerAccountSave = undefined;
+    brokerAccountRequestId = undefined;
+    sealedBrokerSubmission = undefined;
     brokerAccountForm.reset();
-    hideDemoPassword();
+    brokerAccountFeedback.textContent = '';
+    setBrokerAccountBusy(false);
     brokerAccountBroker.setCustomValidity('');
-    brokerAccountNumber.setCustomValidity('');
+  }
+
+  function closeBrokerAccount() {
+    resetBrokerAccountForm();
+    brokerAccountDialog.close();
+  }
+
+  function clearBrokerAccounts() {
+    brokerAccountsLoad?.abort();
+    brokerAccountsLoad = undefined;
+    brokerAccounts = [];
+    brokerAccountsState = 'idle';
+    if (brokerAccountDialog.open) closeBrokerAccount();
+    if (brokerApplicationDialog.open) closeBrokerApplication();
+    renderBrokerAccounts();
+  }
+
+  window.addEventListener('owner:session', ({ detail }) => {
+    const nextOwner = detail.authenticated === true && typeof detail.owner_id === 'string' ? detail.owner_id : '';
+    if (brokerOwner === nextOwner) return;
+    brokerOwner = nextOwner;
+    clearBrokerAccounts();
+    clearBrokerApplications();
+    if (brokerOwner && currentView === 'real-account') {
+      loadBrokerAccounts();
+      loadBrokerApplications();
+    }
+  });
+
+  brokerAccountsRetry.addEventListener('click', loadBrokerAccounts);
+  brokerAccountButton.addEventListener('click', () => {
+    if (!brokerOwner || !fullAccess || brokerAccountsState !== 'ready') return;
+    resetBrokerAccountForm();
     brokerAccountDialog.showModal();
     brokerAccountBroker.focus();
   });
-  document.getElementById('close-broker-account').addEventListener('click', () => brokerAccountDialog.close());
-  document.getElementById('cancel-broker-account').addEventListener('click', () => brokerAccountDialog.close());
-  brokerAccountDialog.addEventListener('close', () => brokerAccountForm.reset());
-  [brokerAccountBroker, brokerAccountNumber].forEach((input) => {
-    input.addEventListener('input', () => input.setCustomValidity(''));
-  });
-  brokerAccountCard.addEventListener('click', (event) => {
-    const toggle = event.target.closest('button[id^="broker-password-toggle"]');
-    if (!toggle) return;
-    const entry = toggle.closest('.broker-account-entry');
-    const account = demoBrokerAccounts.find((item) => item.id === entry?.dataset.demoId);
-    if (!account) return;
-    const reveal = toggle.getAttribute('aria-pressed') !== 'true';
-    if (reveal) hideDemoPassword();
-    accountField(entry, 'broker-password-value').textContent = reveal ? account.masterPassword : '••••••••';
-    toggle.setAttribute('aria-pressed', String(reveal));
-    toggle.setAttribute('aria-label', reveal ? 'Скрыть мастер-пароль' : 'Показать мастер-пароль');
-    toggle.querySelector('use').setAttribute('href', reveal ? '#icon-eye-off' : '#icon-eye');
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) hideDemoPassword();
-  });
-  brokerAccountForm.addEventListener('submit', (event) => {
+  brokerAccountClose.addEventListener('click', closeBrokerAccount);
+  document.getElementById('cancel-broker-account').addEventListener('click', closeBrokerAccount);
+  brokerAccountDialog.addEventListener('cancel', (event) => {
     event.preventDefault();
-    if (demoBrokerAccounts.length >= maxDemoBrokerAccounts) return;
+    if (!brokerAccountSave) closeBrokerAccount();
+  });
+  brokerAccountForm.addEventListener('input', () => {
+    brokerAccountRequestId = undefined;
+    sealedBrokerSubmission = undefined;
+    brokerAccountBroker.setCustomValidity('');
+    brokerAccountFeedback.textContent = '';
+  });
+  brokerAccountForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!brokerAccountDialog.open || !brokerOwner || !fullAccess ||
+        brokerAccountsState !== 'ready' || brokerAccountSave) return;
     const broker = brokerAccountBroker.value.trim();
-    const accountNumber = brokerAccountNumber.value.trim();
     if (!broker) {
       brokerAccountBroker.setCustomValidity('Укажите брокера.');
       brokerAccountBroker.reportValidity();
       return;
     }
-    if (!accountNumber) {
-      brokerAccountNumber.setCustomValidity('Укажите номер счёта.');
-      brokerAccountNumber.reportValidity();
-      return;
+    const controller = new AbortController();
+    brokerAccountSave = controller;
+    brokerAccountRequestId ??= crypto.randomUUID();
+    setBrokerAccountBusy(true);
+    brokerAccountFeedback.textContent = 'Сохраняем счёт…';
+    let reloadAccounts = false;
+    try {
+      const owner = brokerOwner;
+      let payload;
+      try {
+        payload = sealedBrokerSubmission || await sealBrokerAccount(owner, controller, brokerAccountRequestId,
+          broker, brokerAccountNumber.value, brokerAccountPassword.value);
+      } catch (error) {
+        if (['SESSION_CHANGED','OWNER_BLOCKED','ACCESS_PAUSED'].includes(error.code) || error.status === 401) throw error;
+        throw Object.assign(new Error('Encryption unavailable'), {code:'BROKER_ENCRYPTION_UNAVAILABLE'});
+      }
+      if (brokerAccountSave !== controller || controller.signal.aborted || brokerOwner !== owner) return;
+      sealedBrokerSubmission = payload;
+      const accounts = await requestBrokerAccounts(owner, controller, payload);
+      if (brokerAccountSave !== controller) return;
+      const added = accounts.find((account) =>
+        !brokerAccounts.some((previous) => previous.account_id === account.account_id));
+      brokerAccounts = accounts;
+      renderBrokerAccounts(added?.account_id);
+      closeBrokerAccount();
+      brokerAccountsStatus.textContent = 'Брокерский счёт сохранён.';
+    } catch (error) {
+      if (brokerAccountSave !== controller) return;
+      if (error.status === 401 || error.code === 'SESSION_CHANGED' || error.code === 'ACCESS_PAUSED' ||
+          error.code === 'OWNER_BLOCKED') {
+        brokerAccountPassword.value = '';
+        brokerAccountFeedback.textContent = 'Доступ к кабинету изменился. Обновите страницу и войдите снова.';
+      } else if (error.code === 'BROKER_ACCOUNT_CONFLICT') {
+        brokerAccountFeedback.textContent = 'Такой счёт уже сохранён. Проверьте список брокерских счетов.';
+        reloadAccounts = true;
+      } else if (error.code === 'BROKER_REQUEST_CONFLICT') {
+        brokerAccountRequestId = undefined;
+        sealedBrokerSubmission = undefined;
+        brokerAccountFeedback.textContent = 'Проверьте реквизиты брокерского счёта и повторите попытку.';
+      } else if (error.code === 'BROKER_ENCRYPTION_UNAVAILABLE') {
+        brokerAccountFeedback.textContent = 'Не удалось зашифровать реквизиты. Счёт не отправлен. Повторите попытку.';
+      } else if (error.code === 'INVALID_REQUEST') {
+        brokerAccountFeedback.textContent = 'Проверьте реквизиты брокерского счёта и повторите попытку.';
+      } else {
+        brokerAccountFeedback.textContent = 'Не удалось подтвердить сохранение счёта. Нажмите «Добавить счёт» ещё раз.';
+      }
+    } finally {
+      if (brokerAccountSave === controller) {
+        brokerAccountSave = undefined;
+        setBrokerAccountBusy(false);
+        if (reloadAccounts) loadBrokerAccounts();
+      }
     }
-    const masterPassword = brokerAccountPassword.value;
-    brokerAccountForm.reset();
-    appendDemoBrokerAccount(broker, accountNumber, masterPassword);
-    brokerAccountDialog.close();
   });
 
-  new MutationObserver(() => {
-    if (ownerShell.hidden) clearDemoBrokerAccount();
-  }).observe(ownerShell, { attributes: true, attributeFilter: ['hidden'] });
+  function refreshBrokerApplicationAccess() {
+    brokerApplicationButton.disabled = !fullAccess || !brokerOwner;
+  }
 
-  document.getElementById('open-broker-application').addEventListener('click', () => {
+  const brokerRequestDate = new Intl.DateTimeFormat('ru-RU', {day:'2-digit', month:'2-digit', year:'numeric'});
+
+  function brokerPeriodDescription(period) {
+    if (!period.start || !period.end) return period.status;
+    const start = formatDate(period.start);
+    const end = formatDate(period.end);
+    switch (period.status) {
+      case 'Активен': return `Текущий период с ${start} по ${end}`;
+      case 'Предстоящий': return `Начнётся ${start} · оплачено по ${end}`;
+      case 'Завершён': return `Завершённый период с ${start} по ${end}`;
+      default: return `${period.status} · с ${start} по ${end}`;
+    }
+  }
+
+  function renderBrokerHistory() {
+    brokerHistoryRefresh.disabled = brokerApplicationsState === 'loading';
+    brokerHistoryStatus.textContent = brokerApplicationsState === 'loading' ? 'Загрузка заявок…'
+      : brokerApplicationsState === 'error' ? 'Не удалось загрузить историю. Нажмите стрелку рядом с заголовком.'
+        : brokerApplicationsState === 'ready' && !brokerApplications.length ? 'Заявок пока нет.' : '';
+    const periods = new Map(brokerPeriods.map((period) => [period.application_id, period]));
+    const newestConfirmed = new Map();
+    for (const period of brokerPeriods) {
+      if (!period.end || period.status === 'Ожидает подключения') continue;
+      const previous = newestConfirmed.get(period.account_id);
+      if (!previous || period.end > previous.end) newestConfirmed.set(period.account_id, period);
+    }
+    // The registry appends applications. For equal timestamps, show the later row first.
+    const newestFirst = [...brokerApplications].reverse().sort((a, b) => b.created_at.localeCompare(a.created_at));
+    brokerHistory.replaceChildren(...newestFirst.map((application) => {
+      const row = document.createElement('li');
+      const summary = document.createElement('div');
+      summary.className = 'broker-history-details';
+      const heading = document.createElement('strong');
+      const account = brokerAccounts.find((item) => item.account_id === application.account_id);
+      const status = application.status === 'Заявка получена' && application.application_id
+        ? `Заявка ••${application.application_id.slice(-4)} получена`
+        : application.status;
+      const labels = [application.strategy_id];
+      if (application.request_type === 'renewal' && application.status === 'Подключение выполнено') {
+        labels.push('Продление оплачено');
+      } else {
+        if (application.request_type === 'renewal') labels.push('Продление');
+        labels.push(status);
+      }
+      heading.textContent = labels.join(' · ');
+      summary.append(heading);
+      const period = periods.get(application.application_id);
+      if (period) {
+        const active = period.status === 'Активен';
+        if (active || period.status === 'Предстоящий' || period.status === 'Ожидает подключения') {
+          const state = document.createElement('span');
+          state.className = 'broker-history-state';
+          state.classList.toggle('is-active', active);
+          state.textContent = active ? 'Активно' : 'В очереди';
+          heading.append(' · ', state);
+        }
+        const serviceDates = document.createElement('span');
+        serviceDates.textContent = brokerPeriodDescription(period);
+        summary.append(serviceDates);
+      }
+      const details = ['Заявка от ' + brokerRequestDate.format(new Date(application.created_at)),
+        application.period_months + ' мес.', brokerCurrency.format(application.amount)];
+      if (account) details.push(brokerAccountLabel(account));
+      const requestDetails = document.createElement('span');
+      requestDetails.className = 'broker-history-meta';
+      requestDetails.textContent = details.join(' · ');
+      summary.append(requestDetails);
+      row.append(summary);
+      if (account && newestConfirmed.get(account.account_id) === period && period?.strategy_id === account.strategy_id &&
+          !hasPendingBrokerApplication(account.account_id)) {
+        const renew = document.createElement('button');
+        renew.type = 'button';
+        renew.className = 'broker-site-button';
+        renew.textContent = 'Продлить';
+        renew.addEventListener('click', () => openBrokerApplication(account));
+        row.append(renew);
+      }
+      return row;
+    }));
+  }
+
+  function applyBrokerApplications(data) {
+    if (!Array.isArray(data.applications) || !Array.isArray(data.periods) ||
+        (data.renewal_strategies !== undefined && !Array.isArray(data.renewal_strategies))) {
+      throw new Error('INVALID_BROKER_APPLICATIONS_RESPONSE');
+    }
+    brokerApplications = data.applications;
+    brokerPeriods = data.periods;
+    updateBrokerAccountStates();
+    brokerRenewalStrategies = data.renewal_strategies || [];
+    brokerApplicationsState = 'ready';
+  }
+
+  async function loadBrokerApplications() {
+    if (!brokerOwner || brokerApplicationsLoad || brokerApplicationSave) return;
+    const controller = new AbortController();
+    brokerApplicationsLoad = controller;
+    brokerApplicationsState = 'loading';
+    renderBrokerHistory();
+    if (brokerRenewalAccount) syncApplicationPeriod();
+    try {
+      const data = await requestBrokerData(brokerApplicationsPath, brokerOwner, controller);
+      if (brokerApplicationsLoad === controller) applyBrokerApplications(data);
+    } catch {
+      if (brokerApplicationsLoad === controller) {
+        brokerApplicationsState = 'error';
+        brokerRenewalStrategies = [];
+      }
+    } finally {
+      if (brokerApplicationsLoad === controller) {
+        brokerApplicationsLoad = undefined;
+        renderBrokerHistory();
+        if (brokerApplicationDialog.open) {
+          renderApplicationAccounts();
+          syncApplicationPeriod();
+          updateApplicationFeedback();
+        }
+      }
+    }
+  }
+
+  function clearBrokerApplications() {
+    brokerApplicationsLoad?.abort();
+    brokerApplicationsLoad = undefined;
+    brokerApplications = [];
+    brokerPeriods = [];
+    brokerRenewalStrategies = [];
+    brokerApplicationsState = 'idle';
+    renderBrokerHistory();
+    refreshBrokerApplicationAccess();
+  }
+
+  function setBrokerApplicationState(state) {
+    brokerApplicationForm.dataset.submitState = state;
+    brokerApplicationFields.inert = state !== 'editing';
+    brokerApplicationSubmit.disabled = state !== 'editing';
+    brokerApplicationClose.disabled = state === 'sending';
+  }
+
+  function openBrokerApplication(renewalAccount) {
+    if (!brokerOwner || (!renewalAccount && !fullAccess)) return;
+    if (renewalAccount && hasPendingBrokerApplication(renewalAccount.account_id)) return;
+    applicationSubmitAttempted = false;
+    brokerApplicationRequestId = undefined;
+    brokerRenewalAccount = renewalAccount;
+    submitNote.textContent = '';
+    brokerApplicationTitle.textContent = renewalAccount ? 'Продление обслуживания' : 'Заявка на сервисное обслуживание';
     brokerApplicationForm.reset();
-    oneMonthOption.disabled = false;
+    setBrokerApplicationState('editing');
+    savedInstrumentList.value = '';
+    instrumentFeedback.textContent = '';
+    instrumentList.removeAttribute('aria-invalid');
+    syncInstrumentEditor();
+    threeMonthOption.disabled = false;
     renderApplicationAccounts();
-    updateApplicationCost();
     brokerApplicationDialog.showModal();
-    loadApplicationStrategies();
+    if (renewalAccount) {
+      applicationStrategy.replaceChildren(new Option(renewalAccount.strategy_id, renewalAccount.strategy_id, true, true));
+      applicationStrategy.disabled = true;
+      syncApplicationPeriod();
+      loadBrokerApplications();
+    } else {
+      updateApplicationCost();
+      loadApplicationStrategies();
+    }
+  }
+
+  brokerHistoryRefresh.addEventListener('click', () => {
+    loadBrokerAccounts();
+    loadBrokerApplications();
   });
-  document.getElementById('close-broker-application').addEventListener('click', () => brokerApplicationDialog.close());
-  brokerApplicationDialog.addEventListener('close', () => {
+  brokerQuoteRetry.addEventListener('click', () => {
+    if (brokerRenewalAccount) loadBrokerApplications();
+    else loadApplicationStrategies();
+  });
+  document.querySelectorAll('button[aria-controls="broker-application-dialog"]').forEach((button) => {
+    button.addEventListener('click', () => openBrokerApplication());
+  });
+  function closeBrokerApplication() {
     applicationRequest += 1;
-    if (applicationController) applicationController.abort();
+    applicationController?.abort();
     applicationController = undefined;
+    brokerApplicationSave?.abort();
+    brokerApplicationSave = undefined;
+    brokerApplicationRequestId = undefined;
+    brokerRenewalAccount = undefined;
+    setBrokerApplicationState('editing');
+    brokerApplicationDialog.close();
+  }
+
+  brokerApplicationClose.addEventListener('click', closeBrokerApplication);
+  brokerApplicationDialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    if (!brokerApplicationSave) closeBrokerApplication();
   });
   applicationStrategy.addEventListener('change', syncApplicationPeriod);
   applicationPeriod.addEventListener('change', updateApplicationCost);
-  brokerApplicationForm.addEventListener('submit', (event) => event.preventDefault());
+  saveInstrumentList.addEventListener('click', () => {
+    const text = instrumentList.value.trim();
+    if (!text) {
+      instrumentFeedback.textContent = 'Введите хотя бы один инструмент.';
+      instrumentList.setAttribute('aria-invalid', 'true');
+      instrumentList.focus();
+      return;
+    }
+    instrumentList.value = text;
+    savedInstrumentList.value = text;
+    brokerApplicationRequestId = undefined;
+    syncInstrumentEditor();
+    updateApplicationFeedback();
+    editInstrumentList.focus();
+  });
+  editInstrumentList.addEventListener('click', () => {
+    savedInstrumentList.value = '';
+    brokerApplicationRequestId = undefined;
+    syncInstrumentEditor();
+    updateApplicationFeedback();
+    instrumentList.focus();
+  });
+  instrumentList.addEventListener('input', () => {
+    instrumentFeedback.textContent = '';
+    instrumentList.removeAttribute('aria-invalid');
+    updateApplicationFeedback();
+  });
+  brokerApplicationForm.addEventListener('change', (event) => {
+    brokerApplicationRequestId = undefined;
+    if (event.target.name === 'instruments') syncInstrumentEditor();
+    updateApplicationFeedback();
+  });
+  brokerApplicationForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!brokerApplicationDialog.open || !brokerOwner || brokerApplicationSave ||
+        (!fullAccess && !brokerRenewalAccount)) return;
+    applicationSubmitAttempted = true;
+    if (!updateApplicationFeedback()) return;
+    const controller = new AbortController();
+    const values = brokerApplicationForm.elements;
+    brokerApplicationRequestId ??= crypto.randomUUID();
+    const body = {
+      request_id: brokerApplicationRequestId,
+      account_id: applicationAccount.value,
+      strategy_id: applicationStrategy.value,
+      period_months: Number(applicationPeriod.value),
+      instruments: values.instruments.value,
+      instrument_list: values.instruments.value === 'custom' ? savedInstrumentList.value : '',
+      risk_limit: Number(values.risk_limit.value),
+      request_type: brokerRenewalAccount ? 'renewal' : 'initial'
+    };
+    brokerApplicationSave = controller;
+    setBrokerApplicationState('sending');
+    submitNote.textContent = 'Отправляем заявку…';
+    try {
+      const data = await requestBrokerData(brokerApplicationsPath, brokerOwner, controller, body);
+      if (brokerApplicationSave !== controller) return;
+      if (!data.applications?.some((item) => item.application_id === data.application_id &&
+          item.account_id === body.account_id && item.strategy_id === body.strategy_id)) {
+        throw new Error('BROKER_APPLICATION_NOT_CONFIRMED');
+      }
+      applyBrokerApplications(data);
+      brokerApplicationsLoad?.abort();
+      brokerApplicationsLoad = undefined;
+      renderBrokerHistory();
+      setBrokerApplicationState('sent');
+      brokerQuoteRetry.hidden = true;
+      submitNote.textContent = 'Заявка отправлена в чат поддержки';
+      submitNote.scrollIntoView({ block: 'nearest' });
+    } catch (error) {
+      if (brokerApplicationSave !== controller) return;
+      setBrokerApplicationState('editing');
+      const messages = {
+        ACCESS_PAUSED: 'Действующий доступ необходим для нового подключения.',
+        SESSION_CHANGED: 'Сессия изменилась. Обновите страницу и войдите снова.',
+        OWNER_BLOCKED: 'Доступ к кабинету ограничен.',
+        BROKER_APPLICATION_CONFLICT: 'По счёту уже есть заявка. Проверьте историю.',
+        BROKER_CONNECTION_CONFLICT: 'Подключение счёта изменилось. Обновите историю.',
+        BROKER_ACCOUNT_NOT_FOUND: 'Счёт недоступен. Обновите список счетов.',
+        STRATEGY_NOT_FOUND: 'Стратегия сейчас недоступна.',
+        BROKER_TARIFF_UNAVAILABLE: 'Тариф изменился. Обновите стоимость.',
+        INVALID_REQUEST: 'Проверьте условия заявки.'
+      };
+      submitNote.textContent = error.status === 401 ? messages.SESSION_CHANGED
+        : Object.hasOwn(messages, error.code) ? messages[error.code]
+          : 'Не удалось подтвердить отправку. Повторите попытку.';
+      if (error.code === 'BROKER_TARIFF_UNAVAILABLE') brokerQuoteRetry.hidden = false;
+    } finally {
+      if (brokerApplicationSave === controller) brokerApplicationSave = undefined;
+    }
+  });
+  refreshBrokerApplicationAccess();
 
   menuButton.addEventListener('click', () => {
     if (sidebar.classList.contains('is-open')) closeSidebar({ restoreFocus: true });
@@ -1410,6 +2011,15 @@
   const receiptStart = Date.parse('2026-11-26T08:55:00Z');
   const conversationPause = 24 * 60 * 60 * 1000;
 
+  function supportMessageText(item) {
+    if (item.direction !== 'owner') return item.body;
+    const header = /^(?:Подключение|Продление) брокерского счёта\. Заявка QBA-([a-f0-9-]{36})\.(?=\n)/.exec(item.body);
+    if (!header || header[1] !== item.id) return item.body;
+    const details = item.body.slice(header[0].length).replace(/(Стоимость: )(\d+(?:\.\d+)?) USD\.$/,
+      (_, label, amount) => label + '$' + amount + '.');
+    return 'Заявка ••' + item.id.slice(-4) + details;
+  }
+
   function renderMessages() {
     const items = [];
     let lastActivity = -Infinity;
@@ -1446,7 +2056,7 @@
         }
       }
       const body = document.createElement('p');
-      body.textContent = item.body;
+      body.textContent = supportMessageText(item);
       entry.append(label, date);
       if (item.direction === 'owner') {
         const checks = document.createElement('span');
