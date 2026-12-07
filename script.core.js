@@ -1034,6 +1034,7 @@ if (capitalIconsText && capitalIconsLabel && capitalIconsTitle && capitalIconsDe
       consent: consentInput.checked,
       source: 'landing',
       entry_point: 'main_landing',
+      ...(role === 'capital_owner' ? {form_lang: document.documentElement.lang} : {}),
       lead_intent: role === 'strategy_owner' ? 'tda_trial' : ''
     };
 
@@ -1055,7 +1056,7 @@ if (capitalIconsText && capitalIconsLabel && capitalIconsTitle && capitalIconsDe
         body: JSON.stringify(payload)
       });
 
-      if (!response.ok) {
+      if (!response.ok || (role === 'capital_owner' && (await response.json()).ok !== true)) {
         throw new Error('Lead submission failed');
       }
 

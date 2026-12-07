@@ -917,6 +917,8 @@ telegram:'',
 message:leadForm.elements.message.value,
 consent:true,
 source:'landing_owner_access',
+entry_point:'owner_access',
+form_lang:document.documentElement.lang,
 referral_code:''
 };
 
@@ -930,7 +932,7 @@ headers:{'Content-Type':'text/plain;charset=utf-8'},
 body:JSON.stringify(payload)
 });
 
-if(!response.ok) throw new Error('Lead submission failed');
+if(!response.ok || (await response.json()).ok !== true) throw new Error('Lead submission failed');
 
 leadForm.reset();
 setLeadFormStatus('Your request has been sent. We will contact you by email.','success');
