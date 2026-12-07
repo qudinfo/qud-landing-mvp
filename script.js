@@ -284,19 +284,34 @@
     }
   };
 
-  const prefillPilotReferralCode = () => {
-    const referralInput = document.querySelector(
-      REFERRAL_INPUT_SELECTOR
-    );
-
-    if (!referralInput || referralInput.value) return;
-
-    const storedCode = getStoredPilotReferralCode();
-
-    if (storedCode) referralInput.value = storedCode;
+  const referralInput = document.querySelector(REFERRAL_INPUT_SELECTOR);
+  const contactForm = referralInput?.form;
+  const isCapitalOwner = () => contactForm?.elements.role?.value === 'capital_owner';
+  const isPilotValue = value => isPilotReferralCode(normalizeReferralCode(value));
+  // Keep the trader's current draft (including manual edits) across role changes.
+  let suspendedPilot = '';
+  const syncReferralRole = () => {
+    if (!referralInput) return;
+    if (isCapitalOwner()) {
+      if (isPilotValue(referralInput.value)) {
+        suspendedPilot = referralInput.value;
+        referralInput.value = '';
+      }
+    } else {
+      if (!referralInput.value && suspendedPilot) referralInput.value = suspendedPilot;
+      suspendedPilot = '';
+    }
   };
-
-  prefillPilotReferralCode();
+  if (referralInput && !referralInput.value) {
+    if (isCapitalOwner()) suspendedPilot = getStoredPilotReferralCode();
+    else referralInput.value = getStoredPilotReferralCode();
+  }
+  syncReferralRole();
+  contactForm?.addEventListener('change', event => {
+    if (event.target.name === 'role') syncReferralRole();
+  });
+  contactForm?.addEventListener('reset', () => { suspendedPilot = ''; });
+  window.addEventListener('pageshow', syncReferralRole);
 
   document.addEventListener('input', (event) => {
     const input = event.target.closest?.(
@@ -305,9 +320,8 @@
 
     if (!input) return;
 
-    input.value = normalizeReferralCode(
-      input.value
-    );
+    const code = normalizeReferralCode(input.value);
+    input.value = isCapitalOwner() && isPilotValue(code) ? '' : code;
   });
 
   const originalFetch = window.fetch.bind(window);
@@ -333,12 +347,14 @@
             REFERRAL_INPUT_SELECTOR
           );
 
-        payload.referral_code =
+        const code =
           normalizeReferralCode(
             referralInput?.value ||
             payload.referral_code ||
             ''
           );
+        payload.referral_code = payload.entry_point === 'main_landing' &&
+          payload.role === 'capital_owner' && isPilotValue(code) ? '' : code;
 
         nextOptions = {
           ...options,
