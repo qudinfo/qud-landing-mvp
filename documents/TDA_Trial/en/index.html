@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>QUD — TDA Trial Audit Rules</title>
+  <style>
+    :root{--bg:#090b0d;--panel:#101317;--soft:#0d1013;--border:#22272d;--text:#f3f4f6;--muted:#9aa1aa;--quiet:#6d747e;--accent:#d8a24b;--accent-soft:rgba(216,162,75,.08);--accent-border:rgba(216,162,75,.34);--container:1100px;--content:760px}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.62}a{color:inherit;text-decoration:none}.container{width:min(calc(100% - 40px),var(--container));margin:auto}.skip{position:fixed;top:8px;left:8px;z-index:10;padding:9px 12px;background:var(--accent);color:var(--bg);transform:translateY(-150%)}.skip:focus{transform:translateY(0)}.header{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--border);background:rgba(9,11,13,.93);backdrop-filter:blur(14px)}.header-inner{min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:24px}.logo{font-size:24px;font-weight:800;letter-spacing:.09em}.logo span{margin-left:12px;color:var(--muted);font-size:10px;letter-spacing:.12em;vertical-align:middle}.status{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.hero{padding:72px 0 56px;border-bottom:1px solid var(--border)}.eyebrow,.number{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.eyebrow{display:inline-block;padding:5px 9px;border:1px solid var(--accent-border);background:var(--accent-soft);border-radius:6px}h1,h2,h3{margin:0;letter-spacing:-.025em}h1{max-width:850px;margin-top:20px;font-size:clamp(36px,5vw,54px);line-height:1.06}h2{margin-top:10px;font-size:27px;line-height:1.2}h3{font-size:15px}.hero p{max-width:710px;margin:20px 0 0;color:var(--muted);font-size:16px}.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:27px}.badge{padding:6px 10px;border:1px solid var(--border);border-radius:6px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.badge.accent{border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft)}.document{padding:60px 0 90px}.layout{display:grid;grid-template-columns:230px minmax(0,var(--content));justify-content:space-between;gap:64px;align-items:start}.nav{position:sticky;top:98px;padding:17px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.nav strong{display:block;margin:0 8px 9px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.nav a{display:block;padding:7px 8px;border-radius:5px;color:var(--muted);font-size:12px;line-height:1.35}.nav a:hover,.nav a:focus-visible{background:var(--panel);color:var(--accent)}.section{padding:0 0 44px;margin-bottom:42px;border-bottom:1px solid var(--border)}.section p,.section li{color:var(--muted);font-size:15px}.section p{margin:17px 0 0}.section ul,.section ol{margin:17px 0 0;padding-left:21px}.section li+li{margin-top:8px}.card{margin-top:19px;padding:17px 19px;border:1px dashed #3a4048;border-radius:10px;background:var(--soft);color:var(--quiet);font-size:14px}.card strong{color:var(--text)}.notice{margin-top:20px;padding:17px 19px;border:1px solid var(--accent-border);border-radius:10px;background:var(--accent-soft);color:var(--muted);font-size:14px}.notice b{color:var(--accent)}.path{display:grid;gap:10px;margin-top:20px}.path-item{padding:16px 18px;border:1px solid var(--border);border-radius:10px;background:var(--soft)}.step{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.path-item p{margin:6px 0 0;font-size:14px}.table-wrap{overflow-x:auto;margin-top:20px;border:1px solid var(--border);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:590px;font-size:13px}th,td{padding:13px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}th{color:var(--accent);background:var(--panel);font-size:11px;letter-spacing:.07em;text-transform:uppercase}td{color:var(--muted)}tr:last-child td{border-bottom:0}.footer{padding:30px 0 46px;border-top:1px solid var(--border);color:var(--quiet);font-size:12px}@media(max-width:760px){.status{display:none}.layout{grid-template-columns:1fr;gap:36px}.nav{position:static}h1{font-size:38px}.container{width:min(calc(100% - 28px),var(--container))}}
+  </style>
+  <style>
+    body { overflow-x: hidden; }
+    article { min-width: 0; }
+    h1, h2, h3, p, li, td, th, .notice, .card { overflow-wrap: anywhere; }
+    .section p strong, .section li strong { color: var(--text); }
+    .mobile-nav { display: none; }
+
+    @media (max-width: 920px) {
+      .container { width: min(calc(100% - 32px), var(--container)); }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+      .nav { display: none; }
+      .mobile-nav { display: block; width: 100%; border: 1px solid var(--border); border-radius: 10px; background: var(--soft); }
+      .mobile-nav summary { display: flex; align-items: center; justify-content: space-between; padding: 15px 16px; cursor: pointer; color: var(--text); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      .mobile-nav summary::after { content: '+'; color: var(--accent); font-size: 20px; font-weight: 400; }
+      .mobile-nav[open] summary { border-bottom: 1px solid var(--border); }
+      .mobile-nav[open] summary::after { content: '−'; }
+      .mobile-nav nav { display: grid; padding: 8px; }
+      .mobile-nav a { display: block; padding: 10px 8px; border-radius: 6px; color: var(--muted); font-size: 14px; line-height: 1.35; }
+      .mobile-nav a:active, .mobile-nav a:focus-visible { background: var(--panel); color: var(--accent); }
+      .document { padding: 32px 0 64px; }
+      .section { padding-bottom: 32px; margin-bottom: 32px; }
+      h1 { font-size: clamp(34px, 10vw, 48px); }
+      h2 { font-size: clamp(26px, 7.5vw, 34px); }
+      .hero { padding: 46px 0 36px; }
+      .hero p, .section p, .section li { font-size: 16px; }
+      .table-wrap { margin-right: 0; }
+      table { min-width: 0; }
+      th, td { padding: 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .container { width: min(calc(100% - 24px), var(--container)); }
+      .header-inner { min-height: 60px; }
+      .logo { font-size: 21px; }
+      .hero { padding-top: 36px; }
+      .badges { margin-top: 20px; }
+      .badge { font-size: 10px; }
+      .notice, .card { padding: 15px; }
+      .path-item { padding: 14px; }
+    }
+  </style>
+  <style>
+    .header-menu { display: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 920px) {
+      .header-inner { position: relative; }
+      .header-status { display: none; }
+      .mobile-nav { display: none !important; }
+      .header-menu { display: block; position: relative; }
+      .header-menu summary { display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 6px; cursor: pointer; list-style: none; }
+      .header-menu summary::-webkit-details-marker { display: none; }
+      .menu-icon, .menu-icon::before, .menu-icon::after { display: block; width: 18px; height: 2px; border-radius: 1px; background: var(--muted); transition: transform .18s ease, opacity .18s ease; }
+      .menu-icon { position: relative; }
+      .menu-icon::before, .menu-icon::after { content: ''; position: absolute; left: 0; }
+      .menu-icon::before { top: -6px; }
+      .menu-icon::after { top: 6px; }
+      .header-menu[open] .menu-icon { background: transparent; }
+      .header-menu[open] .menu-icon::before { top: 0; transform: rotate(45deg); }
+      .header-menu[open] .menu-icon::after { top: 0; transform: rotate(-45deg); }
+      .header-menu nav { position: absolute; z-index: 20; top: calc(100% + 10px); right: 0; width: min(calc(100vw - 32px), 360px); padding: 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); box-shadow: 0 18px 42px rgba(0,0,0,.38); }
+      .header-menu a { display: block; padding: 11px 10px; border-radius: 6px; color: var(--muted); font-size: 14px; line-height: 1.35; }
+      .header-menu a:active, .header-menu a:focus-visible { background: var(--soft); color: var(--accent); }
+      .header-menu .menu-resources a::after { content: ' ↗'; color: var(--accent); }
+      .header-menu .menu-separator { height: 1px; margin: 5px 10px; background: var(--border); }
+      .hero-links { display: none; }
+    }
+  </style>
+  <style>
+    .notice.neutral { border: 1px dashed #3a4048; background: var(--soft); color: var(--quiet); }
+    .notice.neutral b { color: var(--text); }
+    #s6 .notice { border: 1px dashed #3a4048; background: var(--soft); color: var(--quiet); }
+    #s6 .notice b { color: var(--text); }
+    #s7 .notice { border: 1px dashed #3a4048; background: var(--soft); color: var(--quiet); }
+    #s7 .notice b { color: var(--text); }
+    #s8 .notice { margin-top: 17px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--muted); font-size: 15px; }
+    #s8 .notice b { color: var(--text); }
+    #s8.section { margin-bottom: 0; border-bottom: 0; }
+    #s3 .step-number { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 27px; }
+    .hero-links a { color: var(--muted); font-size: 13px; border-bottom: 1px solid var(--border); padding-bottom: 3px; }
+    .hero-links a::after { content: ' ↗'; color: var(--accent); }
+    .hero-links a:hover, .hero-links a:focus-visible { color: var(--text); border-color: var(--accent-border); }
+  </style>
+  <style>
+    /* Compact document typography. */
+    .logo { font-size: 19px; }
+    .logo span { font-size: 9px; }
+    .header-status { font-size: 9px; }
+    .eyebrow, .section-number { font-size: 9px; }
+    h1 { font-size: clamp(31px, calc(5vw - 5px), 49px); }
+    h2 { font-size: 22px; }
+    h3 { font-size: 10px; }
+    .hero p { font-size: 12px; }
+    .badge { font-size: 9px; }
+    .nav strong, .nav a { font-size: 9px; }
+    .section p, .section li { font-size: 11px; }
+    .card, .notice { font-size: 11px; }
+    .step, #s3 .step-number { font-size: 9px; }
+    .path-item p { font-size: 10px; }
+    table { font-size: 10px; }
+    th { font-size: 9px; }
+    .footer { font-size: 9px; }
+    .hero-links a { font-size: 9px; }
+
+    @media (max-width: 920px) {
+      h1 { font-size: clamp(29px, calc(10vw - 5px), 43px); }
+      h2 { font-size: clamp(21px, calc(7.5vw - 5px), 29px); }
+      .hero p, .section p, .section li { font-size: 12px; }
+      .mobile-nav summary { font-size: 9px; }
+      .mobile-nav a, .header-menu a { font-size: 10px; }
+      .hero-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the rules</a>
+<header class="header"><div class="container header-inner"><a class="logo" href="#top" aria-label="QUD"><span>QUD</span></a><span class="status">TDA Trial Audit</span><details class="header-menu"><summary aria-label="Open contents"><span class="sr-only">Contents</span><span class="menu-icon" aria-hidden="true"></span></summary><nav aria-label="Contents"><div class="menu-resources"><a href="https://fx-qud.com/#audit">The QUD Philosophy</a> <a href="https://fx-qud.com/traders/tradermap/">How a Trading Strategy Can Create Value for a Trader</a></div><div class="menu-separator"></div><a href="#s1">01 · What is the TDA Trial Audit?</a>
+<a href="#s2">02 · Getting access to the Trial</a>
+<a href="#s3">03 · Trial schedule</a>
+<a href="#s4">04 · Trading conditions</a>
+<a href="#s5">05 · What your report covers</a>
+<a href="#s6">06 · Trading activity during the Trial</a>
+<a href="#s7">07 · Cost and what is included</a>
+<a href="#s8">08 · Trading history and use of data</a>
+<a href="#s9">09 · Limitations</a></nav></details></div></header>
+<main id="top"><section class="hero"><div class="container"><span class="eyebrow">QUD · Version 0.1</span><h1>TDA Trial Audit Rules</h1><p>A free review of your trading process using MetaTrader 5 (MT5) data collected over one trading week.</p><div class="hero-links"><a href="https://fx-qud.com/#audit">The QUD Philosophy</a> <a href="https://fx-qud.com/traders/tradermap/">How a Trading Strategy Can Create Value for a Trader</a></div></div></section>
+<div class="document" id="content"><div class="container layout"><aside class="nav"><strong>Contents</strong><nav aria-label="Sections"><a href="#s1">01 · What is the TDA Trial Audit?</a>
+<a href="#s2">02 · Getting access to the Trial</a>
+<a href="#s3">03 · Trial schedule</a>
+<a href="#s4">04 · Trading conditions</a>
+<a href="#s5">05 · What your report covers</a>
+<a href="#s6">06 · Trading activity during the Trial</a>
+<a href="#s7">07 · Cost and what is included</a>
+<a href="#s8">08 · Trading history and use of data</a>
+<a href="#s9">09 · Limitations</a></nav></aside>
+<article><section class="section" id="s1"><span class="number">Section 01</span><h2>What is the TDA Trial Audit?</h2>
+<p>The TDA Trial Audit is a free assessment of how you trade, based on data from your MT5 account.</p>
+<p>QUD records more than trade statistics. It also examines how you manage risk, use stop-loss orders and adjust positions. It looks at what happens while a trade is open, what contributes to drawdowns and where your trading departs from your usual discipline.</p>
+<p>QUD does not manage your account, open or close trades, modify positions or provide trading signals. The audit does not constitute investment advice.</p>
+<p class="notice"><strong>Purpose of the Trial:</strong> to give you an initial picture of your trading process based on what QUD observes over one trading week.</p>
+</section>
+<section class="section" id="s2"><span class="number">Section 02</span><h2>Getting access to the Trial</h2>
+<p>QUD provides access to an MT5 demo account on a Saturday or Sunday. You receive three details:</p>
+<ul><li>The broker’s server name</li><li>Your MT5 login</li><li>Your trading password</li></ul>
+<p>QUD uses a separate <strong>investor password</strong> for read-only access. This allows QUD to observe trading activity and read account data. It does not allow QUD to trade, modify positions or manage the account.</p>
+<p>If you lose your trading password, QUD cannot recover it. If you change the investor password, QUD can no longer collect up-to-date trading data for the audit.</p>
+<p>You can trade on the demo account using either the browser-based <a href="https://web.metatrader.app/terminal"><u>WebTrader</u></a> or the installed <a href="https://www.metatrader5.com/en/download"><u>MetaTrader 5 platform</u></a>. Your choice does not affect how the Trial works or what data QUD collects.</p>
+</section>
+<section class="section" id="s3"><span class="number">Section 03</span><h2>Trial schedule</h2>
+<p>QUD observes your trading from Monday to Friday. The full Trial cycle, including account setup and report preparation, takes up to seven calendar days.</p>
+<div class="table-wrap"><table aria-label="Trial schedule"><thead><tr><th scope="col">When</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><td>Monday</td><td>The trading week begins and QUD starts collecting data.</td></tr>
+<tr><td>Monday to Friday</td><td>You trade as you normally would.</td></tr>
+<tr><td>Saturday or Sunday</td><td>QUD processes the data, prepares your diagnostic report and sends it to you.</td></tr>
+</tbody></table></div>
+<p>If your account is connected after the trading week has begun, the report covers the portion of the week for which data is available.</p>
+</section>
+<section class="section" id="s4"><span class="number">Section 04</span><h2>Trading conditions</h2>
+<p>You trade using your own strategy. QUD places no restrictions on it. You decide:</p>
+<ul><li>Which instruments to trade and how many trades to make</li><li>Your position size and risk per trade</li><li>When to enter and exit a trade</li><li>Whether to use stop-loss and take-profit orders</li><li>Which trading style to use and how long to hold each position</li></ul>
+<p>QUD does not intervene in your trading decisions. You place all trades yourself and remain responsible for the results.</p>
+</section>
+<section class="section" id="s5"><span class="number">Section 05</span><h2>What your report covers</h2>
+<p>At the end of the Trial, you receive a diagnostic report on your trading process. It covers:</p>
+<ul><li>An overview of your trading week</li><li>Basic risk metrics and your use of stop-loss orders</li><li>Events recorded while your trades were open</li><li>Trading discipline and key data on how you managed your trades</li><li>Observed patterns in your trading behaviour</li><li>Areas you may want to examine in your own review</li></ul>
+</section>
+<section class="section" id="s6"><span class="number">Section 06</span><h2>Trading activity during the Trial</h2>
+<p>Trading activity is needed to build a trading history, but <strong>QUD does not require a minimum number of trades</strong>. How often you trade depends on your strategy and the conditions it calls for.</p>
+<p>The Trial accommodates both strategies that generate several trades a week and lower-frequency strategies that may generate only one trade over the same period. Low trading frequency alone is not a reason to exclude a strategy from observation.</p>
+<p>If you make only one trade during the week, QUD will still prepare a report based on the events it records. The depth of the findings depends on the data available: one trade is not enough to establish how consistently your trading process holds up over time.</p>
+<p>The Trial introduces you to how QUD works: connecting an MT5 account, collecting trading data, recording events and receiving a diagnostic report. A more informative trading history develops over subsequent observation periods.</p>
+</section>
+<section class="section" id="s7"><span class="number">Section 07</span><h2>Cost and what is included</h2>
+<p><strong>The TDA Trial Audit is free.</strong> It lasts up to seven calendar days, including one trading week of observation and preparation of the final report.</p>
+<p>The Trial includes:</p>
+<ul><li>Connection of one MT5 account</li><li>Collection of trading data and recording of trading events during the week</li><li>Data processing after the trading week ends</li><li>A final diagnostic report</li></ul>
+<p>The Trial is not a paid subscription. You are under no obligation to continue with TDA Basic.</p>
+</section>
+<section class="section" id="s8"><span class="number">Section 08</span><h2>Trading history and use of data</h2>
+<p>QUD uses the data collected during the Trial to prepare your initial diagnostic report. If you continue with TDA Basic, subsequent reports build a week-by-week record of your trading process and allow you to build your <strong>Trust Score</strong> over time.</p>
+<p>A longer trading history helps you:</p>
+<ul><li>Track changes in your trading behaviour from week to week</li><li>Assess how consistently you manage risk over time</li><li>Identify recurring trading decisions and patterns in your trading process</li><li>Evaluate your strategy across several trading periods rather than a single week</li><li>Form a more objective view of your trading discipline</li><li>Build a track record within QUD and use the accumulated statistics to document how you trade</li><li>Establish a basis for further cooperation with QUD and prepare for the possibility of working with capital in the future</li></ul>
+<p><strong>Completing the Trial or using TDA Basic does not guarantee funding, investment or authorisation to manage funds.</strong></p>
+<p>Any decision about further cooperation is made separately. It takes into account your trading history, the quality of your trading process, your risk discipline and other factors set out in separate QUD terms.</p>
+</section>
+<section class="section" id="s9"><span class="number">Section 09</span><h2>Limitations</h2>
+<p>QUD is not a broker, an asset manager or an investment adviser. The TDA Trial Audit is an analytical tool for assessing your trading process.</p>
+<p>The audit does not:</p>
+<ul><li>Make trading decisions for you, intervene in your trading or restrict your strategy</li><li>Guarantee a profit</li><li>Assign a rating to you or your strategy</li><li>Guarantee further cooperation or the allocation of capital</li><li>Relieve you of personal responsibility for your trades</li></ul>
+</section></article>
+</div></div></main>
+<footer class="footer"><div class="container">QUD · TDA Trial Audit Rules<br>Version 0.1</div></footer>
+<script>document.querySelectorAll('.header-menu a').forEach(link => link.addEventListener('click', () => { link.closest('details').open = false; }));</script>
+</body></html>
