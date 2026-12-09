@@ -6070,6 +6070,7 @@ initHelp();
 <nav class="qd-rail" aria-label="Разделы QUD">
   <button type="button" class="qd-button" id="qd-ai" data-qd-section="ai" aria-label="AI Assistant — Patterns" aria-haspopup="dialog" aria-controls="qd-panel-ai" aria-expanded="false"><span class="qd-ai-icon" aria-hidden="true">AI</span></button>
   <span class="qd-separator" aria-hidden="true"></span>
+  <button type="button" class="qd-button" id="qd-wallet" data-qd-section="wallet" aria-label="История выплат" title="История выплат" aria-haspopup="dialog" aria-controls="qd-panel-wallet" aria-expanded="false"><svg class="qd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5 5.2 3.8a2 2 0 0 1 2.1-.8L20 5.5M3 11V8a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 8v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19v-2M3 11h5a3 3 0 0 1 0 6H3a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2Z"/><circle cx="7.5" cy="14" r=".7" fill="currentColor"/></svg></button>
   <button type="button" class="qd-button" id="qd-map" data-qd-section="map" aria-label="Trader Map" aria-haspopup="dialog" aria-controls="qd-panel-map" aria-expanded="false"><svg class="qd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Z M9 3v16 M15 5v16"/></svg></button>
   <button type="button" class="qd-button" id="qd-subscription" data-qd-section="subscription" aria-label="Strategy Subscription" aria-haspopup="dialog" aria-controls="qd-panel-subscription" aria-expanded="false"><svg class="qd-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="14" height="12" rx="2"/><path d="M7 8V4h14v12h-4 M7 12h6 M7 16h4"/></svg></button>
   <button type="button" class="qd-button" id="qd-methodology" data-qd-section="methodology" aria-label="TDA Methodology" aria-haspopup="dialog" aria-controls="qd-panel-methodology" aria-expanded="false"><svg class="qd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Z M12 5v15"/></svg></button>
@@ -6084,6 +6085,14 @@ initHelp();
 <article class="pt-item"><h3>Четыре убытка перекрыли все семь выигрышей ноября.</h3><p>Сделки 12, 17, 20 и 24 ноября закрылись с потерей ровно первоначального риска — суммарно <strong>−684,14 USD</strong>. Все семь прибыльных сделок месяца вместе принесли <strong>+508,89 USD</strong>. В более широком сравнении потеря достигала хотя бы 90% первоначального риска в <strong>6 из 9</strong> ноябрьских убытков против <strong>2 из 8</strong> октябрьских с достоверным риском. Даже без крупнейшего убытка ноября (−195,60 USD) итог месяца остался бы отрицательным: <strong>−286,42 USD</strong>.</p></article>
 <article class="pt-item"><h3>Что это означает на дистанции.</h3><p>При ноябрьских размерах выигрыша и убытка для безубыточности требуется <strong>60,2% прибыльных сделок</strong>. В ноябре их было <strong>43,8%</strong>, в октябре — <strong>52,6%</strong>. Даже возврат к октябрьской частоте выигрышей при сохранении ноябрьских сумм дал бы в среднем <strong>−13,89 USD на сделку</strong>. Главный риск для результата — повторение сочетания, при котором убыток часто достигает полного планового риска, а средний выигрыш покрывает лишь две трети среднего убытка.</p></article>
 <p class="pt-note">Аналитические данные обновляются ежемесячно.</p></div></section></div>
+</section>
+<section class="qd-popover" id="qd-panel-wallet" role="dialog" aria-modal="false" aria-labelledby="qd-title-wallet" tabindex="-1" hidden>
+  <h2 id="qd-title-wallet">История выплат</h2><button type="button" class="qd-close" aria-label="Закрыть историю выплат">×</button>
+  <details>
+    <summary class="qd-cycle">Ноябрь 2026 <span style="color:var(--green);margin-inline-start:.35em">$70</span></summary>
+    <dl class="qd-payout"><dt>Подключение</dt><dd>05.11.2026</dd><dt>Trust Score на 05.11</dt><dd>93</dd><dt>Период начисления</dt><dd>06–30.11.2026</dd><dt>За полный цикл</dt><dd><strong>70 USD</strong> за 1 REAL</dd><dt>Доля трейдера</dt><dd>100%</dd><dt style="color:var(--green)">Начислено</dt><dd style="color:var(--green)">$70</dd></dl>
+  </details>
+  <a class="qd-open" href="https://fx-qud.com/documents/subs-trader/#s5" target="_blank" rel="noopener noreferrer">Регламент выплат ↗</a>
 </section>
 <section class="qd-popover" id="qd-panel-map" role="dialog" aria-modal="false" aria-labelledby="qd-title-map" tabindex="-1" hidden><h2 id="qd-title-map">Trader Map</h2><button type="button" class="qd-close" aria-label="Закрыть Trader Map">×</button><p class="qd-description">Дорожная карта развития стратегии в системе QUD.</p><button type="button" class="qd-open" disabled>Открыть страницу ↗</button><small class="qd-pending">Ссылка пока не добавлена</small><small class="qud-document-state" id="qud-doc-state-map" hidden></small></section>
 <section class="qd-popover" id="qd-panel-subscription" role="dialog" aria-modal="false" aria-labelledby="qd-title-subscription" tabindex="-1" hidden><h2 id="qd-title-subscription">Strategy Subscription</h2><button type="button" class="qd-close" aria-label="Закрыть Strategy Subscription">×</button><p class="qd-description">Как стратегия может создавать ценность в рамках подписки.</p><button type="button" class="qd-open" disabled>Открыть страницу ↗</button><small class="qd-pending">Ссылка пока не добавлена</small><small class="qud-document-state" id="qud-doc-state-subscription" hidden></small></section>
@@ -6206,6 +6215,11 @@ initHelp();
 .qud-invite button:focus-visible,#qud-dock .qud-consent input:focus-visible{outline:2px solid #a3b392;outline-offset:3px}
 @media(max-width:640px){.qud-invite{right:76px;bottom:14px;width:min(232px,calc(100vw - 92px));max-width:none;padding:13px;max-height:calc(100dvh - 28px);overflow:auto}.qud-invite-cta{min-height:44px}}
 @media(max-height:360px){#qud-dock{height:244px}#qud-dock .qd-button{flex-basis:36px;height:36px}#qud-dock .qd-rail{gap:0;padding:4px 2px}#qud-dock .qd-separator{margin:2px 0}}
+#qud-dock{height:auto}
+#qd-panel-wallet .qd-cycle{padding:10px 0;cursor:pointer;font-size:13px;font-weight:600;color:#d6dadd}
+#qd-panel-wallet .qd-payout{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin:0 0 12px;font-size:12px}
+#qd-panel-wallet dt{color:#969fa7}#qd-panel-wallet dd{margin:0;text-align:right}
+@media(max-height:440px){#qud-dock .qd-rail{max-height:calc(100dvh - 12px);overflow-y:auto;transform:none}}
 @media(prefers-reduced-motion:reduce){.qud-invite.qud-invite-pulse,#qud-dock .qd-button.qud-doc-pulse{animation:none;outline:1px solid #a3b392}}
 </style>
 <aside id="qud-invite" class="qud-invite" role="region" aria-labelledby="qud-invite-title" lang="ru" hidden>
