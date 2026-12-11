@@ -342,8 +342,10 @@
     else input.removeAttribute('aria-describedby');
     save.textContent = first ? 'Сохранить имя' : 'Сохранить';
     updateSave();
-    if (first && !firstDialog.open) firstDialog.showModal();
+    if (first && !firstDialog.open && !el('owner-shell').inert) firstDialog.showModal();
   }
+
+  window.addEventListener('owner:entry-ready', () => { if (profile && !profile.chosen) render(); });
 
   function updateSave() {
     save.hidden = !profile || (profile.chosen && (!editing || input.value.trim() === (profile.name || '')));

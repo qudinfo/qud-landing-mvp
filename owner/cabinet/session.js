@@ -13,8 +13,7 @@
   let expiryTimer;
 
   const community = document.querySelector('.community-strip');
-  const participantForms = {one: 'участник', few: 'участника', many: 'участников', other: 'участников'};
-  const plural = new Intl.PluralRules('ru');
+  const registrationOffset = 25;
   let communityRequest = 0;
   async function refreshCommunity(signedIn) {
     if (!community) return;
@@ -29,7 +28,7 @@
       const {ok, count} = await response.json();
       if (version !== communityRequest) return;
       if (ok !== true || !Number.isSafeInteger(count) || count < 0) throw new Error('INVALID_COUNT');
-      community.querySelector('strong').textContent = '· ' + count.toLocaleString('ru-RU') + ' ' + participantForms[plural.select(count)];
+      community.querySelector('strong').textContent = '· Счётчик регистраций: ' + (registrationOffset + count).toLocaleString('ru-RU') + ' (отсчёт с ' + registrationOffset + ')';
       community.hidden = false;
     } catch {
       if (version === communityRequest) community.hidden = true;
@@ -43,7 +42,39 @@
   }, 60000);
 
 
+  let entering = false, access = null, portfolio = null;
+  let deadline, slowHint;
+  const subtitle = screens.loading.querySelector('p');
+  const initialHint = subtitle.textContent;
+  function stopEntry() {
+    entering = false;
+    clearTimeout(deadline);
+    clearTimeout(slowHint);
+    screens.shell.inert = false;
+    screens.loading.hidden = true;
+    subtitle.textContent = initialHint;
+  }
+  function entryError() {
+    show('unavailable');
+    byId('unavailable-title').textContent = t('Не удалось загрузить данные кабинета', 'Unable to load account data');
+  }
+  function checkEntry() {
+    if (!entering || access === null) return;
+    if (access && ['#overview','#portfolio',''].includes(location.hash)) {
+      if (portfolio === null) return;
+      if (!portfolio) return entryError();
+    }
+    stopEntry();
+    window.dispatchEvent(new Event('owner:entry-ready'));
+  }
+  window.addEventListener('owner:access', ({detail}) => {
+    if (entering && detail.loaded) { access = detail.active; checkEntry(); }
+  });
+  window.addEventListener('owner:portfolio-loaded', ({detail}) => {
+    if (entering) { portfolio = detail.ok; checkEntry(); }
+  });
   function show(name, text = '') {
+    if (name !== 'shell') stopEntry();
     Object.entries(screens).forEach(([id, element]) => { element.hidden = id !== name; });
     document.querySelector('.skip-link').hidden = name !== 'shell';
     if (name !== 'shell') {
@@ -87,7 +118,19 @@
       return;
     }
     if (screens.login.contains(document.activeElement)) document.activeElement.blur();
+    if (!wasAuthenticated) {
+      entering = true;
+      access = portfolio = null;
+      screens.shell.inert = true;
+      deadline = setTimeout(entryError, 45000);
+      slowHint = setTimeout(() => {
+        subtitle.textContent = access === true
+          ? t('Профиль загружен. Получаем данные портфеля', 'Profile loaded. Retrieving portfolio data')
+          : t('Загрузка занимает больше времени, чем обычно', 'Loading is taking longer than usual');
+      }, 10000);
+    }
     show('shell');
+    screens.loading.hidden = !entering;
     if (!wasAuthenticated && matchMedia('(max-width: 820px)').matches) {
       window.scrollTo(0, 0);
       byId('cabinet-content').scrollTop = 0;
@@ -124,6 +167,8 @@
     const accessKey = key.value.trim();
     if (!accessKey) { message.textContent = t('Введите ключ доступа.', 'Enter your access key.'); key.focus(); return; }
     busy = true;
+    screens.loading.hidden = false;
+    screens.login.inert = true;
     submit.disabled = true;
     key.disabled = true;
     submit.textContent = t('Вход…', 'Signing in…');
@@ -136,6 +181,8 @@
           ? t('Слишком много попыток входа. Попробуйте позже.', 'Too many sign-in attempts. Please try again later.')
           : t('Не удалось выполнить вход. Сервис временно недоступен. Попробуйте ещё раз.', 'Unable to sign in. Please try again later.');
     } finally {
+      screens.login.inert = false;
+      if (!authenticated) screens.loading.hidden = true;
       key.value = '';
       key.disabled = false;
       submit.disabled = false;

@@ -8,7 +8,8 @@
  set('label[for="owner-email"]', 'Email');
  set('#owner-login-submit', 'Log in');
  set('.auth-login-content a', 'About QUD access');
- set('#owner-loading p', 'Loading');
+ set('#owner-loading strong', 'Loading your account');
+ set('#owner-loading p', 'Retrieving profile and portfolio data');
  set('#unavailable-title', 'Unable to check your session');
  set('#owner-unavailable p', 'The service is temporarily unavailable. Please try again.');
  set('#owner-retry', 'Try again');

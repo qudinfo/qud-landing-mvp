@@ -1146,9 +1146,14 @@
           throw error;
         }
       }
-      if (version === workspaceVersion) dom.toggleObservation.disabled = false;
+      if (version === workspaceVersion) {
+        dom.toggleObservation.disabled = false;
+        if (ownerMode) window.dispatchEvent(new CustomEvent('owner:portfolio-loaded', {detail:{ok:true}}));
+      }
     } catch (error) {
-      if (version !== workspaceVersion || handleApiError(error, false)) return;
+      if (version !== workspaceVersion) return;
+      if (ownerMode) window.dispatchEvent(new CustomEvent('owner:portfolio-loaded', {detail:{ok:false}}));
+      if (handleApiError(error, false)) return;
       const code = safeErrorCode(error);
       dom.updateLabel.textContent = `Не удалось загрузить данные · ${code}`;
       dom.portfolioIdentity.textContent = 'Ошибка загрузки портфеля';
