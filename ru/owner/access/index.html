@@ -79,6 +79,27 @@ color:#090b0d;
 opacity:0.9;
 }
 
+.broker-partner{
+margin:12px 0 0;
+text-align:center;
+color:var(--muted);
+font-size:10px;
+line-height:1.5;
+}
+
+.broker-partner a{
+display:inline-flex;
+align-items:center;
+min-height:44px;
+}
+
+.broker-partner img{display:block}
+
+@media(min-width:761px){
+.access-actions{align-self:end}
+.broker-partner{margin-top:42px}
+}
+
 .lead-modal{
 position:fixed;
 inset:0;
@@ -613,6 +634,13 @@ body{background:var(--bg);color:var(--text)}
 <button class="access-button primary" id="getAccessButton" type="button">
 Получить доступ
 </button>
+
+<figure class="broker-partner">
+<figcaption>Являемся представителями форекс-дилера</figcaption>
+<a href="https://alfaforex.ru/open-account/?utm_source=1811afx&amp;p=1811afx" rel="sponsored">
+<img src="./alfa-forex.svg" width="156" height="25" alt="Альфа-Форекс">
+</a>
+</figure>
 
 </div>
 
