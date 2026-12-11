@@ -1297,26 +1297,27 @@
     });
   });
 
-  const bcsToggle = document.getElementById('bcs-broker-toggle');
-  const bcsDetails = document.getElementById('bcs-broker-details');
-  const bcsInstructions = document.getElementById('bcs-instructions-dialog');
   const bcsScreenshotDialog = document.getElementById('bcs-screenshot-dialog');
   const bcsScreenshotTitle = document.getElementById('bcs-screenshot-title');
   const bcsScreenshot = document.getElementById('bcs-screenshot');
 
-  bcsToggle.addEventListener('click', () => {
-    const expanded = bcsDetails.hidden;
-    bcsDetails.hidden = !expanded;
-    bcsToggle.setAttribute('aria-expanded', String(expanded));
+  document.querySelectorAll('.broker-recommendation-toggle').forEach(toggle => {
+    const details = document.getElementById(toggle.getAttribute('aria-controls'));
+    toggle.addEventListener('click', () => {
+      details.hidden = !details.hidden;
+      toggle.setAttribute('aria-expanded', String(!details.hidden));
+    });
   });
 
-  document.querySelectorAll('button[aria-controls="bcs-instructions-dialog"]').forEach(button => {
-    button.addEventListener('click', () => bcsInstructions.showModal());
+  document.querySelectorAll('.broker-instructions-dialog').forEach(dialog => {
+    document.querySelectorAll('button[aria-controls="' + dialog.id + '"]').forEach(button => {
+      button.addEventListener('click', () => dialog.showModal());
+    });
+    dialog.querySelector('.broker-dialog-header button').addEventListener('click', () => dialog.close());
   });
-  document.getElementById('close-bcs-instructions').addEventListener('click', () => bcsInstructions.close());
   document.getElementById('close-bcs-screenshot').addEventListener('click', () => bcsScreenshotDialog.close());
 
-  bcsInstructions.querySelectorAll('[data-broker-preview]').forEach((preview) => {
+  document.querySelectorAll('.broker-instructions-dialog [data-broker-preview]').forEach((preview) => {
     preview.addEventListener('click', () => {
       bcsScreenshotTitle.textContent = preview.dataset.brokerPreview;
       bcsScreenshot.replaceChildren(preview.firstElementChild.cloneNode(true));
@@ -2273,3 +2274,8 @@
     }, 60000);
   });
 })();
+
+document.querySelectorAll('[data-help-dialog]').forEach(button => {
+  const dialog = document.getElementById(button.dataset.helpDialog);
+  button.addEventListener('click', () => dialog.showModal());
+});

@@ -271,7 +271,7 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.65; stro
 .chart-axis { display: flex; justify-content: space-between; padding: 2px 0 0 6%; color: #737e84; font-size: 8px; }
 .strategy-preview { display: flex; flex-direction: column; min-width: 0; }
 .preview-heading { display: flex; align-items: center; justify-content: flex-start; gap: 16px; margin-bottom: 6px; }
-.preview-heading h4 { margin: 0; color: var(--gold); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.preview-heading h4, .overview-help-dialog h2 { margin: 0; color: var(--gold); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 .preview-heading button { border: 0; background: transparent; color: var(--gold); font-size: 10px; }
 .strategy-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 9px; border-bottom: 1px solid var(--border-soft); padding: 15px 0; }
 .strategy-row > span:first-child, .result { display: grid; gap: 4px; }
@@ -296,10 +296,10 @@ svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.65; stro
 .access-card dd[data-access-status="inactive"] { color: var(--muted); }
 .access-card dd[data-access-status="active"] { color: var(--green); }
 .help-card { min-height: 0; }
-.help-card > button { width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr) 16px; align-items: center; gap: 12px; border: 0; border-bottom: 1px solid var(--border-soft); background: transparent; color: var(--text); padding: 16px 0; text-align: left; }
-.help-card > button:hover strong { color: var(--gold-bright); }
-.help-card > button > svg:first-child { width: 24px; height: 24px; color: #aeb6ba; }
-.help-card button span { display: grid; gap: 4px; }
+.help-card > :is(button, a) { width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr) 16px; align-items: center; gap: 12px; border: 0; border-bottom: 1px solid var(--border-soft); background: transparent; color: var(--text); padding: 16px 0; text-align: left; }
+.help-card > :is(button, a):hover strong { color: var(--gold-bright); }
+.help-card > :is(button, a) > svg:first-child { width: 24px; height: 24px; color: #aeb6ba; }
+.help-card :is(button, a) span { display: grid; gap: 4px; }
 .help-card strong { font-size: 11px; font-weight: 580; }
 .help-card small { color: var(--muted); font-size: 9px; }
 
@@ -1460,3 +1460,16 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
 #plan-preview-result:not(:empty) { display: block; margin-top: 6px; line-height: 16px; color: var(--muted); }
 
 #profile-plan-paid:not([hidden]) { display: block; }
+
+.help-card > a { text-decoration: none; }
+.overview-help-dialog { margin: auto; font-size: 14px; }
+.overview-help-dialog h3 { margin: 22px 0 6px; font-size: 16px; }
+.overview-help-dialog p { margin: 0; color: var(--muted); line-height: 1.55; }
+.overview-help-dialog > a { display: inline-block; margin-top: 20px; color: var(--muted); font-size: 10px; }
+
+.overview-help-dialog > p { margin-top: 16px; }
+
+#help-faq details { border-bottom: 1px solid var(--border-soft); }
+#help-faq summary { cursor: pointer; padding: 12px 0; line-height: 1.45; }
+#help-faq details p { padding-bottom: 14px; }
+#help-faq h3, #help-faq summary::marker { color: var(--muted); }

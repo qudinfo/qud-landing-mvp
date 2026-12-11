@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070b0e">
   <title>Обзор — QUD Capital Owner</title>
-  <link rel="stylesheet" href="./styles.css?v=7178416c94b6">
+  <link rel="stylesheet" href="./styles.css?v=71a0246be6cf">
   <link rel="stylesheet" href="./portfolio.css?v=e45c53c1ca4c">
 <link rel="stylesheet" href="./login-design.css?v=f22d2bc7098e">
 </head>
@@ -58,8 +58,16 @@
     <symbol id="icon-money" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5.5 9c1.4 0 2-.8 2-2M18.5 15c-1.4 0-2 .8-2 2"/></symbol>
     <symbol id="icon-percent" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/><path d="m18 4-12 16"/></symbol>
     <symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14 15a4.5 4.5 0 0 1 6.5 4"/></symbol>
+    <symbol id="icon-clipboard-check" viewBox="0 0 24 24">
+      <path d="M7 4H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-3m0-11V5a1 1 0 0 0-1-1h-3"/>
+      <rect x="7" y="2" width="7" height="4" rx="1"/>
+      <path d="M6 9h4m-4 4h3m-3 4h4"/>
+      <circle cx="17.5" cy="12.5" r="5.5"/><path d="m15 12.5 1.7 1.7 3.2-3.6"/>
+    </symbol>
     <symbol id="icon-file" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6Z"/><path d="M14 2v5h5M9 12h6M9 16h6"/></symbol>
     <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3Z"/></symbol>
+    <symbol id="icon-warning" viewBox="0 0 24 24"><path d="M10.7 3.8a1.5 1.5 0 0 1 2.6 0l8.4 15a1.5 1.5 0 0 1-1.3 2.2H3.6a1.5 1.5 0 0 1-1.3-2.2Z"/><path d="M12 8.5v5"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-chain" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
     <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5.2-3.2 9-8 11-4.8-2-8-5.8-8-11V5Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
     <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 3.1 2.4c-.7.3-.7.9-.7 1.6M12 17h.01"/></symbol>
     <symbol id="icon-support" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13H2v5h4v-5ZM20 13h2v5h-4v-5ZM18 19c-1 2-3 2-5 2"/></symbol>
@@ -86,7 +94,7 @@
         <button class="nav-item" type="button" data-view="strategies" aria-label="Стратегии"><svg class="nav-icon"><use href="#icon-strategies"></use></svg><span class="nav-text">Стратегии</span></button>
         <button class="nav-item" type="button" data-view="portfolio" aria-label="Virtual Portfolio"><svg class="nav-icon"><use href="#icon-portfolio"></use></svg><span class="nav-text">Virtual Portfolio</span></button>
         <button class="nav-item" type="button" data-view="real-account" aria-label="Брокерский счёт"><svg class="nav-icon"><use href="#icon-account"></use></svg><span class="nav-text">Брокерский счёт</span></button>
-        <button class="nav-item" type="button" disabled title="Раздел готовится" aria-label="Документы и регламенты"><svg class="nav-icon"><use href="#icon-documents"></use></svg><span class="nav-text">Документы<br>и регламенты</span></button>
+        <button hidden class="nav-item" type="button" disabled title="Раздел готовится" aria-label="Документы и регламенты"><svg class="nav-icon"><use href="#icon-documents"></use></svg><span class="nav-text">Документы<br>и регламенты</span></button>
       </nav>
 
       <div class="sidebar-spacer"></div>
@@ -150,7 +158,7 @@
             <aside class="overview-aside">
               <section class="next-step-card panel"><div class="aside-label"><svg aria-hidden="true"><use href="#icon-account"></use></svg><span>Инвестиционный<br>уровень</span></div><h3>Брокерский счёт</h3><p>Переход к работе с реальным капиталом через брокерский счёт — для участия в стратегиях QUD с целью потенциального прироста капитала.</p><button class="button button-outline full-width" type="button" data-open-view="real-account">Открыть раздел</button></section>
               <section class="access-card panel"><p class="eyebrow">Ваш доступ</p><dl><div><dt>Статус</dt><dd id="overview-access-status" data-access-status="inactive">Вход не подтверждён</dd></div><div><dt>Тип доступа</dt><dd id="overview-access-type">—</dd></div><div><dt>Тариф</dt><dd id="overview-tariff">—</dd></div><div><dt>Период</dt><dd id="overview-period">—</dd></div></dl><p id="access-pause-note" hidden>Наблюдение остановлено.<br>Доступ завершен, обратитесь в поддержку</p></section>
-              <section class="help-card panel"><p class="eyebrow">Ответы на вопросы</p><small>Раздел готовится</small><button type="button" disabled><svg><use href="#icon-help"></use></svg><span><strong>Как работает QUD</strong></span></button><button type="button" disabled><svg><use href="#icon-help"></use></svg><span><strong>Частые вопросы</strong></span></button><button type="button" disabled><svg><use href="#icon-shield"></use></svg><span><strong>Регламент QUD</strong></span></button><button type="button" disabled><svg><use href="#icon-file"></use></svg><span><strong>Условия доступа</strong></span></button><button type="button" disabled><svg><use href="#icon-help"></use></svg><span><strong>Риски</strong></span></button></section>
+              <section class="help-card panel"><p class="eyebrow">Ответы на вопросы</p><button type="button" data-help-dialog="help-how" aria-haspopup="dialog" aria-controls="help-how"><svg><use href="#icon-help"></use></svg><span><strong>Как работает QUD</strong></span></button><button type="button" data-help-dialog="help-access" aria-haspopup="dialog" aria-controls="help-access"><svg><use href="#icon-file"></use></svg><span><strong>Условия доступа</strong></span></button><button type="button" data-help-dialog="help-risk" aria-haspopup="dialog" aria-controls="help-risk"><svg aria-hidden="true"><use href="#icon-warning"></use></svg><span><strong>Риски</strong></span></button><button type="button" data-help-dialog="help-faq" aria-haspopup="dialog" aria-controls="help-faq"><svg><use href="#icon-help"></use></svg><span><strong>Частые вопросы</strong></span></button><a href="./documents/capital-owner/"><svg><use href="#icon-documents"></use></svg><span><strong>Регламент QUD</strong></span></a></section>
             </aside>
           </div>
         </section>
@@ -247,7 +255,7 @@
             <p class="eyebrow" id="account-title">Документы и инструкции</p>
             <div class="broker-documents" aria-label="Регламенты по брокерскому счёту">
               <details class="broker-document-card panel" name="broker-document">
-                <summary><svg><use href="#icon-file"></use></svg><span><strong>Порядок открытия счёта</strong><small>Шаг 1. Откройте счёт у брокера</small></span><span class="broker-document-chevron" aria-hidden="true">⌄</span></summary>
+                <summary><svg aria-hidden="true"><use href="#icon-clipboard-check"></use></svg><span><strong>Порядок открытия счёта</strong><small>Шаг 1. Откройте счёт у брокера</small></span><span class="broker-document-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="broker-document-content">
                   <ol>
                     <li>Выберите лицензированного брокера с поддержкой MetaTrader 5. Зарегистрируйтесь и подтвердите личность на официальном сайте или в приложении брокера.</li>
@@ -257,7 +265,7 @@
                 </div>
               </details>
               <details class="broker-document-card panel" name="broker-document">
-                <summary><svg><use href="#icon-shield"></use></svg><span><strong>Условия подключения</strong><small>Шаг 2. Добавьте счёт в QUD</small></span><span class="broker-document-chevron" aria-hidden="true">⌄</span></summary>
+                <summary><svg aria-hidden="true"><use href="#icon-chain"></use></svg><span><strong>Условия подключения</strong><small>Шаг 2. Добавьте счёт в QUD</small></span><span class="broker-document-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="broker-document-content">
                   <ol>
                     <li>В кабинете QUD перейдите в «Мои брокерские счета» и нажмите «Добавить счёт». Укажите название брокера, логин MT5 в поле «Номер счёта» и мастер-пароль. Сохраните счёт.</li>
@@ -267,14 +275,14 @@
                 </div>
               </details>
               <details class="broker-document-card panel" name="broker-document">
-                <summary><svg aria-hidden="true"><use href="#icon-shield"></use></svg><span><strong>Про риски</strong><small>Как QUD контролирует риск</small></span><span class="broker-document-chevron" aria-hidden="true">⌄</span></summary>
+                <summary><svg aria-hidden="true"><use href="#icon-warning"></use></svg><span><strong>Про риски</strong><small>Как QUD контролирует риск</small></span><span class="broker-document-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="broker-document-content">
                   <p>QUD настраивает ваш брокерский счёт по параметрам заявки и подключает его к выбранной стратегии, которой управляет трейдер. Сведения о вашем счёте, включая реквизиты и баланс, трейдеру недоступны.</p>
                   <p>Подключением управляет QUD и на своих серверах обеспечивает его непрерывную работу и автоматизированный двухфакторный контроль соблюдения лимитов риска<sup aria-describedby="broker-risk-footnote">*</sup>. При достижении лимитов просадки ваш брокерский счёт автоматически отключается от стратегии.</p>
                   <p>Вывод и пополнение средств вы самостоятельно проводите через брокера. <strong>Обязательно заранее уведомите поддержку QUD о каждой такой операции</strong>, поскольку на счёте могут быть открытые позиции.</p>
                   <small id="broker-risk-footnote">* При резком критическом изменении цены убыток может превысить расчётный предел.</small>
-                  <button type="button" disabled aria-describedby="broker-risk-regulation-note">Подробней о рисках ↗</button>
-                  <small id="broker-risk-regulation-note">Справочная информация, в т.ч. налоги</small>
+                  <a href="./documents/capital-owner/#risk" target="_blank" rel="noopener noreferrer">Подробнее о рисках ↗</a>
+                  <small>Регламенты для владельцев капитала</small>
                 </div>
               </details>
               <details class="broker-document-card panel" id="broker-tariffs" name="broker-document">
@@ -293,8 +301,8 @@
                     </tbody>
                   </table>
                   <p>Trust Score (TS) — оценка QUD от 0 до 100 баллов. Она показывает, как трейдер управляет риском по данным его торговой истории. Тариф включает все стратегии с оценкой до указанного балла включительно. Посмотреть TS можно в карточке каждой стратегии в разделе <a href="#strategies" data-open-view="strategies">«Стратегии»</a>.</p>
-                  <button type="button" disabled aria-describedby="broker-tariff-regulation-note">Подробнее о тарифах и оплате ↗</button>
-                  <small id="broker-tariff-regulation-note">Ссылка появится после публикации регламента.</small>
+                  <a href="./documents/capital-owner/#tariffs" target="_blank" rel="noopener noreferrer">Подробнее о тарифах и оплате ↗</a>
+                  <small>Регламенты для владельцев капитала</small>
                 </div>
               </details>
             </div>
@@ -366,6 +374,27 @@
                 <div class="recommended-brokers">
                   <div class="broker-recommendation-list">
                     <article class="broker-recommendation broker-recommendation-expandable">
+                      <button class="broker-recommendation-toggle" type="button" id="alfa-broker-toggle" aria-label="Сведения об Альфа-Форекс" aria-expanded="false" aria-controls="alfa-broker-details">
+                        <svg aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                      </button>
+                      <img src="alfa-forex-icon.png" width="32" height="32" alt="">
+                      <div>
+                        <strong>Альфа-Форекс</strong>
+                        <small><span class="broker-dealer-country">Российский</span> форекс-дилер.<br>Лицензия Банка России<br>№&nbsp;045-14070-020000</small>
+                      </div>
+                      <a class="broker-site-button" href="https://alfaforex.ru/open-account/?utm_source=1811afx&amp;p=1811afx" target="_blank" rel="noopener noreferrer">На сайт брокера ↗</a>
+                      <section class="broker-recommendation-details" id="alfa-broker-details" aria-label="О компании Альфа-Форекс" hidden>
+                        <p>ООО «Альфа-Форекс»</p>
+                        <dl>
+                          <div><dt>Лицензия с</dt><dd>20.12.2018</dd></div>
+                          <div><dt>ИНН</dt><dd>7708294216</dd></div>
+                          <div><dt>ОГРН</dt><dd>1167746614947</dd></div>
+                        </dl>
+                        <a href="https://www.cbr.ru/finorg/foinfo/?ogrn=1167746614947" target="_blank" rel="noopener noreferrer">Проверить на сайте Банка России</a>
+                        <button class="button button-secondary" type="button" aria-haspopup="dialog" aria-controls="alfa-instructions-dialog">Как подключиться</button>
+                      </section>
+                    </article>
+                    <article class="broker-recommendation broker-recommendation-expandable">
                       <button class="broker-recommendation-toggle" type="button" id="bcs-broker-toggle" aria-label="Сведения о БКС Форекс" aria-expanded="false" aria-controls="bcs-broker-details">
                         <svg aria-hidden="true"><use href="#icon-chevron"></use></svg>
                       </button>
@@ -386,15 +415,26 @@
                         <button class="button button-secondary" type="button" id="open-bcs-instructions" aria-haspopup="dialog" aria-controls="bcs-instructions-dialog">Как подключиться</button>
                       </section>
                     </article>
-                    <article class="broker-recommendation">
-                      <img src="alfa-forex-icon.png" width="32" height="32" alt="">
-                      <div><strong>Альфа Форекс</strong><small>Российский форекс-дилер. Торговля валютными парами через MetaTrader 5.</small></div>
-                      <button class="broker-site-button" type="button" disabled>На сайт брокера ↗</button>
-                    </article>
-                    <article class="broker-recommendation">
+                    <article hidden class="broker-recommendation broker-recommendation-expandable">
+                      <button class="broker-recommendation-toggle" type="button" id="finam-broker-toggle" aria-label="Сведения о Финам Форекс" aria-expanded="false" aria-controls="finam-broker-details">
+                        <svg aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                      </button>
                       <img src="finam-forex-icon.png" width="32" height="32" alt="">
-                      <div><strong>Финам Форекс</strong><small>Российский форекс-дилер. Торговля валютными парами через MetaTrader 4 и 5.</small></div>
-                      <button class="broker-site-button" type="button" disabled>На сайт брокера ↗</button>
+                      <div>
+                        <strong>Финам Форекс</strong>
+                        <small><span class="broker-dealer-country">Российский</span> форекс-дилер.<br>Лицензия Банка России<br>№&nbsp;045-13961-020000</small>
+                      </div>
+                      <a class="broker-site-button" href="https://finamfx.ru/?int_source=finamru_menu" target="_blank" rel="noopener noreferrer">На сайт брокера ↗</a>
+                      <section class="broker-recommendation-details" id="finam-broker-details" aria-label="О компании Финам Форекс" hidden>
+                        <p>ООО «ФИНАМ ФОРЕКС»</p>
+                        <dl>
+                          <div><dt>Лицензия с</dt><dd>14.12.2015</dd></div>
+                          <div><dt>ИНН</dt><dd>9710001492</dd></div>
+                          <div><dt>ОГРН</dt><dd>1157746825940</dd></div>
+                        </dl>
+                        <a href="https://www.cbr.ru/finorg/foinfo/?ogrn=1157746825940" target="_blank" rel="noopener noreferrer">Проверить на сайте Банка России</a>
+                        <button class="button button-secondary" type="button" id="open-finam-instructions" aria-haspopup="dialog" aria-controls="finam-instructions-dialog">Как подключиться</button>
+                      </section>
                     </article>
                   </div>
                   <p class="broker-choice-note">Вы можете выбрать брокера вне списка.<br>Проверьте в официальном реестре финансового регулятора, вправе ли компания, указанная в договоре, оказывать услуги на рынке Форекс. Уточните, обслуживает ли она клиентов из вашей страны. Сравните комиссии и спреды, проверьте условия и сроки вывода средств. Для подключения к QUD нужен счёт с поддержкой MetaTrader 5.</p>
@@ -489,6 +529,90 @@
     <div id="first-name-editor"></div>
   </dialog>
 
+  <dialog class="support-dialog panel overview-help-dialog" id="help-access" aria-labelledby="help-access-title"><div class="support-dialog-header"><h2 id="help-access-title">Условия доступа</h2><form method="dialog"><button class="icon-button" aria-label="Закрыть"><svg><use href="#icon-close"></use></svg></button></form></div>
+    <p>По тарифу <strong>«Стандарт»</strong> вам доступны личный кабинет, зона наблюдения за стратегиями и Virtual Portfolio. Вы можете изучать историю торговли и наблюдать, как результаты выбранной стратегии отражаются на виртуальном капитале.</p>
+    <p>Когда вы подключаете свой брокерский счёт к стратегии, вы переходите на тариф <strong>«Клубный»</strong>. Теперь операции по стратегии выполняются на вашем счёте с учётом согласованных параметров риска. На весь оплаченный период у вас сохраняется доступ к кабинету, зоне наблюдения и Virtual Portfolio без отдельной платы за «Стандарт».</p>
+    <a href="./documents/capital-owner/#tariffs">Тарифы и оплата</a>
+  </dialog>
+  <dialog class="support-dialog panel overview-help-dialog" id="help-risk" aria-labelledby="help-risk-title"><div class="support-dialog-header"><h2 id="help-risk-title">Риски</h2><form method="dialog"><button class="icon-button" aria-label="Закрыть"><svg><use href="#icon-close"></use></svg></button></form></div>
+    <p>После подключения стратегии прибыль и убыток по сделкам отражаются на вашем брокерском счёте. QUD контролирует риск по каждой позиции и общее снижение средств на счёте — просадку. Даже если убыток по каждой сделке укладывается в установленный предел, потери по нескольким сделкам складываются. Когда просадка достигает согласованного лимита, QUD автоматически отключает счёт от стратегии.</p>
+    <p>Фактические потери могут превысить этот лимит. Например, если цена резко изменится, сделка может закрыться по менее выгодной цене. Кроме того, если средств на счёте станет недостаточно для поддержания открытых позиций, форекс-дилер вправе закрыть их принудительно, независимо от лимита QUD.</p>
+    <p>При выборе стратегии учитывайте возможность потери части или всей суммы, внесённой для обеспечения сделок. Прошлые результаты и высокий Trust Score не гарантируют дохода на вашем счёте.</p>
+    <a href="./documents/capital-owner/#risk">Подробнее о рисках и лимитах</a>
+  </dialog>
+  <dialog class="support-dialog panel overview-help-dialog" id="help-how" aria-labelledby="help-how-title"><div class="support-dialog-header"><h2 id="help-how-title">Как работает QUD</h2><form method="dialog"><button class="icon-button" aria-label="Закрыть"><svg><use href="#icon-close"></use></svg></button></form></div>
+    <p>Трейдер — автор своей стратегии. Он применяет её на собственном счёте, а QUD собирает историю его операций и показывает результаты в разделе «Стратегии». По этой истории вы можете оценить, какую доходность показала стратегия за время наблюдения и насколько снижалась стоимость счёта в периоды убытков.</p>
+    <p>Чтобы увидеть, как результаты выбранной стратегии отразились бы на конкретной сумме, начните наблюдение в Virtual Portfolio. Вы задаёте сумму в виртуальных средствах и с этого момента видите, как она меняется по результатам торговли трейдера.</p>
+    <p>Если по итогам оценки вы решите использовать стратегию на своём брокерском счёте, подайте заявку в разделе «Брокерский счёт» и укажите допустимые для вас параметры риска. После подключения трейдер продолжает торговать на своём счёте, а QUD проверяет каждую операцию на соответствие согласованным параметрам до её исполнения на вашем счёте.</p>
+    <a href="./documents/capital-owner/#how-qud-works">Подробнее в регламенте QUD</a>
+  </dialog>
+  <dialog class="support-dialog panel overview-help-dialog" id="help-faq" aria-labelledby="help-faq-title"><div class="support-dialog-header"><h2 id="help-faq-title">Частые вопросы</h2><form method="dialog"><button class="icon-button" aria-label="Закрыть"><svg><use href="#icon-close"></use></svg></button></form></div>
+    <h3>Деньги и доступ к счёту</h3>
+    <details>
+      <summary>Где находятся мои деньги и кто может их вывести?</summary>
+      <p>Средства остаются на вашем торговом счёте у брокера. Только вы можете дать распоряжение на вывод. Подключение к стратегии не даёт QUD или трейдеру права или технической возможности вывести деньги с вашего счёта.</p>
+    </details>
+    <details>
+      <summary>Кто принимает торговые решения и нужно ли мне подтверждать каждую сделку?</summary>
+      <p>Вы выбираете стратегию и согласуете параметры риска. Торговые решения принимает трейдер на собственном счёте. После подключения QUD проверяет каждую операцию перед её исполнением на вашем счёте. Отдельно подтверждать сделки вам не требуется.</p>
+    </details>
+    <details>
+      <summary>Зачем QUD нужен мастер-пароль MT5 и какой доступ он даёт?</summary>
+      <p>Мастер-пароль позволяет подключить торговый счёт к стратегии и совершать на нём сделки через MetaTrader 5. При добавлении счёта в кабинете QUD указываются логин MT5 и мастер-пароль именно этого торгового счёта. Пароль от личного кабинета брокера и коды из СМС для подключения не нужны.</p>
+    </details>
+    <details>
+      <summary>Получают ли QUD и трейдер долю моей прибыли?</summary>
+      <p>Вся прибыль, зачисленная на брокерский счёт, принадлежит вам. Вы оплачиваете обслуживание по выбранному тарифу. Размер этой платы не зависит от торгового результата, в том числе если за период получен убыток.</p>
+    </details>
+    <h3>Выбор стратегии и наблюдение</h3>
+    <details>
+      <summary>Можно ли оценить стратегию до открытия брокерского счёта?</summary>
+      <p>Да. В Virtual Portfolio вы выбираете действующую стратегию и задаёте виртуальную сумму. По подтверждённым результатам торговли кабинет рассчитывает, как менялась бы эта сумма за время вашего наблюдения. Открывать брокерский счёт и вносить деньги для этого не требуется.</p>
+    </details>
+    <details>
+      <summary>Почему результат в моём Virtual Portfolio отличается от результата в карточке стратегии?</summary>
+      <p>Карточка показывает всю историю, которую QUD накопил за время наблюдения за трейдером. Ваш виртуальный результат рассчитывается с даты начала личного наблюдения и обновляется по итогам отчётных недель. Прибыль и убытки за предшествующий период в ваш баланс не входят.</p>
+    </details>
+    <details>
+      <summary>Что означает высокий Trust Score и на что ещё смотреть при выборе?</summary>
+      <p>Trust Score показывает, насколько последовательно трейдер соблюдал правила стратегии и ограничения риска за подтверждённый период. Вместе с оценкой стоит смотреть на продолжительность наблюдения и глубину просадок — насколько снижалась стоимость счёта в периоды потерь. Высокий балл сам по себе не гарантирует будущей прибыли.</p>
+    </details>
+    <details>
+      <summary>Что для меня меняется, если стратегия переходит из Room в Elite?</summary>
+      <p>Стратегия переходит в Elite, когда её подтверждённый Trust Score достигает 80 баллов. Текущая оценка учитывается при оформлении нового подключения или продления и определяет доступный срок и стоимость обслуживания. Для Elite предусмотрен шестимесячный период.</p>
+    </details>
+    <details>
+      <summary>Почему стратегия может стать недоступной и что будет с действующим подключением?</summary>
+      <p>Если подтверждённый Trust Score опускается ниже 40 баллов, QUD блокирует новые подключения и прекращает действующие. Если оценка восстановится до 40 баллов или выше, QUD может повторно допустить стратегию. Для возобновления прежнего подключения потребуется отдельное подтверждение.</p>
+    </details>
+    <h3>Подключение, оплата и распоряжение средствами</h3>
+    <details>
+      <summary>Я оплатил «Клубный». Как понять, что счёт уже подключён?</summary>
+      <p>Отметка «Оплата поступила» подтверждает получение денег. После проверки связи брокерского счёта со стратегией заявка получает статус «Подключение выполнено». Именно в этот день начинается оплаченный период. Даты можно проверить в профиле и на главной странице кабинета.</p>
+    </details>
+    <details>
+      <summary>Могу ли я потерять больше, чем указано в лимите просадки?</summary>
+      <p>Да. Лимит определяет момент, когда QUD автоматически отключает счёт от стратегии. При резком движении рынка сделка может закрыться по следующей доступной цене, и фактический убыток окажется больше. Если средств для поддержания открытых позиций станет недостаточно, брокер также может закрыть их принудительно.</p>
+    </details>
+    <details>
+      <summary>Можно ли пополнять счёт или выводить деньги, пока стратегия подключена?</summary>
+      <p>Да. Пополнение и вывод вы оформляете у брокера, заранее уведомив поддержку QUD. Согласие QUD на вывод не требуется. Пока есть открытые позиции, часть средств служит их обеспечением, поэтому доступная к выводу сумма может быть меньше остатка на счёте.</p>
+    </details>
+    <h3>Продление и отключение</h3>
+    <details>
+      <summary>Как продлить «Клубный» без перерыва и проверить, что продление оформлено?</summary>
+      <p>Подайте в кабинете заявку на продление по нужному счёту и стратегии. Чтобы обслуживание продолжилось без перерыва, QUD должен подтвердить поступление оплаты не позднее последнего дня текущего периода. В истории подключений появится запись «Продление оплачено» с отметкой «В очереди» и датами нового периода.</p>
+    </details>
+    <details>
+      <summary>Можно ли остановить новые сделки досрочно и что произойдёт с открытыми позициями?</summary>
+      <p>Да. Напишите в чат поддержки и укажите брокера, номер счёта и стратегию. Поддержка подтвердит дату и время, с которых новые позиции перестанут открываться. Уже открытые позиции сохранятся. Если вы хотите их закрыть, укажите это отдельно в том же обращении. Условия по оставшимся оплаченным дням также уточняются в поддержке.</p>
+    </details>
+    <details>
+      <summary>Что произойдёт, если я не продлю «Клубный», но захочу продолжить наблюдение?</summary>
+      <p>После последнего оплаченного дня кабинет отметит период как завершённый. Само окончание срока не отключает стратегию в MT5 и не закрывает позиции: для фактического отключения нужно обратиться в поддержку. Наблюдение в Virtual Portfolio можно продолжить по «Стандарту». Если он уже действует, доступ сохранится. Если нужен новый период, заявку можно оформить в профиле. Накопленный виртуальный баланс сохраняется, а результаты за время перерыва в него не включаются.</p>
+    </details>
+    <a href="./documents/capital-owner/">Подробнее в регламенте QUD</a>
+  </dialog>
   <dialog class="support-dialog panel" id="support-dialog" aria-labelledby="support-dialog-title">
     <div class="support-dialog-header"><h2 class="eyebrow" id="support-dialog-title">Связь с QUD</h2><button class="icon-button" id="close-support" type="button" aria-label="Закрыть поддержку"><svg><use href="#icon-close"></use></svg></button></div>
     <section class="support-history" aria-labelledby="support-history-title"><div class="support-history-heading"><h3 id="support-history-title">История переписки</h3><span id="support-history-count"></span></div><p class="support-history-state" id="support-history-state" role="status">Загрузка сообщений…</p><div id="support-messages"></div></section>
@@ -607,6 +731,191 @@
     </form>
   </dialog>
 
+  <dialog class="broker-application-dialog broker-instructions-dialog panel" id="alfa-instructions-dialog" aria-labelledby="alfa-instructions-title">
+    <div class="broker-dialog-header">
+      <h2 id="alfa-instructions-title">Как подключить счёт Альфа-Форекс</h2>
+      <button class="icon-button" id="close-alfa-instructions" type="button" aria-label="Закрыть инструкцию" autofocus>
+        <svg aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+    </div>
+    <ol class="broker-instruction-steps">
+      <li>
+        <h3>Пройдите регистрацию</h3>
+        <p>Откройте <a href="https://alfaforex.ru/open-account/?utm_source=1811afx&amp;p=1811afx" target="_blank" rel="noopener noreferrer">страницу открытия счёта Альфа-Форекс ↗</a> и выберите способ регистрации.</p>
+        <p>Если вы клиент Альфа-Банка, нажмите «Alfa ID» и подтвердите вход в приложении банка.</p>
+        <p>Если вы не клиент Альфа-Банка, выберите Т-Банк ID или Сбер ID. Можно также заполнить форму вручную: указать фамилию, имя, отчество при наличии, телефон и электронную почту. Ознакомьтесь с условиями и нажмите «Регистрация».</p>
+        <div class="broker-guide-gallery">
+          <button class="broker-guide-thumbnail" type="button" data-broker-preview="Выбор способа регистрации" aria-label="Увеличить изображение: Выбор способа регистрации" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./alfa-guide/registration.png" loading="lazy" decoding="async" alt="Выбор способа регистрации">
+            <span>Выбор способа регистрации</span>
+          </button>
+        </div>
+      </li>
+      <li>
+        <h3>Выберите валюту и тип счёта</h3>
+        <p>Заполните анкету и приложите документы по запросу Альфа-Форекс. На шаге 4 из 4 в разделе «Открытие счета» QUD рекомендует выбрать валюту USD и тип счёта «С хеджированием». На таком счёте каждая позиция учитывается отдельно.</p>
+        <p>Валюта счёта определяет, в чём выражается результат сделки. Например, если прибыль или убыток рассчитаны в долларах, на счёте в RUB их сумма в рублях зависит от курса пересчёта.</p>
+        <p>Ознакомьтесь с документами и нажмите «Подписать и отправить заявку».</p>
+        <div class="broker-guide-gallery"><button class="broker-guide-thumbnail" type="button" data-broker-preview="Четвёртый шаг регистрации" aria-label="Увеличить изображение: Четвёртый шаг регистрации" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./alfa-guide/account-settings.png" loading="lazy" decoding="async" alt="Четвёртый шаг регистрации">
+            <span>Четвёртый шаг регистрации</span>
+          </button>
+<button class="broker-guide-thumbnail" type="button" data-broker-preview="Выбор валюты счёта" aria-label="Увеличить изображение: Выбор валюты счёта" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./alfa-guide/currency.png" loading="lazy" decoding="async" alt="Выбор валюты счёта">
+            <span>Выбор валюты счёта</span>
+          </button></div>
+      </li>
+      <li>
+        <h3>Пройдите тестирование</h3>
+        <p>Пока Альфа-Форекс проверяет заявку, в кабинете брокера доступна кнопка «Пройти тестирование». Для доступа к торговле с кредитным плечом потребуется пройти тест или подтвердить квалификацию.</p>
+        <p>В тесте 10 вопросов об условиях торговли и рисках. Для прохождения нужно набрать не менее 13 из 15 баллов. Число попыток не ограничено. Для подготовки можно воспользоваться открытыми учебными материалами о торговле на Forex.</p>
+        <div class="broker-guide-gallery"><button class="broker-guide-thumbnail" type="button" data-broker-preview="Тестирование во время проверки заявки" aria-label="Увеличить изображение: Тестирование во время проверки заявки" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./alfa-guide/application-review.png" loading="lazy" decoding="async" alt="Тестирование во время проверки заявки">
+            <span>Тестирование во время проверки заявки</span>
+          </button>
+<button class="broker-guide-thumbnail" type="button" data-broker-preview="Условия тестирования" aria-label="Увеличить изображение: Условия тестирования" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./alfa-guide/test-terms.png" loading="lazy" decoding="async" alt="Условия тестирования">
+            <span>Условия тестирования</span>
+          </button></div>
+      </li>
+      <li>
+        <h3>Найдите логин торгового счёта</h3>
+        <p>После одобрения заявки войдите в личный кабинет Альфа-Форекс. На главной странице найдите счёт, который хотите подключить к QUD. Под его балансом скопируйте номер из строки «Логин в MT5». У каждого торгового счёта свой логин.</p>
+        <div class="broker-guide-gallery"><button class="broker-guide-thumbnail" type="button" data-broker-preview="Где найти логин MT5" aria-label="Увеличить изображение: Где найти логин MT5" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./alfa-guide/mt5-accounts.png" loading="lazy" decoding="async" alt="Где найти логин MT5">
+            <span>Где найти логин MT5</span>
+          </button></div>
+      </li>
+      <li>
+        <h3>Задайте пароль трейдера</h3>
+        <p>В строке того же счёта нажмите «…» и выберите «Сменить пароль». В поле «Пароль трейдера» введите новый пароль, который вы придумали для этого счёта, и нажмите «Сохранить». Этот пароль даёт право совершать торговые операции через MT5.</p>
+        <div class="broker-guide-gallery"><button class="broker-guide-thumbnail" type="button" data-broker-preview="Меню торгового счёта" aria-label="Увеличить изображение: Меню торгового счёта" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./alfa-guide/mt5-menu.png" loading="lazy" decoding="async" alt="Меню торгового счёта">
+            <span>Меню торгового счёта</span>
+          </button>
+<button class="broker-guide-thumbnail" type="button" data-broker-preview="Поле «Пароль трейдера»" aria-label="Увеличить изображение: Поле «Пароль трейдера»" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./alfa-guide/mt5-password.png" loading="lazy" decoding="async" alt="Поле «Пароль трейдера»">
+            <span>Поле «Пароль трейдера»</span>
+          </button></div>
+      </li>
+      <li>
+        <h3>Добавьте счёт в QUD</h3>
+        <p>В кабинете QUD откройте «Брокерский счёт» → «Мои брокерские счета» → «Добавить счёт». Укажите брокера «Альфа-Форекс». В поле «Номер счёта» вставьте логин MT5, а в поле «Мастер-пароль» введите сохранённый у брокера пароль трейдера. Нажмите «Добавить счёт».</p>
+      </li>
+    </ol>
+    <h3>Как пополнить долларовый счёт рублями</h3>
+    <p>В личном кабинете Альфа-Форекс можно обменять рубли на доллары США и зачислить их на свой торговый счёт в USD. Для этого нужны два торговых счёта у брокера — в RUB и USD.</p>
+    <ol class="broker-instruction-steps">
+      <li><h3>Откройте рублёвый счёт</h3>
+        <p>Если у вас уже есть счёт в RUB, переходите к пополнению. Если открыт только долларовый счёт, на главной странице кабинета брокера нажмите «Открыть счет», выберите валюту RUB и подтвердите открытие кнопкой «Подписать и открыть счет».</p>
+        <div class="broker-guide-gallery"><button class="broker-guide-thumbnail" type="button" data-broker-preview="Выбор RUB при открытии счёта" aria-label="Увеличить изображение: Выбор RUB при открытии счёта" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./alfa-guide/open-rub.png" loading="lazy" decoding="async" alt="Выбор RUB при открытии счёта">
+            <span>Выбор RUB при открытии счёта</span>
+          </button></div>
+      </li>
+      <li><h3>Внесите рубли</h3>
+        <p>Нажмите «Пополнить баланс» и выберите свой торговый счёт в RUB. Внесите рубли любым из доступных способов: через мобильный банк, интернет-банк, СБП или по выставленному счёту. Условия и срок зачисления указаны рядом с каждым способом.</p>
+        <div class="broker-guide-gallery"><button class="broker-guide-thumbnail" type="button" data-broker-preview="Пополнить баланс" aria-label="Увеличить изображение: Пополнить баланс" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./alfa-guide/deposit.png" loading="lazy" decoding="async" alt="Пополнить баланс">
+            <span>Пополнить баланс</span>
+          </button>
+<button class="broker-guide-thumbnail" type="button" data-broker-preview="Способы пополнения" aria-label="Увеличить изображение: Способы пополнения" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./alfa-guide/deposit-methods.png" loading="lazy" decoding="async" alt="Способы пополнения">
+            <span>Способы пополнения</span>
+          </button></div>
+      </li>
+      <li><h3>Обменяйте рубли на доллары</h3>
+        <p>После зачисления рублей откройте «Обмен валюты и перевод». В поле «Списать» выберите счёт в RUB, в поле «Зачислить» — свой счёт в USD. Введите сумму в рублях и нажмите «Получить курс».</p>
+        <p>Проверьте предложенный курс Альфа-Банка и сумму к зачислению в долларах. Если условия подходят, нажмите «Создать заявку».</p>
+        <div class="broker-guide-gallery"><button class="broker-guide-thumbnail" type="button" data-broker-preview="Обмен валюты и перевод" aria-label="Увеличить изображение: Обмен валюты и перевод" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./alfa-guide/exchange.png" loading="lazy" decoding="async" alt="Обмен валюты и перевод">
+            <span>Обмен валюты и перевод</span>
+          </button></div>
+      </li>
+    </ol>
+  </dialog>
+
+  <dialog class="broker-application-dialog broker-instructions-dialog panel" id="finam-instructions-dialog" aria-labelledby="finam-instructions-title">
+    <div class="broker-dialog-header">
+      <h2 id="finam-instructions-title">Как подключить счёт Финам Форекс</h2>
+      <button class="icon-button" id="close-finam-instructions" type="button" aria-label="Закрыть инструкцию" autofocus>
+        <svg aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+    </div>
+    <ol class="broker-instruction-steps">
+      <li>
+        <h3>Начните регистрацию на сайте Финам Форекс</h3>
+        <p>На <a href="https://finamfx.ru/?int_source=finamru_menu" target="_blank" rel="noopener noreferrer">сайте Финам Форекс ↗</a> нажмите «Открыть счет» вверху справа. В форме «Открыть торговый счет» укажите имя, фамилию и контактные данные. Ознакомьтесь с условиями обработки персональных данных и нажмите «Отправить».</p>
+        <div class="broker-guide-gallery">
+          <button class="broker-guide-thumbnail" type="button" data-broker-preview="Кнопка «Открыть счет»" aria-label="Увеличить изображение: Кнопка «Открыть счет»" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./finam-guide/open-account.png" width="2928" height="1622" loading="lazy" decoding="async" alt="Главная страница Финам Форекс с кнопкой открытия счёта вверху справа">
+            <span>Кнопка «Открыть счет»</span>
+          </button>
+          <button class="broker-guide-thumbnail" type="button" data-broker-preview="Заявка на открытие счёта" aria-label="Увеличить изображение: Заявка на открытие счёта" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+            <img src="./finam-guide/application.png" width="2934" height="1650" loading="lazy" decoding="async" alt="Форма «Открыть торговый счет» с контактными данными и кнопкой отправки">
+            <span>Заявка на открытие счёта</span>
+          </button>
+        </div>
+      </li>
+      <li>
+        <h3>Выберите «Финам Форекс»</h3>
+        <p>После регистрации войдите в личный кабинет Финама. В каталоге услуг выберите вкладку «Финам Форекс», откройте карточку «Первый форекс-дилер в России» и нажмите «Оформить счет» в блоке «Рамочный договор (ДОС)».</p>
+        <div class="broker-guide-gallery">
+          <button class="broker-guide-thumbnail" type="button" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog" data-broker-preview="Каталог услуг" aria-label="Увеличить изображение: Каталог услуг">
+            <img src="./finam-guide/services.png" width="2386" height="1650" loading="lazy" decoding="async" alt="Каталог услуг">
+            <span>Каталог услуг</span>
+          </button>
+          <button class="broker-guide-thumbnail" type="button" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog" data-broker-preview="Вкладка «Финам Форекс»" aria-label="Увеличить изображение: Вкладка «Финам Форекс»">
+            <img src="./finam-guide/forex.png" width="2362" height="1320" loading="lazy" decoding="async" alt="Вкладка «Финам Форекс»">
+            <span>Вкладка «Финам Форекс»</span>
+          </button>
+          <button class="broker-guide-thumbnail" type="button" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog" data-broker-preview="Кнопка «Оформить счет»" aria-label="Увеличить изображение: Кнопка «Оформить счет»">
+            <img src="./finam-guide/agreement.png" width="2382" height="1434" loading="lazy" decoding="async" alt="Кнопка «Оформить счет»">
+            <span>Кнопка «Оформить счет»</span>
+          </button>
+        </div>
+      </li>
+      <li>
+        <h3>Загрузите документы и заполните анкету</h3>
+        <p>В кабинете Финама загрузите полный разворот страниц 2–3 паспорта и разворот с адресом регистрации либо свидетельство о временной регистрации. Форма принимает PDF, JPG и PNG до 20 МБ на файл. Нажмите «Подтвердить». На экране сведений о деловых отношениях укажите ответы, соответствующие вашей ситуации, и нажмите «Далее».</p>
+        <div class="broker-guide-gallery">
+          <button class="broker-guide-thumbnail" type="button" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog" data-broker-preview="Загрузка документов" aria-label="Увеличить изображение: Загрузка документов">
+            <img src="./finam-guide/documents.png" width="2352" height="1250" loading="lazy" decoding="async" alt="Загрузка документов">
+            <span>Загрузка документов</span>
+          </button>
+          <button class="broker-guide-thumbnail" type="button" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog" data-broker-preview="Анкета о деловых отношениях" aria-label="Увеличить изображение: Анкета о деловых отношениях">
+            <img src="./finam-guide/questionnaire.png" width="2020" height="1662" loading="lazy" decoding="async" alt="Анкета о деловых отношениях">
+            <span>Анкета о деловых отношениях</span>
+          </button>
+        </div>
+      </li>
+      <li>
+        <h3>Выберите MetaTrader 5</h3>
+        <p>В разделе «Торговые системы» выберите MetaTrader 5. На скриншоте также отмечен «счет с хеджированием». Этот режим позволяет держать несколько независимых позиций по одному инструменту. Проверьте выбранный режим и нажмите «Продолжить».</p>
+        <div class="broker-guide-gallery">
+          <button class="broker-guide-thumbnail" type="button" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog" data-broker-preview="Выбор MT5 и режима счёта" aria-label="Увеличить изображение: Выбор MT5 и режима счёта">
+            <img src="./finam-guide/platform.png" width="1998" height="1202" loading="lazy" decoding="async" alt="Выбор MT5 и режима счёта">
+            <span>Выбор MT5 и режима счёта</span>
+          </button>
+        </div>
+      </li>
+      <li>
+        <h3>Подпишите документы и проверьте статус заявки</h3>
+        <p>Откройте сформированные документы и проверьте их, включая заявление о получении доступа к MetaTrader. Если всё верно, нажмите «Подписать» и завершите подачу по подсказкам Финама. В разделе «Заявки на открытие счета» найдите «Рамочный договор (ДОС)». Статус «Получено системой ЭДО» означает, что документы поступили в систему электронного документооборота. Дождитесь подтверждения открытия счёта и реквизитов MT5 от Финама.</p>
+        <div class="broker-guide-gallery">
+          <button class="broker-guide-thumbnail" type="button" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog" data-broker-preview="Документы на подпись" aria-label="Увеличить изображение: Документы на подпись">
+            <img src="./finam-guide/sign.png" width="2012" height="1638" loading="lazy" decoding="async" alt="Документы на подпись">
+            <span>Документы на подпись</span>
+          </button>
+          <button class="broker-guide-thumbnail" type="button" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog" data-broker-preview="Статус заявки" aria-label="Увеличить изображение: Статус заявки">
+            <img src="./finam-guide/status.png" width="2084" height="1436" loading="lazy" decoding="async" alt="Статус заявки">
+            <span>Статус заявки</span>
+          </button>
+        </div>
+      </li>
+    </ol>
+  </dialog>
+
   <dialog class="broker-application-dialog broker-instructions-dialog panel" id="bcs-instructions-dialog" aria-labelledby="bcs-instructions-title">
     <div class="broker-dialog-header">
       <h2 id="bcs-instructions-title">Как подключить счёт БКС Форекс</h2>
@@ -711,21 +1020,30 @@
         </div>
       </li>
       <li>
-        <h3>Добавьте счёт в QUD</h3>
-        <p>Вернитесь в раздел «Брокерский счёт» и в блоке «Мои брокерские счета» нажмите «Добавить счет».</p>
-        <button class="broker-guide-preview" type="button" data-broker-preview="Добавление счёта в QUD" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
-          <span>Скриншот добавления счёта будет добавлен</span>
-        </button>
+        <h3>Пополнение и вывод средств</h3>
+        <div class="broker-account-walkthrough">
+          <section>
+            <h4>Как пополнить счёт в долларах</h4>
+            <p>В приложении «БКС Банк» откройте «Переводы», выберите перевод на продукты БКС и затем «БКС Форекс». Выберите свой счёт в USD, укажите номер и дату договора, введите сумму в долларах и подтвердите перевод. Срок зачисления по данным БКС — 1–2 рабочих дня.</p>
+            <button class="broker-guide-thumbnail" type="button" data-broker-preview="Экран БКС Форекс · знак валюты заменён" aria-label="Увеличить иллюстрацию пополнения счёта в долларах" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+              <img src="./bcs-guide/funding-usd.png" width="2622" height="1542" loading="lazy" decoding="async" alt="Экран пополнения БКС Форекс. В поле суммы знак рубля заменён на знак доллара.">
+              <span>Экран БКС · знак валюты заменён</span>
+            </button>
+          </section>
+          <section>
+            <h4>Как вывести средства на банковский счёт</h4>
+            <p>В личном кабинете БКС Форекс откройте «Баланс» → «Вывести». Выберите договор, проверьте валюту, доступную сумму вывода и банковский счёт. Введите сумму или отметьте «Вывести все свободные деньги».</p>
+            <p><strong>Перед выводом</strong> проверьте комиссию и сроки по вашему договору. На поступление денег ориентируйтесь на 2–3 рабочих дня. БКС исполняет поручение в течение двух рабочих дней с момента получения, а срок зачисления зависит и от банка. Если условия вам подходят, нажмите «Вывести».</p>
+            <button class="broker-guide-thumbnail" type="button" data-broker-preview="Вывод на банковский счёт · Учебный пример" aria-label="Увеличить скриншот вывода на банковский счёт" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
+              <img src="./bcs-guide/withdrawal.png" width="2616" height="1548" loading="lazy" decoding="async" alt="Раздел «Вывести» в БКС Форекс. Под выбором договора указаны доступная сумма вывода и банковский счёт.">
+              <span>Вывод в долларах ($)</span>
+            </button>
+          </section>
+        </div>
       </li>
       <li>
-        <h3>Пополнение и вывод средств</h3>
-        <p>Способ пополнения и вывода выбирайте в официальном кабинете БКС Форекс. Перед подтверждением проверьте реквизиты, валюту, комиссии и сроки.</p>
-        <button class="broker-guide-preview" type="button" data-broker-preview="Пополнение счёта" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
-          <span>Скриншот пополнения будет добавлен</span>
-        </button>
-        <button class="broker-guide-preview" type="button" data-broker-preview="Вывод средств" aria-haspopup="dialog" aria-controls="bcs-screenshot-dialog">
-          <span>Скриншот вывода будет добавлен</span>
-        </button>
+        <h3>Добавьте счёт в QUD</h3>
+        <p>В разделе «Брокерский счёт» нажмите «Добавить счёт» и укажите реквизиты MT5, полученные от БКС.</p>
       </li>
     </ol>
   </dialog>
@@ -742,7 +1060,7 @@
 
   <div class="toast" id="demo-toast" role="status" aria-live="polite" hidden><strong>Функция появится на следующем этапе</strong><span>Сейчас это только визуальный элемент MVP-каркаса.</span></div>
   <script src="./profile.js?v=b5b85853b1ba" defer></script>
-  <script src="./app.js?v=3272cf3ce7ec" defer></script>
+  <script src="./app.js?v=54e7549125d6" defer></script>
   <script src="./application-picker.js?v=20261203-application-picker" defer></script>
   <script src="./login-language.js?v=1"></script>
   <script src="./session.js?v=17d0e54909e4" defer></script>

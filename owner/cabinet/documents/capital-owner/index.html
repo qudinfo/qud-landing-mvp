@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>QUD — Регламенты для владельцев капитала</title>
+  <style>
+    :root{--bg:#090b0d;--panel:#101317;--soft:#0d1013;--border:#22272d;--text:#f3f4f6;--muted:#9aa1aa;--quiet:#6d747e;--accent:#d8a24b;--accent-soft:rgba(216,162,75,.08);--accent-border:rgba(216,162,75,.34);--container:1100px;--content:760px}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.62}a{color:inherit;text-decoration:none}.container{width:min(calc(100% - 40px),var(--container));margin:auto}.skip{position:fixed;top:8px;left:8px;z-index:10;padding:9px 12px;background:var(--accent);color:var(--bg);transform:translateY(-150%)}.skip:focus{transform:translateY(0)}.header{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--border);background:rgba(9,11,13,.93);backdrop-filter:blur(14px)}.header-inner{min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:24px}.logo{font-size:24px;font-weight:800;letter-spacing:.09em}.logo span{margin-left:12px;color:var(--muted);font-size:10px;letter-spacing:.12em;vertical-align:middle}.status{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.hero{padding:72px 0 56px;border-bottom:1px solid var(--border)}.eyebrow,.number{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.eyebrow{display:inline-block;padding:5px 9px;border:1px solid var(--accent-border);background:var(--accent-soft);border-radius:6px}h1,h2,h3{margin:0;letter-spacing:-.025em}h1{max-width:850px;margin-top:20px;font-size:clamp(36px,5vw,54px);line-height:1.06}h2{margin-top:10px;font-size:27px;line-height:1.2}h3{font-size:15px}.hero p{max-width:710px;margin:20px 0 0;color:var(--muted);font-size:16px}.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:27px}.badge{padding:6px 10px;border:1px solid var(--border);border-radius:6px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.badge.accent{border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft)}.document{padding:60px 0 90px}.layout{display:grid;grid-template-columns:230px minmax(0,var(--content));justify-content:space-between;gap:64px;align-items:start}.nav{position:sticky;top:98px;padding:17px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.nav strong{display:block;margin:0 8px 9px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.nav a{display:block;padding:7px 8px;border-radius:5px;color:var(--muted);font-size:12px;line-height:1.35}.nav a:hover,.nav a:focus-visible{background:var(--panel);color:var(--accent)}.section{padding:0 0 44px;margin-bottom:42px;border-bottom:1px solid var(--border)}.section p,.section li{color:var(--muted);font-size:15px}.section p{margin:17px 0 0}.section ul,.section ol{margin:17px 0 0;padding-left:21px}.section li+li{margin-top:8px}.card{margin-top:19px;padding:17px 19px;border:1px dashed #3a4048;border-radius:10px;background:var(--soft);color:var(--quiet);font-size:14px}.card strong{color:var(--text)}.notice{margin-top:20px;padding:17px 19px;border:1px solid var(--accent-border);border-radius:10px;background:var(--accent-soft);color:var(--muted);font-size:14px}.notice b{color:var(--accent)}.path{display:grid;gap:10px;margin-top:20px}.path-item{padding:16px 18px;border:1px solid var(--border);border-radius:10px;background:var(--soft)}.step{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.path-item p{margin:6px 0 0;font-size:14px}.table-wrap{overflow-x:auto;margin-top:20px;border:1px solid var(--border);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:590px;font-size:13px}th,td{padding:13px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}th{color:var(--accent);background:var(--panel);font-size:11px;letter-spacing:.07em;text-transform:uppercase}td{color:var(--muted)}tr:last-child td{border-bottom:0}.footer{padding:30px 0 46px;border-top:1px solid var(--border);color:var(--quiet);font-size:12px}@media(max-width:760px){.status{display:none}.layout{grid-template-columns:1fr;gap:36px}.nav{position:static}h1{font-size:38px}.container{width:min(calc(100% - 28px),var(--container))}}
+  </style>
+  <style>
+    body { overflow-x: hidden; }
+    article { min-width: 0; }
+    h1, h2, h3, p, li, td, th, .notice, .card { overflow-wrap: anywhere; }
+    .section p strong, .section li strong { color: var(--text); }
+    .mobile-nav { display: none; }
+
+    @media (max-width: 920px) {
+      .container { width: min(calc(100% - 32px), var(--container)); }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+      .nav { display: none; }
+      .mobile-nav { display: block; width: 100%; border: 1px solid var(--border); border-radius: 10px; background: var(--soft); }
+      .mobile-nav summary { display: flex; align-items: center; justify-content: space-between; padding: 15px 16px; cursor: pointer; color: var(--text); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      .mobile-nav summary::after { content: '+'; color: var(--accent); font-size: 20px; font-weight: 400; }
+      .mobile-nav[open] summary { border-bottom: 1px solid var(--border); }
+      .mobile-nav[open] summary::after { content: '−'; }
+      .mobile-nav nav { display: grid; padding: 8px; }
+      .mobile-nav a { display: block; padding: 10px 8px; border-radius: 6px; color: var(--muted); font-size: 14px; line-height: 1.35; }
+      .mobile-nav a:active, .mobile-nav a:focus-visible { background: var(--panel); color: var(--accent); }
+      .document { padding: 32px 0 64px; }
+      .section { padding-bottom: 32px; margin-bottom: 32px; }
+      h1 { font-size: clamp(34px, 10vw, 48px); }
+      h2 { font-size: clamp(26px, 7.5vw, 34px); }
+      .hero { padding: 46px 0 36px; }
+      .hero p, .section p, .section li { font-size: 16px; }
+      .table-wrap { margin-right: 0; }
+      table { min-width: 0; }
+      th, td { padding: 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .container { width: min(calc(100% - 24px), var(--container)); }
+      .header-inner { min-height: 60px; }
+      .logo { font-size: 21px; }
+      .hero { padding-top: 36px; }
+      .badges { margin-top: 20px; }
+      .badge { font-size: 10px; }
+      .notice, .card { padding: 15px; }
+      .path-item { padding: 14px; }
+    }
+  </style>
+  <style>
+    .header-menu { display: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 920px) {
+      .header-inner { position: relative; }
+      .header-status { display: none; }
+      .mobile-nav { display: none !important; }
+      .header-menu { display: block; position: relative; }
+      .header-menu summary { display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 6px; cursor: pointer; list-style: none; }
+      .header-menu summary::-webkit-details-marker { display: none; }
+      .menu-icon, .menu-icon::before, .menu-icon::after { display: block; width: 18px; height: 2px; border-radius: 1px; background: var(--muted); transition: transform .18s ease, opacity .18s ease; }
+      .menu-icon { position: relative; }
+      .menu-icon::before, .menu-icon::after { content: ''; position: absolute; left: 0; }
+      .menu-icon::before { top: -6px; }
+      .menu-icon::after { top: 6px; }
+      .header-menu[open] .menu-icon { background: transparent; }
+      .header-menu[open] .menu-icon::before { top: 0; transform: rotate(45deg); }
+      .header-menu[open] .menu-icon::after { top: 0; transform: rotate(-45deg); }
+      .header-menu nav { position: absolute; z-index: 20; top: calc(100% + 10px); right: 0; width: min(calc(100vw - 32px), 360px); padding: 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); box-shadow: 0 18px 42px rgba(0,0,0,.38); }
+      .header-menu a { display: block; padding: 11px 10px; border-radius: 6px; color: var(--muted); font-size: 14px; line-height: 1.35; }
+      .header-menu a:active, .header-menu a:focus-visible { background: var(--soft); color: var(--accent); }
+      .header-menu .menu-resources a::after { content: ' ↗'; color: var(--accent); }
+      .header-menu .menu-separator { height: 1px; margin: 5px 10px; background: var(--border); }
+      .hero-links { display: none; }
+    }
+  </style>
+  <style>
+    .notice.neutral { border: 1px dashed #3a4048; background: var(--soft); color: var(--quiet); }
+    .notice.neutral b { color: var(--text); }
+    #s6 .notice { border: 1px dashed #3a4048; background: var(--soft); color: var(--quiet); }
+    #s6 .notice b { color: var(--text); }
+    #s7 .notice { border: 1px dashed #3a4048; background: var(--soft); color: var(--quiet); }
+    #s7 .notice b { color: var(--text); }
+    #s9 .notice { margin-top: 17px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--muted); font-size: 15px; }
+    #s9 .notice b { color: var(--text); }
+    #s9.section { margin-bottom: 0; border-bottom: 0; }
+    #s3 .step-number { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 27px; }
+    .hero-links a { color: var(--muted); font-size: 13px; border-bottom: 1px solid var(--border); padding-bottom: 3px; }
+    .hero-links a::after { content: ' ↗'; color: var(--accent); }
+    .hero-links a:hover, .hero-links a:focus-visible { color: var(--text); border-color: var(--accent-border); }
+  </style>
+  <style>
+    /* Единая компактная шкала типографики: минус 5 px там, где это не нарушает читаемость. */
+    .logo { font-size: 19px; }
+    .logo span { font-size: 9px; }
+    .header-status { font-size: 9px; }
+    .eyebrow, .section-number { font-size: 9px; }
+    h1 { font-size: clamp(31px, calc(5vw - 5px), 49px); }
+    h2 { font-size: 22px; }
+    h3 { font-size: 10px; }
+    .hero p { font-size: 12px; }
+    .badge { font-size: 9px; }
+    .nav strong, .nav a { font-size: 9px; }
+    .section p, .section li { font-size: 11px; }
+    .card, .notice { font-size: 11px; }
+    .step, #s3 .step-number { font-size: 9px; }
+    .path-item p { font-size: 10px; }
+    table { font-size: 10px; }
+    th { font-size: 9px; }
+    .footer { font-size: 9px; }
+    .hero-links a { font-size: 9px; }
+
+    @media (max-width: 920px) {
+      h1 { font-size: clamp(29px, calc(10vw - 5px), 43px); }
+      h2 { font-size: clamp(21px, calc(7.5vw - 5px), 29px); }
+      .hero p, .section p, .section li { font-size: 12px; }
+      .mobile-nav summary { font-size: 9px; }
+      .mobile-nav a, .header-menu a { font-size: 10px; }
+      .hero-links { display: none; }
+    }
+  </style>
+  <style>
+    .mobile-break { display: none; }
+
+    @media (max-width: 480px) {
+      #s2 table { table-layout: fixed; }
+      #s2 th:first-child,
+      #s2 td:first-child {
+        width: 112px;
+        overflow-wrap: normal;
+        word-break: normal;
+      }
+      #s2 th:first-child { white-space: normal; }
+      #s2 td:first-child { white-space: nowrap; }
+      #s2 .mobile-break { display: inline; }
+    }
+  </style>
+
+<style>table{width:100%;margin-top:20px;border-collapse:collapse}caption,th,td{text-align:left;padding:8px}th,td{border-bottom:1px solid var(--border)}caption{color:var(--muted)}.header a:hover{text-decoration:underline}#risk h3{margin-top:24px}
+
+.section > h3 { margin-top: 24px; }
+.section > h3 + p { margin-top: 8px; }
+</style>
+</head><body>
+<a class="skip" href="#contents">К содержанию</a>
+<header class="header"><div class="container header-inner"><div class="logo">QUD</div><a href="/owner/cabinet/?lang=ru#real-account">В кабинет ↗</a></div></header>
+<main><div class="hero"><div class="container"><h1>Регламенты для владельцев капитала</h1><p>Условия доступа к стратегиям, подключения брокерского счёта и обслуживания владельцев капитала.</p></div></div>
+<div class="container document layout"><nav class="nav" id="contents" aria-label="Содержание"><strong>Содержание</strong><a href="#how-qud-works">Как работает QUD</a>
+<a href="#owner-cabinet">Личный кабинет</a><a href="#profile">Профиль</a><a href="#strategies">Стратегии</a><a href="#virtual-portfolio">Virtual Portfolio</a><a href="#connection">Подключение счёта</a>
+<a href="#risk">Риски и лимиты</a>
+<a href="#tariffs">Тарифы и оплата</a>
+<a href="#funds">Пополнение и вывод средств</a>
+<a href="#taxes">Налоги</a></nav><div><section class="section" id="how-qud-works"><h2>Как работает QUD</h2>
+<p>QUD предоставляет владельцам капитала аналитику по стратегиям независимых трейдеров, работающих на международном валютном рынке Forex. В основе анализа — сопоставление доходности стратегии за период наблюдения с глубиной просадок и продолжительностью подтверждённой торговой истории. По заявке владельца QUD обеспечивает техническое подключение его брокерского счёта к выбранной стратегии с учётом согласованных параметров риска.</p>
+<p><strong>Трейдер</strong> — автор своей стратегии. Его работа начинается с анализа рынка. В зависимости от стратегии он изучает динамику валютных курсов, следит за экономическими новостями и оценивает, как публикация статистики или решение центрального банка может повлиять на цену. На основе этого анализа он решает, есть ли условия для сделки, определяет её объём, допустимый риск и условия выхода. Трейдер самостоятельно совершает сделку на своём счёте, следит за открытой позицией, а после её закрытия сопоставляет результат с первоначальным планом.</p>
+<p><strong>QUD</strong> обеспечивает работу личного кабинета владельца капитала. Система непрерывно собирает и обрабатывает данные об операциях трейдера. По ним QUD формирует историю стратегии и оценивает, насколько последовательно трейдер соблюдает её правила, в том числе в периоды убытков. Личный кабинет объединяет эти сведения, чтобы владелец мог видеть, как менялись результаты стратегии за весь период наблюдения и с каким риском они были связаны.</p>
+<p><strong>Владелец капитала</strong> — пользователь QUD, который распоряжается собственными средствами и рассматривает торговые стратегии с учётом своих финансовых целей. Для этого он использует ресурсы QUD, чтобы сравнить результаты стратегий и оценить их риски. На этой основе он самостоятельно решает, подходит ли ему стратегия и готов ли он принять связанный с ней риск.</p>
+</section>
+<section class="section" id="owner-cabinet"><h2>Личный кабинет</h2>
+<p>Личный кабинет пользователя QUD — персональный раздел для оценки торговых стратегий и оформления обслуживания. В каталоге владелец капитала может сопоставить результаты и риски доступных стратегий по подтверждённой истории торговли.</p>
+<p>В <a href="#virtual-portfolio">Virtual Portfolio</a> для наблюдения используются виртуальные средства. Владелец выбирает стратегию и начальную сумму, а система рассчитывает, как менялась бы эта сумма по результатам стратегии с начала наблюдения. Так владелец может оценить как прирост капитала, так и возможные потери без внесения реальных средств.</p>
+<p>Через кабинет владелец может добавить свой брокерский счёт, подать заявку на подключение к выбранной стратегии и отслеживать её статус до подтверждения подключения. В период обслуживания он может проверить действующий тариф и даты оплаченного периода, а также оформить заявку на продление. Чат поддержки служит основным каналом связи с QUD по вопросам подключения, оплаты и обслуживания.</p>
+</section>
+<section class="section" id="profile"><h2>Профиль</h2>
+<p>Профиль объединяет данные владельца, настройки связи и сведения о доступе к кабинету. Имя для обращения владелец указывает по желанию и может изменить позднее. В профиле также доступны дата выдачи ключа доступа, действующий тариф и даты обслуживания.</p>
+<h3>Подтверждение электронной почты</h3>
+<p>Владелец обязан подтвердить адрес электронной почты, указанный в личном кабинете. Подтверждённый адрес необходим для отправки сообщений в чат поддержки и служит резервным каналом связи с QUD. После подтверждения владелец при желании может включить почтовые уведомления о новых сообщениях от QUD.</p>
+</section>
+<section class="section" id="strategies"><h2>Стратегии</h2>
+<h3>Данные стратегии и период оценки</h3>
+<p>В карточке стратегии представлены срок наблюдения, история результатов, просадки и динамика Trust Score (TS). Источником служат операции на наблюдаемом счёте трейдера, в том числе демонстрационном. Trust Score оценивает торговый процесс по шкале от 0 до 100. QUD учитывает соблюдение ограничений риска, последовательность решений и продолжительность подтверждённой истории.</p>
+<p>Оценка за предыдущую неделю обновляется по воскресеньям. Если за неделю сделок не было, сохраняется последняя подтверждённая оценка.</p>
+<h3>Допуск к подключению</h3>
+<p>QUD допускает стратегию к размещению в каталоге при наличии подтверждённой истории, срока наблюдения не менее двух месяцев и Trust Score от 40 баллов. При снижении подтверждённой оценки ниже 40 баллов новые подключения блокируются, а действующие прекращаются. Восстановление оценки до 40 баллов или выше позволяет QUD повторно рассмотреть допуск. Возобновление ранее прекращённого подключения требует отдельного подтверждения.</p>
+<h3 id="strategy-groups">Группы стратегий QUD Room и QUD Elite</h3>
+<p>Допущенные в каталог стратегии распределяются по двум группам в зависимости от подтверждённого Trust Score. К <strong>QUD Room</strong> относятся стратегии с оценкой от 40 до 80 баллов, не включая 80. К <strong>QUD Elite</strong> — стратегии с оценкой от 80 до 100 баллов включительно.</p>
+<p>При достижении 80 баллов стратегия переходит из Room в Elite. Если оценка снижается ниже 80, но остаётся на уровне 40 баллов или выше, стратегия возвращается в Room и сохраняет допуск к подключению.</p>
+<p>Для владельца текущая оценка определяет стоимость и доступный срок обслуживания при оформлении заявки на подключение или продление. Например, при Trust Score 79 доступны периоды на три и шесть месяцев. При переходе стратегии в Elite доступен шестимесячный период. Стоимость каждого периода указана в разделе <a href="#tariffs">«Тарифы и оплата»</a>.</p>
+<p><a href="#virtual-portfolio">Virtual Portfolio — условия виртуального наблюдения за стратегией</a></p>
+</section>
+<section class="section" id="virtual-portfolio"><h2>Virtual Portfolio</h2>
+<h3>Назначение</h3>
+<p>В разделе Virtual Portfolio владелец капитала наблюдает за действующей торговой стратегией, которой управляет трейдер. На основе подтверждённых результатов его торговли QUD рассчитывает, как за период наблюдения изменилась бы выбранная владельцем сумма виртуального капитала. Это позволяет оценить стратегию до принятия решения о подключении. Для наблюдения не требуется открывать брокерский счёт или вносить средства.</p>
+<h3>История стратегии и личное наблюдение</h3>
+<p>В карточке стратегии представлена история, накопленная QUD за весь срок наблюдения за торговлей трейдера. В Virtual Portfolio у каждого владельца своя дата начала и своя виртуальная сумма. Результаты, полученные стратегией до начала личного наблюдения, в виртуальный баланс владельца не включаются.</p>
+<h3>Расчёт результата</h3>
+<p>Виртуальный баланс обновляется по итогам отчётных недель на основании подтверждённых результатов стратегии. Изменение выражается в процентах и применяется к виртуальной сумме наблюдения. Например, при сумме 10 000 и результате за период −2 % виртуальный баланс составит 9 800. В истории наблюдения отражаются период расчёта и его результат.</p>
+<h3>Наблюдение и подключение счёта</h3>
+<p>Во время виртуального наблюдения на брокерском счёте владельца сделки по этому наблюдению не совершаются. Виртуальный результат позволяет оценить изменение капитала за конкретный период, включая периоды убытков. Доходность на реальном счёте может отличаться. Подключение брокерского счёта к стратегии оформляется отдельно по заявке владельца.</p>
+</section>
+<section class="section" id="connection"><h2>Подключение счёта</h2>
+<p>Для подключения используется реальный брокерский счёт с поддержкой MetaTrader 5, который владелец самостоятельно открывает у брокера и добавляет в личный кабинет QUD. Основанием для рассмотрения подключения служит заявка владельца. В ней указываются счёт, стратегия, срок обслуживания, инструменты и предел риска на одну позицию. Параметры и стоимость обслуживания доступны владельцу в предварительном расчёте до подачи заявки.</p>
+</section>
+<section class="section" id="risk"><h2>Риски и лимиты</h2>
+<h3>Торговый результат</h3>
+<p>Операции по выбранной стратегии выполняются на брокерском счёте владельца с учётом параметров подключения. Пока позиция открыта, её результат меняется вместе с рыночной ценой. При закрытии позиции прибыль или убыток фиксируется на счёте владельца.</p>
+<h3>Предел риска на позицию и лимит просадки</h3>
+<p>Предел риска на позицию относится к отдельной операции. Лимит просадки определяет, при каком снижении средств на счёте QUD автоматически отключает его от стратегии. Несколько последовательных убытков или одновременные потери по открытым позициям могут в сумме привести к достижению лимита, даже если убыток по каждой операции находится в пределах установленного риска.</p>
+<p>Фактические потери могут превысить лимит. При резком изменении цены распоряжение об ограничении убытка может исполниться по следующей доступной котировке. При недостатке ликвидности или техническом сбое возможны задержка и частичное исполнение.</p>
+<h3>Обеспечение открытых позиций</h3>
+<p>При торговле с кредитным плечом сумма позиции может превышать внесённые средства. Поэтому даже небольшое изменение цены может существенно повлиять на капитал. Если обеспечения недостаточно по условиям договора с форекс-дилером, дилер вправе принудительно закрыть позиции независимо от лимита QUD. Последующее восстановление цены уже не изменит зафиксированный результат.</p>
+<p>Вывод средств уменьшает запас обеспечения. Владелец заранее уведомляет QUD о планируемом выводе. Согласие QUD на вывод не требуется.</p>
+<h3>Риски владельца капитала</h3>
+<p>Финансовые затруднения форекс-дилера или банка, в котором размещено обеспечение, могут привести к задержке выплат или потерям. Порядок предъявления требований определяется документами дилера.</p>
+<p>Владелец может потерять часть или всю сумму, внесённую для обеспечения сделок. Прошлые результаты стратегии, в том числе на демонстрационном счёте, и высокий Trust Score не гарантируют дохода на реальном счёте.</p>
+</section>
+<section class="section" id="tariffs"><h2>Тарифы и оплата</h2>
+<h3>Стандарт</h3>
+<p>Тариф включает доступ к личному кабинету владельца, зоне наблюдения за стратегиями и Virtual Portfolio.</p>
+<table class="broker-tariff-table">
+  <caption>Стандарт · стоимость за весь период, USD</caption>
+  <thead><tr><th scope="col">Срок доступа</th><th scope="col">Стоимость</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">3 месяца</th><td>$30</td></tr>
+    <tr><th scope="row">6 месяцев</th><td>$50</td></tr>
+  </tbody>
+</table>
+<h3>Клубный</h3>
+<p>При подключении брокерского счёта к стратегии владелец переходит на тариф «Клубный». Доступ к кабинету, зоне наблюдения и Virtual Portfolio сохраняется на весь оплаченный период без отдельной платы за «Стандарт».</p>
+<p>Стоимость зависит от срока и доступного уровня Trust Score. В обслуживание входит работа трейдера по выбранной стратегии на собственном счёте. QUD обеспечивает подключение счёта владельца, техническую поддержку и контроль согласованных лимитов риска.</p>
+<h3>Вознаграждение и распоряжение средствами</h3>
+<p>Владелец оплачивает обслуживание по выбранному тарифу. Размер платы не зависит от торгового результата. QUD и трейдер не получают долю прибыли от операций на брокерском счёте владельца.</p>
+<p>Вся зачисленная прибыль принадлежит владельцу. Только владелец вправе распорядиться доступной к выводу суммой. Подключение к стратегии не предоставляет QUD или трейдеру полномочий либо технической возможности самостоятельно вывести средства.</p>
+<table class="broker-tariff-table">
+                    <caption>Клубный · стоимость за весь период, USD</caption>
+                    <thead>
+                      <tr><th scope="col">Trust Score</th><th scope="col">3 мес.</th><th scope="col">6 мес.</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr data-tariff-level="59"><th scope="row">До 59</th><td data-months="3" data-amount="195">$195</td><td data-months="6" data-amount="345">$345</td></tr>
+                      <tr data-tariff-level="79"><th scope="row">До 79</th><td data-months="3" data-amount="295">$295</td><td data-months="6" data-amount="525">$525</td></tr>
+                      <tr data-tariff-level="100"><th scope="row">Все уровни (до 100)</th><td><span aria-hidden="true">—</span><span hidden>Недоступно</span></td><td data-months="6" data-amount="675">$675</td></tr>
+                    </tbody>
+                  </table>
+<p>Тариф охватывает стратегии с оценкой Trust Score до указанного уровня включительно.</p>
+<h3 id="payment-details">Реквизиты и каналы связи</h3>
+<p>Оплата производится по реквизитам, которые QUD направляет в чат поддержки личного кабинета. Резервный канал — электронная почта. В этом случае QUD направляет реквизиты с адреса <a href="mailto:infoqud@gmail.com">infoqud@gmail.com</a> на подтверждённый адрес владельца.</p>
+<h3 id="payment-confirmation">Подтверждение оплаты и начало обслуживания</h3>
+<p>По тарифу «Стандарт» после окончания предыдущего периода новый срок начинается в день подтверждения оплаты. В профиле отражаются даты и отметка «Оплачено». При заблаговременном продлении новый срок начинается на следующий день после окончания уже оплаченного периода. Его даты указываются в записи «Продление оформлено».</p>
+<p>При первом подключении по тарифу «Клубный» отметка «Оплата поступила» подтверждает получение средств. Оплаченный период начинается в день, когда QUD проверяет связь счёта со стратегией и подтверждает подключение. Заявка получает статус «Подключение выполнено», даты обслуживания отражаются в профиле и обзоре кабинета.</p>
+<h3 id="club-renewal">Непрерывное продление Клубного</h3>
+<p>Продление оформляется по заявке владельца на выбранный срок и относится к конкретному счёту и стратегии. Заявка связана с последней записью об оплаченном периоде в истории подключений. Для непрерывного обслуживания QUD должен подтвердить поступление оплаты не позднее последнего дня действующего периода включительно.</p>
+<p>Новый срок начинается на следующий день после окончания действующего. До его начала в истории подключений отображается запись «Продление оплачено» с отметкой «В очереди» и датами начала и окончания нового периода.</p>
+<h3 id="early-disconnection">Досрочное отключение</h3>
+<p>Владелец вправе в любой момент запросить прекращение открытия новых позиций. Основанием служит письменное обращение в чат поддержки QUD с указанием брокера, счёта и названия или идентификатора стратегии. Фактическое отключение подтверждается ответом поддержки с датой и временем. История сделок у брокера позволяет проверить последующие открытия. При расхождении владелец сообщает поддержке номер и время сделки.</p>
+<p>Прекращение открытия новых позиций само по себе не закрывает существующие. Сведения об открытых позициях доступны в терминале брокера. Если требуется их закрытие, владелец отдельно указывает это в обращении и уточняет с поддержкой порядок действий.</p>
+<p>Дата окончания доступа и условия в отношении оставшихся оплаченных дней уточняются в поддержке. Настоящий регламент не устанавливает отдельного порядка возврата, перерасчёта или переноса оплаты при досрочном отключении по инициативе владельца.</p>
+<h3 id="club-expiry">Окончание Клубного</h3>
+<p>Последний оплаченный день входит в срок обслуживания. Со следующего дня в истории подключений период отображается как завершённый. Окончание срока изменяет статус обслуживания в кабинете. Брокерский счёт остаётся открытым, а смена статуса не отправляет в MetaTrader 5 команду на отключение стратегии или закрытие позиций. Для фактического отключения предусмотрено <a href="#early-disconnection">письменное обращение в поддержку QUD</a>.</p>
+<h3 id="club-resumption">Возобновление Клубного после перерыва</h3>
+<p>Возобновление оформляется по заявке на продление по последнему завершённому периоду для соответствующего счёта и стратегии. После подтверждения оплаты в истории отражаются отметки «Оплата поступила» и «Ожидает подключения». До повторной проверки связи счёта со стратегией даты обслуживания не назначаются.</p>
+<p>Новый период начинается в день повторного подтверждения подключения оператором QUD. В истории отражаются отметки «Продление оплачено» и «Активно», а также даты текущего периода. Дни перерыва в оплаченный срок не входят.</p>
+<h3>Доступ по Стандарту после окончания Клубного</h3>
+<p>При действующем «Стандарте» наблюдение в Virtual Portfolio доступно сразу после окончания «Клубного». Новый период «Стандарта» оформляется по заявке из профиля владельца на 3 или 6 месяцев. Заявка поступает в чат поддержки. Действующий тариф и даты доступа отражаются в профиле.</p>
+<p>При перерыве накопленный виртуальный баланс сохраняется. Операции за время перерыва в виртуальный результат не включаются. Для продолжения виртуального наблюдения повторное подключение брокерского счёта не требуется.</p>
+</section>
+<section class="section" id="funds"><h2>Пополнение и вывод средств</h2>
+<p>Пополнение и вывод осуществляются владельцем через брокера. Владелец заранее уведомляет поддержку QUD о каждой планируемой операции. Размер доступной к выводу суммы определяется условиями брокера с учётом обеспечения открытых позиций.</p>
+</section>
+<section class="section" id="taxes"><h2>Налоги</h2>
+<p>При операциях на реальном торговом счёте форекс-дилер выступает налоговым агентом владельца (у Российских брокеров). Он рассчитывает налог на доходы физических лиц (НДФЛ) с положительного финансового результата по операциям и перечисляет удержанную сумму в бюджет. Подключение счёта к стратегии QUD сохраняет этот порядок.</p>
+<p>Дилер рассчитывает финансовый результат с начала календарного года. При выводе средств он учитывает накопленную прибыль и налог, уже удержанный в течение года. Поэтому сумма, которая поступит на банковский счёт владельца, может быть меньше заявленной к выводу. По окончании года дилер определяет итоговый результат, в том числе если владелец не выводил средства.</p>
+<p>Для налогового резидента РФ по общему правилу применяется ставка 13% к части соответствующей совокупной годовой налоговой базы до 2,4 млн рублей включительно и 15% к части сверх этого порога. Например, если облагаемая прибыль составила 100 000 рублей и полностью подпадает под ставку 13%, налог с неё составит 13 000 рублей. Размер удержания при конкретном выводе зависит от суммы выплаты и предыдущих удержаний.</p>
+</section></div></div></main></body></html>
