@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070b0e">
   <title>Обзор — QUD Capital Owner</title>
-  <link rel="stylesheet" href="./styles.css?v=010aa3acee84">
+  <link rel="stylesheet" href="./styles.css?v=0a607f28c01b">
   <link rel="stylesheet" href="./portfolio.css?v=e45c53c1ca4c">
 <link rel="stylesheet" href="./login-design.css?v=f22d2bc7098e">
 </head>
@@ -286,11 +286,14 @@
                 </div>
               </details>
               <details class="broker-document-card panel" id="broker-tariffs" name="broker-document">
-                <summary><svg aria-hidden="true"><use href="#icon-percent"></use></svg><span><strong>Тарифы</strong><small>Стоимость на 3 и 6 месяцев</small></span><span class="broker-document-chevron" aria-hidden="true">⌄</span></summary>
+                <summary><svg aria-hidden="true"><use href="#icon-percent"></use></svg><span><strong>Тарифы</strong><small>Старт и Клубный</small></span><span class="broker-document-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="broker-document-content">
                   <p>Вы оплачиваете сервисное обслуживание. QUD подключает ваш счёт к выбранной стратегии, поддерживает работу подключения и контролирует лимиты риска.</p>
+                  <p><strong>Тариф СТАРТ · $45 за первые 3 месяца</strong></p>
+                  <p>При первом подключении счёта с капиталом до $2 500 включительно вы можете выбрать любую доступную стратегию независимо от её Trust Score. «Старт» доступен один раз каждому владельцу. Три месяца отсчитываются со дня подключения.</p>
+                  <p>После окончания «Старта» вы можете продолжить на «Клубном».</p>
                   <table class="broker-tariff-table">
-                    <caption>Стоимость за весь период, USD</caption>
+                    <caption>Тариф КЛУБНЫЙ · стоимость за весь период, USD</caption>
                     <thead>
                       <tr><th scope="col">Trust Score</th><th scope="col">3 мес.</th><th scope="col">6 мес.</th></tr>
                     </thead>
@@ -300,7 +303,7 @@
                       <tr data-tariff-level="100"><th scope="row">Все уровни (до 100)</th><td><span aria-hidden="true">—</span><span class="visually-hidden">Недоступно</span></td><td data-months="6" data-amount="675">$675</td></tr>
                     </tbody>
                   </table>
-                  <p>Trust Score (TS) — оценка QUD от 0 до 100 баллов. Она показывает, как трейдер управляет риском по данным его торговой истории. Тариф включает все стратегии с оценкой до указанного балла включительно. Посмотреть TS можно в карточке каждой стратегии в разделе <a href="#strategies" data-open-view="strategies">«Стратегии»</a>.</p>
+                  <p>Trust Score (TS) — оценка QUD от 0 до 100 баллов. Она показывает, как трейдер управляет риском по данным его торговой истории. Выбранный уровень «Клубного» включает все стратегии с оценкой до указанного балла включительно. Посмотреть TS можно в карточке каждой стратегии в разделе <a href="#strategies" data-open-view="strategies">«Стратегии»</a>.</p>
                   <a href="./documents/capital-owner/#tariffs" target="_blank" rel="noopener noreferrer">Подробнее о тарифах и оплате ↗</a>
                   <small>Регламенты для владельцев капитала</small>
                 </div>
@@ -512,7 +515,7 @@
                   </fieldset>
                   <div class="plan-actions">
                     <button type="submit" class="button button-primary" aria-describedby="plan-destination" disabled>Отправить заявку</button>
-                    <small id="plan-destination"><span id="plan-chat-hint">Заявка появится<br> в чате поддержки</span><span id="plan-club-hint" hidden>Стандарт можно оформить<br> после окончания Клубного тарифа.</span></small>
+                    <small id="plan-destination"><span id="plan-chat-hint">Заявка появится<br> в чате поддержки</span><span id="plan-club-hint" hidden>Стандарт можно оформить<br> после окончания обслуживания брокерского счёта.</span></small>
                   </div>
                 </form>
                 <small id="plan-preview-result" role="status"></small>
@@ -648,16 +651,17 @@
           </div>
           <div class="broker-form-field">
             <div class="broker-field-heading">
-              <label for="application-period">Период обслуживания</label>
-              <button type="button" class="metric-help" aria-label="Как выбрать период обслуживания" data-term-help="Выберите 3 или 6 месяцев. Для стратегий с Trust Score выше 79 доступен срок 6 месяцев.">?</button>
+              <label for="application-period">Тариф и период</label>
+              <button type="button" class="metric-help" aria-label="Как выбрать период обслуживания" data-term-help="Выберите 3 или 6 месяцев. На «Клубном» для стратегий с Trust Score выше 79 доступно 6 месяцев. «Старт» охватывает все уровни.">?</button>
             </div>
             <div class="broker-select">
-              <select id="application-period" name="period_months" required><option value="">Выберите период</option><option value="3">3 месяца</option><option value="6">6 месяцев</option></select>
+              <select id="application-period" name="period_months" required><option value="">Выберите период</option><option value="start">СТАРТ · 3 месяца · $45</option><option value="3">3 месяца</option><option value="6">6 месяцев</option></select>
               <svg aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg>
             </div>
           </div>
           <div class="broker-form-field">
             <div class="broker-field-heading">
+              <label id="start-capital-field" hidden>Капитал счёта в USD на момент подключения (до $2 500 включительно)<input id="start-capital" type="number" min="0.01" max="2500" step="0.01"></label>
               <label for="application-account">Ваш брокерский счёт</label>
               <button type="button" class="metric-help" id="application-account-help" aria-label="Как выбрать брокерский счёт" data-term-help="">?</button>
             </div>
@@ -1059,11 +1063,11 @@
   </dialog>
 
   <div class="toast" id="demo-toast" role="status" aria-live="polite" hidden><strong>Функция появится на следующем этапе</strong><span>Сейчас это только визуальный элемент MVP-каркаса.</span></div>
-  <script src="./profile.js?v=2028edaba8a6" defer></script>
-  <script src="./app.js?v=54e7549125d6" defer></script>
+  <script src="./profile.js?v=7c0ed381b7a2" defer></script>
+  <script src="./app.js?v=5ea00f9131c8" defer></script>
   <script src="./application-picker.js?v=20261203-application-picker" defer></script>
-  <script src="./login-language.js?v=39d77a4951cc"></script>
+  <script src="./login-language.js?v=1"></script>
   <script src="./session.js?v=6e4e1b66d7c3" defer></script>
-  <script src="/portal/portfolio/mvp/app.js?v=d3311d10dd3c" defer></script>
+  <script src="/portal/portfolio/mvp/app.js?v=27c19dd930ec" defer></script>
 </body>
 </html>

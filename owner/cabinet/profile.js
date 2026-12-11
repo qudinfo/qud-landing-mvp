@@ -150,7 +150,7 @@
     const start = data.club_period_start;
     const end = data.club_period_end;
     if (data.broker_account_active !== true || !start || !end ||
-        (data.access_type === 'Клубный' && ['3 мес','6 мес'].includes(data.tariff))) return data;
+        (['Старт','Клубный'].includes(data.access_type) && ['3 мес','6 мес'].includes(data.tariff))) return data;
     const [year, month, day] = start.split('-').map(Number);
     const months = [3,6].find(term => {
       const anniversaryMonth = month - 1 + term;
@@ -176,7 +176,7 @@
     el('profile-plan-type').textContent = data?.access_type || '—';
     el('profile-plan-tariff').textContent = data?.tariff || '—';
     el('profile-plan-period').textContent = period;
-    const paidClub = active && data.access_type === 'Клубный' && data.broker_account_active === true;
+    const paidClub = active && ['Старт','Клубный'].includes(data.access_type) && data.broker_account_active === true;
     const paidStandard = data?.renewals?.some(r =>
       r.start === data.period_start && r.end === data.period_end &&
       r.type === data.access_type && r.tariff === data.tariff);

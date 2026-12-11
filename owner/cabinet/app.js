@@ -1069,7 +1069,16 @@
     return choices?.find((strategy) => strategy.strategy_id === applicationStrategy.value);
   }
 
-  function applicationQuote(strategy, months) {
+  const startCapital = document.getElementById('start-capital');
+  const startOption = applicationPeriod.querySelector('option[value="start"]');
+  function startEligible() {
+    return !brokerRenewalAccount && brokerApplicationsState === 'ready' && !brokerApplications.length &&
+      !brokerPeriods.length && !brokerAccounts.some(account => account.strategy_id);
+  }
+  function selectedMonths() {
+    return applicationPeriod.value === 'start' ? 3 : Number(applicationPeriod.value);
+  }
+  function clubQuote(strategy, months) {
     const trust = strategy?.trust_score;
     if (!Number.isFinite(trust) || trust < 0 || trust > 100) return null;
     const tier = Array.from(tariffBlock.querySelectorAll('[data-tariff-level]'))
@@ -1079,14 +1088,32 @@
     return Number.isSafeInteger(amount) && amount > 0 ? amount : null;
   }
 
+  function applicationQuote(strategy, months) {
+    if (applicationPeriod.value === 'start') return strategy && startEligible() ? 45 : null;
+    return clubQuote(strategy, months);
+  }
+
   function updateApplicationCost() {
+    startOption.disabled = !startEligible();
+    if (startOption.disabled && applicationPeriod.value === 'start') applicationPeriod.value = '';
+    const starting = applicationPeriod.value === 'start';
+    document.getElementById('start-capital-field').hidden = !starting;
+    startCapital.disabled = !starting;
+    startCapital.required = starting;
     const strategyLabel = applicationStrategy.value ? applicationStrategy.selectedOptions[0].label : '';
     costStrategy.textContent = strategyLabel || 'Не выбрана';
     costStrategy.classList.toggle('is-empty', !strategyLabel);
-    const months = Number(applicationPeriod.value);
+    const months = selectedMonths();
     costPeriod.textContent = months === 3 ? '3 месяца' : months === 6 ? '6 месяцев' : 'Не выбран';
     costPeriod.classList.toggle('is-empty', !months);
     const strategy = getApplicationStrategy();
+    for (const option of applicationPeriod.querySelectorAll('option[value="3"], option[value="6"]')) {
+      const term = Number(option.value);
+      const price = clubQuote(strategy, term);
+      const rates = Array.from(tariffBlock.querySelectorAll('[data-months="' + term + '"][data-amount]'), cell => Number(cell.dataset.amount));
+      const cost = price ? '$' + price : strategy ? 'недоступно' : 'от $' + Math.min(...rates);
+      option.textContent = 'КЛУБНЫЙ · ' + (term === 3 ? '3 месяца' : '6 месяцев') + ' · ' + cost;
+    }
     const amount = applicationQuote(strategy, months);
     costAmount.textContent = amount ? brokerCurrency.format(amount) : '—';
     costAmount.classList.toggle('is-empty', !amount);
@@ -1098,6 +1125,8 @@
         : 'Не удалось получить актуальную стоимость продления.';
     } else if (strategyLabel && months && !amount) {
       costNote.textContent = 'Для выбранного срока нет тарифа.';
+    } else if (starting) {
+      costNote.textContent = 'Первое подключение · все уровни Trust Score';
     } else if (Number.isFinite(strategy?.trust_score)) {
       costNote.textContent = 'Текущий Trust Score стратегии: ' + helpNumber.format(strategy.trust_score);
     } else {
@@ -1127,6 +1156,8 @@
       [values.risk_limit, 'предел риска на одну позицию']
     ].filter(([field]) => !field.disabled && !field.value).map(([, label]) => label);
     const messages = [];
+    if (applicationPeriod.value === 'start' && (!startEligible() || !startCapital.value || !startCapital.validity.valid))
+      messages.push('Для тарифа СТАРТ укажите капитал счёта до $2 500 включительно.');
     if (missing.length) {
       messages.push('Выберите ' + new Intl.ListFormat('ru').format(missing) + '.');
     }
@@ -1144,7 +1175,7 @@
         ? 'Сохраните перечень инструментов.'
         : 'Введите хотя бы один инструмент и сохраните перечень.');
     }
-    if (!messages.length && !applicationQuote(getApplicationStrategy(), Number(applicationPeriod.value))) {
+    if (!messages.length && !applicationQuote(getApplicationStrategy(), selectedMonths())) {
       messages.push('Проверьте, что для заявки доступна актуальная стоимость.');
     }
     submitNote.textContent = messages.join(' ');
@@ -1154,7 +1185,7 @@
   function syncApplicationPeriod() {
     const strategy = getApplicationStrategy();
     threeMonthOption.disabled = Boolean(strategy && strategy.trust_score > 79);
-    if (threeMonthOption.disabled) applicationPeriod.value = '6';
+    if (threeMonthOption.disabled && applicationPeriod.value !== 'start') applicationPeriod.value = '6';
     updateApplicationCost();
   }
 
@@ -1682,7 +1713,7 @@
         summary.append(serviceDates);
       }
       const details = ['Заявка от ' + brokerRequestDate.format(new Date(application.created_at)),
-        application.period_months + ' мес.', brokerCurrency.format(application.amount)];
+        application.plan || 'КЛУБНЫЙ', application.period_months + ' мес.', brokerCurrency.format(application.amount)];
       if (account) details.push(brokerAccountLabel(account));
       const requestDetails = document.createElement('span');
       requestDetails.className = 'broker-history-meta';
@@ -1712,6 +1743,7 @@
     updateBrokerAccountStates();
     brokerRenewalStrategies = data.renewal_strategies || [];
     brokerApplicationsState = 'ready';
+    if (brokerApplicationDialog.open) updateApplicationCost();
   }
 
   async function loadBrokerApplications() {
@@ -1863,7 +1895,8 @@
       request_id: brokerApplicationRequestId,
       account_id: applicationAccount.value,
       strategy_id: applicationStrategy.value,
-      period_months: Number(applicationPeriod.value),
+      period_months: selectedMonths(),
+      ...(applicationPeriod.value === 'start' ? {start_capital_usd:startCapital.valueAsNumber} : {}),
       instruments: values.instruments.value,
       instrument_list: values.instruments.value === 'custom' ? savedInstrumentList.value : '',
       risk_limit: Number(values.risk_limit.value),

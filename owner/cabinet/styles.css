@@ -1482,3 +1482,5 @@ body:has(#owner-loading:not([hidden])) { overflow:hidden; }
 #owner-loading .entry-status p { margin:5px 0 0; font-size:12px; color:#adb4bc; }
 @keyframes entry-spin { to { transform:rotate(360deg); } }
 @media(prefers-reduced-motion:reduce) { .entry-status svg { animation:none; } }
+
+#broker-tariffs .broker-document-content > a { color: var(--muted, #99a2aa); font-size: 11px; }
