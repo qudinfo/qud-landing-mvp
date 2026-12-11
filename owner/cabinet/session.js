@@ -13,7 +13,8 @@
   let expiryTimer;
 
   const community = document.querySelector('.community-strip');
-  const registrationOffset = 25;
+  const participantForms = {one: 'участник', few: 'участника', many: 'участников', other: 'участников'};
+  const participantPlural = new Intl.PluralRules('ru');
   let communityRequest = 0;
   async function refreshCommunity(signedIn) {
     if (!community) return;
@@ -28,7 +29,7 @@
       const {ok, count} = await response.json();
       if (version !== communityRequest) return;
       if (ok !== true || !Number.isSafeInteger(count) || count < 0) throw new Error('INVALID_COUNT');
-      community.querySelector('strong').textContent = '· Счётчик регистраций: ' + (registrationOffset + count).toLocaleString('ru-RU') + ' (отсчёт с ' + registrationOffset + ')';
+      community.querySelector('strong').textContent = '· ' + count.toLocaleString('ru-RU') + ' ' + participantForms[participantPlural.select(count)];
       community.hidden = false;
     } catch {
       if (version === communityRequest) community.hidden = true;
