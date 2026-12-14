@@ -2,7 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QUD Capital Owner Access</title>
+<title>Trading Strategy Research for Investors</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../favicon.svg" data-dark="../../favicon-dark.svg" />
+<script>
+  (() => {
+    const icon = document.querySelector('link[rel="icon"][data-dark]');
+    const light = icon.href;
+    const dark = new URL(icon.dataset.dark, document.baseURI).href;
+    const theme = window.matchMedia("(prefers-color-scheme: dark)");
+    function syncIcon() {
+      const next = theme.matches ? dark : light;
+      if (icon.href !== next) icon.href = next;
+    }
+    syncIcon();
+    theme.addEventListener("change", syncIcon);
+  })();
+</script>
 <style>
 :root{--bg:#090b0d;--panel:#101317;--border:#22272d;--text:#f3f4f6;--muted:#9aa1aa;--accent:#d8a24b}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}.container{max-width:1100px;margin:auto;padding:40px 24px}.section{padding:45px 0;border-bottom:1px solid var(--border)}.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:26px;margin-top:20px}h1{font-size:52px;line-height:1.05;margin:0}h2{font-size:28px}p{line-height:1.6}.small{color:var(--muted);font-size:14px}.header{display:flex;justify-content:space-between;padding:22px 0 45px;border-bottom:1px solid var(--border)}.header a{color:var(--muted);text-decoration:none}.why{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}.metric{padding:20px 0;border-bottom:1px solid var(--border)}.metric:last-child{border-bottom:none}.calculator{display:grid;gap:22px}.access-layout{

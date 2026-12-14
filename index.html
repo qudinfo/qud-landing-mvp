@@ -5,7 +5,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>QUD Trade Decision Audit</title>
+  <title>QUD Capital &amp; Strategies</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg" data-dark="./favicon-dark.svg" />
+  <script>
+    (() => {
+      const icon = document.querySelector('link[rel="icon"][data-dark]');
+      const light = icon.href;
+      const dark = new URL(icon.dataset.dark, document.baseURI).href;
+      const theme = window.matchMedia("(prefers-color-scheme: dark)");
+      function syncIcon() {
+        const next = theme.matches ? dark : light;
+        if (icon.href !== next) icon.href = next;
+      }
+      syncIcon();
+      theme.addEventListener("change", syncIcon);
+    })();
+  </script>
   <meta name="description" content="QUD Trade Decision Audit — an audit of trading decisions and risk behaviour in the Forex market" />
 
   <link rel="stylesheet" href="style.css" />
