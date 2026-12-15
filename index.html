@@ -146,12 +146,6 @@
                   <span><span class="hero-tagline-accent">professional</span> <span class="hero-tagline-accent">trading</span> <span class="hero-tagline-accent">expertise</span>.</span>
                 </span>
               </span>
-              <span class="hero-tagline-slide" aria-hidden="true">
-                <span class="hero-tagline-copy">
-                  <span>A shared environment</span>
-                  <span>for <span class="hero-tagline-accent">investors</span> and <span class="hero-tagline-accent">independent</span> <span class="hero-tagline-accent">traders</span>.</span>
-                </span>
-              </span>
             </div>
           </div>
           <div class="hero-paths" aria-label="Explore QUD by audience">
@@ -357,7 +351,7 @@
             <label class="qud-contact-field"><span>Email</span><input type="email" name="email" placeholder="name@example.com" autocomplete="email" required></label>
             <label class="qud-contact-field"><span>Your message · optional</span><textarea name="message" placeholder="How can we help?"></textarea></label>
             <details class="qud-referral"><summary>Add referral code</summary><label class="qud-contact-field"><span>Referral code</span><input type="text" name="referral_code" placeholder="QRF-XXXX" maxlength="20" autocomplete="off" spellcheck="false"></label></details>
-            <label class="contacts-consent"><input type="checkbox" name="consent" required><span>I consent to data processing under<br>the <a href="#legal-modal" data-legal-modal="privacy">Privacy Policy</a> and <a href="#legal-modal" data-legal-modal="data_processing">data processing terms</a>.</span></label>
+            <label class="contacts-consent"><input type="checkbox" name="consent" required><span>I consent to data processing under<br>the <a href="/privacy-policy/" data-legal-modal="privacy">Privacy Policy</a> and <a href="/privacy-policy/#data-processing" data-legal-modal="data_processing">data processing terms</a>.</span></label>
             <button type="submit" class="button button-primary contacts-submit">SEND INQUIRY</button>
           </form>
         </div>
@@ -381,15 +375,15 @@
 
       <nav class="footer-column" aria-label="Legal information">
         <strong>Information</strong>
-        <a href="#legal-modal" data-legal-modal="privacy">Privacy Policy</a>
-        <a href="#legal-modal" data-legal-modal="risk">Risk Disclosure</a>
-        <a href="#legal-modal" data-legal-modal="disclaimer">Disclaimer</a>
+        <a href="/privacy-policy/" data-legal-modal="privacy">Privacy Policy</a>
+        <a href="/risk-disclosure/" data-legal-modal="risk">Risk Disclosure</a>
+        <a href="/disclaimer/" data-legal-modal="disclaimer">Disclaimer</a>
       </nav>
 
       <div class="footer-column">
         <strong>Contacts</strong>
         <a href="mailto:infoqud@gmail.com">infoqud@gmail.com</a>
-        <a href="#legal-modal" data-legal-modal="partner">Partnership</a>
+        <a href="/partnership/" data-legal-modal="partner">Partnership</a>
       </div>
     </div>
 
@@ -406,9 +400,7 @@
 
       <span class="section-label">QUD Legal</span>
       <h2 id="legal-modal-title">Legal information</h2>
-      <div id="legal-modal-text" class="legal-modal-text">
-        This section is being prepared. The full version will be added after final approval of QUD policies.
-      </div>
+      <div id="legal-modal-text" class="legal-modal-text"></div>
     </div>
   </div>
 
@@ -419,7 +411,7 @@
   <script src="journey-profile.js" defer></script>
   <script src="journey-strategies.js?v=3" defer></script>
   <script src="trade-analytics.js?v=9" defer></script>
-  <script src="hero-tagline.js"></script>
+  <script src="hero-tagline-en.js?v=1"></script>
 
   <script>
     (() => {

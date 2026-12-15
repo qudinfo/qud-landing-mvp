@@ -289,6 +289,7 @@ border-bottom:1px solid var(--border);
 }
 
 .faq-question{
+list-style:none;
 width:100%;
 display:grid;
 grid-template-columns:42px 1fr 24px;
@@ -303,6 +304,8 @@ font-weight:600;
 text-align:left;
 cursor:pointer;
 }
+
+.faq-question::-webkit-details-marker{display:none}
 
 .faq-question:hover{
 background:#0d1013;
@@ -321,17 +324,16 @@ font-weight:400;
 text-align:right;
 }
 
+.faq-toggle::before{content:"+"}
+.faq-item[open] .faq-toggle::before{content:"−"}
+
 .faq-answer{
-display:none;
 padding:0 36px 18px 54px;
 color:var(--muted);
 font-size:14px;
 line-height:1.6;
 }
 
-.faq-item.open .faq-answer{
-display:block;
-}
   
 .calculator label,
 .calculator .range-value,
@@ -586,6 +588,22 @@ body{background:var(--bg);color:var(--text)}
         "audienceType": "Investors"
       },
       "description": "QUD Research Access lets investors compare returns and drawdowns across independent traders’ strategies and test a strategy in a virtual account. If an investor links a brokerage account, QUD replicates only trades that fall within the agreed risk limits.",
+      "offers": {
+        "@type": "Offer",
+        "name": "QUD Research Access",
+        "description": "$10 for 14 days of research access.",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 10,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 14,
+            "unitCode": "DAY",
+            "unitText": "days"
+          }
+        }
+      },
       "provider": {
         "@id": "https://fx-qud.com/#organization",
         "@type": "Organization",
@@ -656,7 +674,7 @@ body{background:var(--bg);color:var(--text)}
 <h2>QUD research access</h2>
 
 <p>
-<b class="access-price"><span class="price-amount">$10</span><span class="price-period">14 days</span></b>
+<b class="access-price"><span class="price-amount">$10</span> <span class="price-period">for 14 days</span></b>
 </p>
 
 <p class="small">
@@ -713,93 +731,93 @@ Key questions about access, observation and working with QUD.
 
 <div class="faq-list">
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">01</span>
 <span>What is QUD, and how does this model differ from trading signals?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 QUD is not a trading signals service. Users do not receive instructions on when to buy or sell. Before execution, each trading decision passes a multi-layer check of dozens of risk parameters; the system then determines whether it may be executed on a live brokerage account.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">02</span>
 <span>How is QUD data collected and verified?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 QUD collects data automatically from the trading process. AI is an additional tool for research and identifying patterns. Information is processed using a consistent methodology, with defined calculation formulas, verification standards and rules for comparison with the observation history.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">03</span>
 <span>Where are my actual funds held after connecting?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 Funds remain in the capital owner’s personal account with their chosen broker. Neither QUD nor the trader receives withdrawal or transfer rights; control remains with the account owner.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">04</span>
 <span>Who executes trades after a strategy is connected?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 The capital owner selects a strategy and agrees risk parameters with QUD. The trader continues to trade on a separate account, while QUD infrastructure replicates decisions on the capital owner’s account only within the agreed parameters.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">05</span>
 <span>Does QUD guarantee profits?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 No. QUD does not guarantee profits. Historical data and virtual scenarios reflect past strategy behaviour and do not forecast future results. Capital owners assess risks independently and agree risk limits with QUD before connecting.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">06</span>
 <span>What happens if a strategy performs poorly?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 Drawdowns are a normal part of trading strategies and vary in depth and duration. The capital owner assesses them independently and may disconnect and choose another strategy if needed.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">07</span>
 <span>Can I observe strategies without using real capital first?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 Yes. In the owner cabinet, you can review QUD audits, strategy history and risks, and observe a virtual connection without real funds. You then independently decide whether to connect a brokerage account.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">08</span>
 <span>How can I disconnect from a strategy and stop trading?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 The capital owner retains access to their brokerage account and can request disconnection. To stop trading immediately, the owner notifies QUD in writing, after which QUD technically stops executing the strategy on the account.
 </div>
-</div>
+</details>
 
 </div>
 
@@ -1019,25 +1037,15 @@ leadSubmitButton.disabled = false;
 }
 });
 
-document.querySelectorAll('.faq-question').forEach(button => {
-
-button.addEventListener('click', () => {
-
-const item = button.closest('.faq-item');
-const isOpen = item.classList.contains('open');
-
-document.querySelectorAll('.faq-item').forEach(other => {
-other.classList.remove('open');
-other.querySelector('.faq-toggle').textContent = '+';
-});
-
-if(!isOpen){
-item.classList.add('open');
-item.querySelector('.faq-toggle').textContent = '−';
+// Older browsers support details without exclusive name groups.
+if(!('name' in document.createElement('details'))){
+  const faq = document.querySelector('.faq-list');
+  faq.addEventListener('toggle',event=>{
+    if(!event.target.open) return;
+    faq.querySelectorAll('details[open]').forEach(item=>{
+      if(item!==event.target) item.open=false;
+    });
+  },true);
 }
-
-});
-
-});  
 </script>
 </div></body></html>

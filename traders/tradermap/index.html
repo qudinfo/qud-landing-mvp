@@ -220,7 +220,13 @@ margin-top:24px;
 }
 
 .trial-form .trial-consent{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.4;color:#aab5c0}.trial-form .trial-consent input{width:15px;height:15px;flex:none;margin:0;accent-color:#aab5c0}
-.trial-form label{
+.trial-form .trial-consent a{
+color:inherit;
+text-underline-offset:.2em;
+}
+
+.trial-form > label,
+.trial-form > :where(.trial-consent){
 display:block;
 margin-bottom:8px;
 color:var(--muted);
@@ -323,6 +329,7 @@ border-bottom:1px solid var(--border);
 }
 
 .faq-question{
+list-style:none;
 width:100%;
 display:grid;
 grid-template-columns:42px 1fr 24px;
@@ -337,6 +344,8 @@ font-weight:600;
 text-align:left;
 cursor:pointer;
 }
+
+.faq-question::-webkit-details-marker{display:none}
 
 .faq-question:hover{
 background:#0d1013;
@@ -355,17 +364,16 @@ font-weight:400;
 text-align:right;
 }
 
+.faq-toggle::before{content:"+"}
+.faq-item[open] .faq-toggle::before{content:"−"}
+
 .faq-answer{
-display:none;
 padding:0 36px 18px 54px;
 color:var(--muted);
 font-size:14px;
 line-height:1.6;
 }
 
-.faq-item.open .faq-answer{
-display:block;
-}
   
 .calculator label,
 .calculator .range-value,
@@ -429,6 +437,10 @@ flex:none;
 
 .testimonials-marquee{
 width:100%;
+overflow-x:auto;
+}
+
+.testimonials-marquee.is-looping{
 overflow:hidden;
 -webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
 mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
@@ -442,10 +454,13 @@ gap:36px;
 margin:0;
 padding:0 18px;
 list-style:none;
+}
+
+.testimonials-marquee.is-looping .testimonials-rail{
 animation:testimonials-scroll 58s linear infinite;
 }
 
-.testimonials-rail:hover{
+.testimonials-marquee.is-looping .testimonials-rail:hover{
 animation-play-state:paused;
 }
 
@@ -458,13 +473,7 @@ line-height:1.55;
 
 @keyframes testimonials-scroll{
 from{transform:translateX(0)}
-to{transform:translateX(calc(-50% - 18px))}
-}
-
-@media (prefers-reduced-motion:reduce){
-.testimonials-rail{
-animation:none;
-}
+to{transform:translateX(-50%)}
 }
 
 .status-section{
@@ -1036,9 +1045,6 @@ padding:28px 0 24px;
 }
 
 .testimonials-marquee{
-overflow-x:auto;
--webkit-mask-image:none;
-mask-image:none;
 scrollbar-width:none;
 }
 
@@ -1049,16 +1055,11 @@ display:none;
 .testimonials-rail{
 gap:24px;
 padding:0;
-animation:none;
 }
 
 .testimonials-rail li{
 width:270px;
 font-size:12px;
-}
-
-.testimonial-duplicate{
-display:none;
 }
 
 .history-columns{
@@ -1132,6 +1133,14 @@ body{background:var(--bg);color:var(--text)}
 @media(max-width:650px){.header{margin-top:36px;padding:8px 14px}.header b a{width:90px;height:44px}h1{font-size:clamp(30px,8vw,44px)}}
 
 </style>
+<noscript>
+<style>
+.path-copy{max-height:none;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.path-toggle{display:none}
+.testimonials-rail{width:auto;flex-wrap:wrap;padding:0;gap:24px}
+.testimonials-rail li{flex:1 1 270px;max-width:100%}
+</style>
+</noscript>
 <link rel="stylesheet" href="./risk-assessment.css?v=5">
 <link rel="stylesheet" href="./risk-theme.css?v=4">
 <script type="application/ld+json">
@@ -1228,14 +1237,40 @@ body{background:var(--bg);color:var(--text)}
 <li>"Basic presents a trader’s strengths and weaknesses in a clear summary."</li>
 <li>"Basic is a mirror for the trader."</li>
 <li>"QUD is somewhat like Darwinex, but better."</li>
-<li class="testimonial-duplicate" aria-hidden="true">"QUD has come very close to the essence of trading. It is impressive!"</li>
-<li class="testimonial-duplicate" aria-hidden="true">"The reports help me see my progress over time."</li>
-<li class="testimonial-duplicate" aria-hidden="true">"The report covers not only win rate but risk management too, which is essential to me."</li>
-<li class="testimonial-duplicate" aria-hidden="true">"Basic presents a trader’s strengths and weaknesses in a clear summary."</li>
-<li class="testimonial-duplicate" aria-hidden="true">"Basic is a mirror for the trader."</li>
-<li class="testimonial-duplicate" aria-hidden="true">"QUD is somewhat like Darwinex, but better."</li>
 </ul>
 </div>
+<script>
+(() => {
+  const marquee = document.querySelector('.testimonials-marquee');
+  const rail = marquee.querySelector('.testimonials-rail');
+  const originals = Array.from(rail.children);
+  const staticMode = matchMedia('(max-width:760px), (prefers-reduced-motion:reduce)');
+
+  function updateTestimonials(){
+    if(staticMode.matches){
+      marquee.classList.remove('is-looping');
+      rail.querySelectorAll('.testimonial-duplicate').forEach(item=>item.remove());
+      return;
+    }
+    if(marquee.classList.contains('is-looping')) return;
+    marquee.scrollLeft = 0;
+    for(const item of originals){
+      const clone = item.cloneNode(false);
+      clone.classList.add('testimonial-duplicate');
+      clone.setAttribute('aria-hidden','true');
+      const text = document.createElement('span');
+      text.setAttribute('data-nosnippet','');
+      text.textContent = item.textContent;
+      clone.appendChild(text);
+      rail.appendChild(clone);
+    }
+    marquee.classList.add('is-looping');
+  }
+
+  updateTestimonials();
+  staticMode.addEventListener('change',updateTestimonials);
+})();
+</script>
 </section>
 <section class="section status-section" aria-labelledby="status-title">
 <h2 id="status-title">Status opens opportunities</h2>
@@ -1333,7 +1368,10 @@ Start TDA Trial
 <p class="trial-email-error" id="trialEmailError" aria-live="polite"></p>
 <label class="trial-referral-label" for="trialReferral">Referral code — if applicable</label>
 <input id="trialReferral" name="referral_code" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="QRF-XXXX">
-<label class="trial-consent"><input type="checkbox" name="consent" required> <span>I consent to data processing under the Privacy Policy.</span></label>
+<div class="trial-consent">
+<input type="checkbox" id="trialConsent" name="consent" aria-labelledby="trialConsentText" required>
+<span id="trialConsentText"><label for="trialConsent">I consent to data processing under the</label> <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+</div>
 <button class="trial-submit" type="submit">Continue</button>
 <p class="trial-form-status" id="trialFormStatus" aria-live="polite"></p>
 </form>
@@ -1357,93 +1395,93 @@ Key questions about access, observation and working with QUD.
 
 <div class="faq-list">
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">01</span>
 <span>How is QUD different from a prop firm?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 QUD does not sell challenge attempts or rely on repeated test fees. The trader continues trading in their own style while QUD builds a verified strategy history, tracks risk discipline and provides infrastructure through which that history can gain economic value.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">02</span>
 <span>What does QUD analyse in my trading?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 QUD records actual trading events, including trade risk, stop-loss use, risk changes, behaviour during drawdown and other process parameters. These data form an analytical report highlighting recurring behaviour over time.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">03</span>
 <span>How does QUD use AI in its analysis?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 AI does not assess trades in place of the system. It works with collected and calculated trading data to produce a clear explanation, identifying recurring deviations, changes over a period and areas that may need attention.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">04</span>
 <span>How is strategy status determined?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 Status is not based on returns alone. QUD uses its own risk management methodology, considering consistency and stability over time. A good short-term result alone does not imply high status.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">05</span>
 <span>How does a strategy begin generating payments for a trader?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 Each strategy <strong>must have genuine demand from capital owners</strong>. With active connections, traders may receive subscription-based payments, while strategies with the required verified history may access Private Capital.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">06</span>
 <span>What is Private Capital, and when does it become available?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 Private Capital is a separate arrangement for strategies that have completed the required history stage and achieved verified QUD status. It involves larger connected capital and payment to the trader of an agreed share of positive results. Specific terms are governed by QUD’s current regulations.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">07</span>
 <span>Does QUD intervene in my trading?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 No. Traders make their own decisions and retain their style. QUD observes the trading process, records data and produces analytics. An additional risk control framework applies when working with connected capital.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">08</span>
 <span>Do QUD status and connected capital guarantee income?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
 No. Verified history, status, subscriptions and Private Capital access do not guarantee future trading results or payments. Income depends on subsequent strategy performance, capital owner demand and QUD’s current terms.
 </div>
-</div>
+</details>
 
 </div>
 
@@ -1657,26 +1695,17 @@ button.setAttribute('aria-label', `${isOpen ? 'Collapse' : 'Expand'} card “${t
 });
 
 });
-document.querySelectorAll('.faq-question').forEach(button => {
 
-button.addEventListener('click', () => {
-
-const item = button.closest('.faq-item');
-const isOpen = item.classList.contains('open');
-
-document.querySelectorAll('.faq-item').forEach(other => {
-other.classList.remove('open');
-other.querySelector('.faq-toggle').textContent = '+';
-});
-
-if(!isOpen){
-item.classList.add('open');
-item.querySelector('.faq-toggle').textContent = '−';
+// Older browsers support details without exclusive name groups.
+if(!('name' in document.createElement('details'))){
+  const faq = document.querySelector('.faq-list');
+  faq.addEventListener('toggle',event=>{
+    if(!event.target.open) return;
+    faq.querySelectorAll('details[open]').forEach(item=>{
+      if(item!==event.target) item.open=false;
+    });
+  },true);
 }
-
-});
-
-});  
 </script>
 </div><script src="./risk-assessment.js?v=5"></script>
 </body></html>
