@@ -1132,7 +1132,30 @@ body{background:var(--bg);color:var(--text)}
 @media(prefers-reduced-motion:reduce){.header,.trader-actions-section .access-button.primary{transition:none}}
 @media(max-width:650px){.header{margin-top:36px;padding:8px 14px}.header b a{width:90px;height:44px}h1{font-size:clamp(30px,8vw,44px)}}
 
+/* Keep the heading height stable while the homepage tagline script loads. */
+.trader-headline{
+  overflow:hidden;
+  line-height:1.1;
+  font-size:clamp(26px,(100vw - 48px) / 21,50px);
+}
+.trader-headline [data-hero-tagline-track]{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+}
+.trader-headline-frame{
+  display:flex;
+  align-items:center;
+  text-wrap:balance;
+}
+.trader-headline-frame:first-child{grid-area:1/1}
+.trader-headline-frame:nth-child(2):last-child{grid-area:1/1;visibility:hidden}
+@media(max-width:600px){
+  .trader-headline{font-size:clamp(21px,7vw,26px)}
+  .trader-headline-frame br{display:none}
+}
 </style>
+<script src="../../hero-tagline-en.js?v=1" defer></script>
 <noscript>
 <style>
 .path-copy{max-height:none;overflow:visible;-webkit-mask-image:none;mask-image:none}
@@ -1201,7 +1224,18 @@ body{background:var(--bg);color:var(--text)}
 </head>
 <body><div class="container">
 <div class="header"><div class="header-brand"><a class="header-home-back" href="/" aria-label="Back to the English home page">←</a><b><a href="/" aria-label="QUD home">QUD</a></b></div><span class="small">TRADER MAP</span></div>
-<div class="section"><h1>Maintain your independence while building a trading history that works for you.</h1></div>
+<div class="section">
+  <h1 class="trader-headline" data-hero-tagline>
+    <span data-hero-tagline-track>
+      <span class="trader-headline-frame">
+        <span>Show investors your trading expertise<br> with a verified track record.</span>
+      </span>
+      <span class="trader-headline-frame">
+        <span>Monetize your strategies and algorithms<br> while retaining ownership and control.</span>
+      </span>
+    </span>
+  </h1>
+</div>
 <div class="section">
 <ol class="trader-path" aria-label="The trader journey at QUD">
 <li><article class="path-card"><h2>START</h2><div id="path-start" class="path-copy"><p class="small">Continue trading in your own style. QUD observes the process and creates an initial verified snapshot.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-start" aria-label="Expand Start card"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
