@@ -2,11 +2,42 @@
 <html id="top" lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QUD Trader Map</title>
+<title>Анализ результатов и рисков для трейдеров</title>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="QUD Capital &amp; Strategies" />
+<meta property="og:url" content="https://fx-qud.com/ru/traders/tradermap/" />
+<meta property="og:title" content="Trader Map · QUD" />
+<meta property="og:description" content="Сохраняйте контроль над своими стратегиями и алгоритмами. Узнайте, как монетизировать их через подписки инвесторов." />
+<meta property="og:image" content="https://fx-qud.com/assets/social/ru/trader-map.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="QUD Trader Map — Подтвердите историю торговли. Свечной график на графитовом фоне." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Trader Map · QUD" />
+<meta name="twitter:description" content="Сохраняйте контроль над своими стратегиями и алгоритмами. Узнайте, как монетизировать их через подписки инвесторов." />
+<meta name="twitter:image" content="https://fx-qud.com/assets/social/ru/trader-map-x.jpg" />
+<meta name="twitter:image:alt" content="QUD Trader Map — Подтвердите историю торговли. Свечной график на графитовом фоне." />
+<meta name="description" content="Сохраняйте авторство и контроль над торговыми стратегиями и алгоритмами. Подтверждённая история сделок поможет показать инвесторам вашу квалификацию и монетизировать стратегии." />
 <link rel="canonical" href="https://fx-qud.com/ru/traders/tradermap/" />
 <link rel="alternate" hreflang="en" href="https://fx-qud.com/traders/tradermap/" />
 <link rel="alternate" hreflang="ru" href="https://fx-qud.com/ru/traders/tradermap/" />
 <link rel="alternate" hreflang="x-default" href="https://fx-qud.com/traders/tradermap/" />
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" data-dark="/favicon-dark.svg" />
+<script>
+  (() => {
+    const icon = document.querySelector('link[rel="icon"][data-dark]');
+    const light = icon.href;
+    const dark = new URL(icon.dataset.dark, document.baseURI).href;
+    const theme = window.matchMedia("(prefers-color-scheme: dark)");
+    function syncIcon() {
+      const next = theme.matches ? dark : light;
+      if (icon.href !== next) icon.href = next;
+    }
+    syncIcon();
+    theme.addEventListener("change", syncIcon);
+  })();
+</script>
 <style>
 :root{--bg:#090b0d;--panel:#101317;--border:#22272d;--text:#f3f4f6;--muted:#9aa1aa;--accent:#d8a24b}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}.container{max-width:1100px;margin:auto;padding:40px 24px}.section{padding:45px 0;border-bottom:1px solid var(--border)}.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:26px;margin-top:20px}h1{font-size:52px;line-height:1.05;margin:0}h2{font-size:28px}p{line-height:1.6}.small{color:var(--muted);font-size:14px}.header{display:flex;justify-content:space-between;padding:22px 0 45px;border-bottom:1px solid var(--border)}.header a{color:var(--muted);text-decoration:none}.trader-path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:16px;margin:0;padding:0;list-style:none}.path-card{padding:24px;background:var(--panel);border:1px solid var(--border);border-radius:14px}.path-card h2{margin:0;font-size:17px;letter-spacing:.04em}.path-card p{margin:14px 0 0}.path-copy{max-height:4.8em;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 48%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 48%,transparent 100%);transition:max-height .4s ease}.path-card.open .path-copy{max-height:18em;-webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000)}.path-toggle{display:grid;place-items:center;width:36px;height:32px;margin:12px 0 -8px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;transition:background .2s,border-color .2s}.path-toggle:hover{background:#15191e;border-color:var(--border)}.path-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.path-arrow{width:10px;height:10px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s ease}.path-card.open .path-arrow{transform:translateY(2px) rotate(225deg)}.history-section{padding-top:76px;padding-bottom:76px}.history-section>h2{margin:0 0 44px}.history-columns{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:48px;align-items:stretch}.history-column h3{margin:0;font-size:20px;letter-spacing:.03em}.history-description{margin:20px 0 0}.history-divider{width:1px;background:var(--border)}.history-price{display:inline-block;margin-top:18px;padding:12px 18px;border:1px solid #353c44;border-radius:12px;color:var(--text);font-size:18px;font-weight:700;line-height:1.2}.history-note{width:100%;margin:48px 0 0;padding-top:28px;border-top:1px solid var(--border);font-size:16px;line-height:1.65}.calculator{display:grid;grid-template-columns:1fr 1fr;gap:24px}.access-layout{
@@ -189,7 +220,13 @@ margin-top:24px;
 }
 
 .trial-form .trial-consent{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.4;color:#aab5c0}.trial-form .trial-consent input{width:15px;height:15px;flex:none;margin:0;accent-color:#aab5c0}
-.trial-form label{
+.trial-form .trial-consent a{
+color:inherit;
+text-underline-offset:.2em;
+}
+
+.trial-form > label,
+.trial-form > :where(.trial-consent){
 display:block;
 margin-bottom:8px;
 color:var(--muted);
@@ -292,6 +329,7 @@ border-bottom:1px solid var(--border);
 }
 
 .faq-question{
+list-style:none;
 width:100%;
 display:grid;
 grid-template-columns:42px 1fr 24px;
@@ -306,6 +344,8 @@ font-weight:600;
 text-align:left;
 cursor:pointer;
 }
+
+.faq-question::-webkit-details-marker{display:none}
 
 .faq-question:hover{
 background:#0d1013;
@@ -324,17 +364,16 @@ font-weight:400;
 text-align:right;
 }
 
+.faq-toggle::before{content:"+"}
+.faq-item[open] .faq-toggle::before{content:"−"}
+
 .faq-answer{
-display:none;
 padding:0 36px 18px 54px;
 color:var(--muted);
 font-size:14px;
 line-height:1.6;
 }
 
-.faq-item.open .faq-answer{
-display:block;
-}
   
 .calculator label,
 .calculator .range-value,
@@ -398,6 +437,10 @@ flex:none;
 
 .testimonials-marquee{
 width:100%;
+overflow-x:auto;
+}
+
+.testimonials-marquee.is-looping{
 overflow:hidden;
 -webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
 mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);
@@ -411,10 +454,13 @@ gap:36px;
 margin:0;
 padding:0 18px;
 list-style:none;
+}
+
+.testimonials-marquee.is-looping .testimonials-rail{
 animation:testimonials-scroll 58s linear infinite;
 }
 
-.testimonials-rail:hover{
+.testimonials-marquee.is-looping .testimonials-rail:hover{
 animation-play-state:paused;
 }
 
@@ -427,13 +473,7 @@ line-height:1.55;
 
 @keyframes testimonials-scroll{
 from{transform:translateX(0)}
-to{transform:translateX(calc(-50% - 18px))}
-}
-
-@media (prefers-reduced-motion:reduce){
-.testimonials-rail{
-animation:none;
-}
+to{transform:translateX(-50%)}
 }
 
 .status-section{
@@ -1005,9 +1045,6 @@ padding:28px 0 24px;
 }
 
 .testimonials-marquee{
-overflow-x:auto;
--webkit-mask-image:none;
-mask-image:none;
 scrollbar-width:none;
 }
 
@@ -1018,16 +1055,11 @@ display:none;
 .testimonials-rail{
 gap:24px;
 padding:0;
-animation:none;
 }
 
 .testimonials-rail li{
 width:270px;
 font-size:12px;
-}
-
-.testimonial-duplicate{
-display:none;
 }
 
 .history-columns{
@@ -1081,28 +1113,144 @@ font-size:13px;
 
 }
 
-/* Shared visual treatment for the English preview */
+/* Shared visual treatment for Trader Map */
 :root{--bg:#080a0c;--panel:#0e1115;--border:#252c34;--text:#f0f1f3;--muted:#9aa1aa;--accent:#aeb8c2}
 body{background:var(--bg);color:var(--text)}
-.header{align-items:center;margin-top:20px;padding:12px 20px;border:1px solid #292f36;border-radius:14px;background:rgba(14,17,21,.92)}
+.header{align-items:center;padding:12px 20px;border:1px solid #292f36;border-radius:14px;background:rgba(14,17,21,.92)}
 .header b a{display:block;width:116px;height:54px;background:url(/qud-logo.svg) left center / contain no-repeat;font-size:0}
-.header-brand{display:flex;align-items:center}.header-home-back{position:absolute;left:0;top:-27px;display:inline-flex;align-items:center;justify-content:center;width:34px;height:25px;color:#9aa1aa;text-decoration:none;font-size:24px;line-height:1;transition:color .2s ease,transform .2s ease}.header{margin-top:36px;top:30px}.header-home-back:hover,.header-home-back:focus-visible{color:#f0f1f3;transform:translateX(-3px)}
+html{scroll-padding-top:172px}
+.page-navigation{
+  position:sticky;top:18px;z-index:50;
+  background:var(--bg);
+}
+.page-navigation::before,.page-navigation::after{
+  content:"";position:absolute;left:0;right:0;
+}
+.page-navigation::before{bottom:100%;height:18px;background:var(--bg)}
+.page-navigation::after{
+  top:100%;height:12px;pointer-events:none;
+  background:linear-gradient(var(--bg),transparent);
+}
+.header-brand{display:flex;align-items:center}
+.header-home-back{
+  display:flex;align-items:center;gap:8px;
+  width:fit-content;min-width:88px;min-height:48px;
+  margin-top:10px;padding:0 12px 0 6px;
+  border-radius:8px;
+  font-size:13px;font-weight:500;line-height:1;
+  text-decoration:none;color:var(--muted);
+  transition:color .2s ease;
+}
+.header-home-back span{font-size:24px;font-weight:400}
+.header-home-back:is(:hover,:focus-visible){color:var(--text)}
+.header-home-back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page-navigation + .section{padding-top:23px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .header-home-back span{transition:transform .2s ease}
+  .header-home-back:hover span{transform:translateX(-3px)}
+}
 .section{border-color:#1c2228}.card,.path-card{background:var(--panel);border-color:var(--border)}
 .path-card{transition:transform .25s ease,border-color .25s ease,background .25s ease}.path-card:hover{transform:scale(1.025);border-color:#59636d;background:#151a20}
 .access-button,.trial-submit{border-color:#49525d;background:#15191e;color:#dce1e7}
 .access-button:hover,.trial-submit:hover{background:#252b31;border-color:#8c98a3}
-.header{position:sticky;top:18px;z-index:50;background:rgba(16,19,23,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:#30363e;transition:transform .24s ease,border-color .24s ease}
+.header{background:rgba(16,19,23,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:#30363e;transition:transform .24s ease,border-color .24s ease}
 .trader-actions-section .access-button.primary{background:rgba(154,161,170,.04);border-color:#454c55;color:#b0b7c0;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
 .trader-actions-section .access-button.primary:hover{background:rgba(154,161,170,.1);border-color:#6f7782;color:#f3f4f6;opacity:1;transform:scale(1.025)}
 .history-price .price-amount{font-size:20px;line-height:1;color:var(--text)}
 .history-price .price-period{margin-left:8px;font-size:12px;font-weight:500;color:var(--muted)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.header:hover{transform:scale(1.01);border-color:#46505b}}
 @media(prefers-reduced-motion:reduce){.header,.trader-actions-section .access-button.primary{transition:none}}
-@media(max-width:650px){.header{margin-top:36px;padding:8px 14px}.header b a{width:90px;height:44px}h1{font-size:clamp(30px,8vw,44px)}}
+@media(max-width:650px){.header{padding:8px 14px}.header b a{width:90px;height:44px}h1{font-size:clamp(30px,8vw,44px)}}
 
+/* Keep the heading height stable while the homepage tagline script loads. */
+.trader-headline{
+  overflow:hidden;
+  line-height:1.1;
+  font-size:clamp(26px,(100vw - 48px) / 21,50px);
+}
+.trader-headline [data-hero-tagline-track]{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+}
+.trader-headline-frame{
+  display:flex;
+  align-items:center;
+  text-wrap:balance;
+}
+.trader-headline-frame:first-child{grid-area:1/1}
+.trader-headline-frame:nth-child(2):last-child{grid-area:1/1;visibility:hidden}
+@media(max-width:600px){
+  .trader-headline{font-size:clamp(21px,7vw,26px)}
+  .trader-headline-frame br{display:none}
+}
 </style>
+<script src="/hero-tagline-en.js?v=1" defer></script>
+<noscript>
+<style>
+.path-copy{max-height:none;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.path-toggle{display:none}
+.testimonials-rail{width:auto;flex-wrap:wrap;padding:0;gap:24px}
+.testimonials-rail li{flex:1 1 270px;max-width:100%}
+</style>
+</noscript>
 <link rel="stylesheet" href="./risk-assessment.css?v=5">
-<link rel="stylesheet" href="./risk-theme.css?v=4">
+<link rel="stylesheet" href="./risk-theme.css?v=6">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://fx-qud.com/ru/traders/tradermap/#webpage",
+      "url": "https://fx-qud.com/ru/traders/tradermap/",
+      "name": "Анализ результатов и рисков для трейдеров",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://fx-qud.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://fx-qud.com/ru/traders/tradermap/#service"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://fx-qud.com/ru/traders/tradermap/#service",
+      "url": "https://fx-qud.com/ru/traders/tradermap/",
+      "name": "Trader Map",
+      "serviceType": "Анализ торговых результатов и рисков",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Независимые трейдеры и разработчики торговых алгоритмов"
+      },
+      "description": "Trader Map от QUD помогает независимым трейдерам и разработчикам торговых алгоритмов формировать подтверждённую историю торговли, анализировать риски и демонстрировать инвесторам свою квалификацию. Авторы сохраняют контроль над стратегиями и могут монетизировать их за счёт активных подписок инвесторов.",
+      "offers": {
+        "@type": "Offer",
+        "name": "TDA Basic",
+        "description": "$45 за 2 месяца наблюдения за стратегией.",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 45,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 2,
+            "unitCode": "MON",
+            "unitText": "месяца"
+          }
+        }
+      },
+      "provider": {
+        "@id": "https://fx-qud.com/#organization",
+        "@type": "Organization",
+        "name": "QUD Capital & Strategies",
+        "alternateName": "QUD",
+        "url": "https://fx-qud.com/"
+      }
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="/back-to-top.css?v=2">
 <style>
 @media (max-width: 760px) {
@@ -1112,34 +1260,48 @@ body{background:var(--bg);color:var(--text)}
 </style>
 </head>
 <body><div class="container qud-product-page">
-<div class="header"><div class="header-brand"><a class="header-home-back" href="/ru/" aria-label="Вернуться на главную">←</a><b><a href="/ru/" aria-label="На главную QUD">QUD</a></b></div><span class="small">TRADER MAP</span></div>
-<div class="section"><h1>Сохраняйте независимость, создавая торговую историю, которая работает на вас.</h1></div>
+<div class="page-navigation">
+  <div class="header"><div class="header-brand"><b><a href="/ru/" aria-label="На главную QUD">QUD</a></b></div><span class="small">TRADER MAP</span></div>
+  <a class="header-home-back" href="/ru/" aria-label="Вернуться на главную"><span aria-hidden="true">←</span>назад</a>
+</div>
 <div class="section">
-<ol class="trader-path" aria-label="The trader journey at QUD">
-<li><article class="path-card"><h2>СТАРТ</h2><div id="path-start" class="path-copy"><p class="small">Продолжайте торговать в своём стиле. QUD наблюдает за процессом и формирует первый подтверждённый срез.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-start" aria-label="Expand Start card"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
-<li><article class="path-card"><h2>ИСТОРИЯ</h2><div id="path-history" class="path-copy"><p class="small">С каждой новой неделей стратегия формирует торговую историю, которая начинает работать на вас.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-history" aria-label="Expand History card"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
-<li><article class="path-card"><h2>СТАТУС</h2><div id="path-status" class="path-copy"><p class="small">Накопленная история формирует статус стратегии и открывает возможность быть представленной владельцам капитала.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-status" aria-label="Expand Status card"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
-<li><article class="path-card"><h2>ДОХОД</h2><div id="path-income" class="path-copy"><p class="small">Когда владельцы капитала подключаются к стратегии, трейдер получает регулярные выплаты из их подписок.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-income" aria-label="Expand Income card"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
+  <h1 class="trader-headline" data-hero-tagline>
+    <span data-hero-tagline-track>
+      <span class="trader-headline-frame">
+        <span>Подтверждённая история сделок<br> покажет инвесторам ваш уровень.</span>
+      </span>
+      <span class="trader-headline-frame">
+        <span>Монетизируйте стратегии и алгоритмы,<br> сохраняя авторство и контроль.</span>
+      </span>
+    </span>
+  </h1>
+</div>
+<div class="section">
+<ol class="trader-path" aria-label="Путь трейдера в QUD">
+<li><article class="path-card"><h2>СТАРТ</h2><div id="path-start" class="path-copy"><p class="small">Вы сохраняете авторство и контроль над своими стратегиями и алгоритмами. QUD анализирует ваши торговые решения на основе реальных сделок.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-start" aria-label="Развернуть карточку «Старт»"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
+<li><article class="path-card"><h2>ИСТОРИЯ</h2><div id="path-history" class="path-copy"><p class="small">Формируйте подтверждённую историю торговли. В еженедельных отчётах вы увидите, какие закономерности выявил AI в торговых данных и как риск на сделку связан с результатом.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-history" aria-label="Развернуть карточку «История»"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
+<li><article class="path-card"><h2>СТАТУС</h2><div id="path-status" class="path-copy"><p class="small">QUD изучает устойчивость результатов и дисциплину управления рисками. После включения стратегии в реестр инвесторы могут изучить её профиль.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-status" aria-label="Развернуть карточку «Статус»"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
+<li><article class="path-card"><h2>ДОХОД</h2><div id="path-income" class="path-copy"><p class="small">Ваша профессиональная квалификация может стать источником регулярного дохода, когда инвесторы выбирают ваши стратегии.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-income" aria-label="Развернуть карточку «Доход»"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
 </ol>
 </div>
 <section class="section history-section" aria-labelledby="history-title">
-<h2 id="history-title">Как формируется история</h2>
+<h2 id="history-title">Как формируется история торговли</h2>
 <div class="history-columns">
 <article class="history-column">
 <h3>TDA TRIAL</h3>
-<div class="history-price">Без оплаты</div>
-<p class="small history-description">Первая неделя наблюдения. По её итогам трейдер получает персональный аудит стабильности управления рисками в своей торговле.</p>
+<div class="history-price">Бесплатно</div>
+<p class="small history-description">Первая неделя наблюдения. По её итогам вы получите персональный отчёт о том, насколько последовательно вы управляете рисками в торговле.</p>
 </article>
 <div class="history-divider" aria-hidden="true"></div>
 <article class="history-column">
 <h3>TDA BASIC</h3>
-<div class="history-price"><span class="price-amount">$49</span><span class="price-period">месяц</span></div>
-<p class="small history-description">Трейдер еженедельно получает отчёт, видит динамику риска и дисциплины, а стратегия формирует подтверждённую историю внутри QUD.</p>
+<div class="history-price"><span class="price-amount">$45</span> <span class="price-period">за 2 месяца наблюдения</span></div>
+<p class="small history-description">Еженедельные отчёты помогают отслеживать изменения риска и соблюдение торговых правил. За это время у стратегии формируется подтверждённая история в QUD.</p>
 </article>
 </div>
-<p class="history-note">Чем выше подтверждённый уровень стратегии, тем ниже стоимость TDA Basic. После подключения капитала и начала выплат TDA Basic предоставляется трейдеру без оплаты.</p>
+<p class="history-note">Чем выше подтверждённый уровень стратегии, тем ниже стоимость TDA Basic. После подключения капитала и начала выплат TDA Basic становится для трейдера бесплатным.</p>
 </section>
-<section class="trader-testimonials" aria-label="Trader testimonials">
+<section class="trader-testimonials" aria-label="Отзывы трейдеров">
 <div class="testimonials-head"><svg class="testimonials-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.25 5.5h8.5a3.25 3.25 0 0 1 3.25 3.25v4.5a3.25 3.25 0 0 1-3.25 3.25h-4.9l-3.6 2.7v-2.7a3.25 3.25 0 0 1-3.25-3.25v-4.5A3.25 3.25 0 0 1 7.25 5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.75 16.5v.75A3.25 3.25 0 0 1 12.5 20.5H8.6L5 23v-2.5a3.25 3.25 0 0 1-2-3V13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Отзывы трейдеров</span></div>
 <div class="testimonials-marquee">
 <ul class="testimonials-rail">
@@ -1149,45 +1311,71 @@ body{background:var(--bg);color:var(--text)}
 <li>"Basic показывает слабые и сильные места трейдера в понятном резюме."</li>
 <li>"Basic — это зеркало для трейдера."</li>
 <li>"У QUD примерно как у Darwinex, но круче."</li>
-<li class="testimonial-duplicate" aria-hidden="true">"QUD очень близко подошли к сути трейдинга. Это удивляет!"</li>
-<li class="testimonial-duplicate" aria-hidden="true">"Отчёты помогают увидеть динамику прогресса."</li>
-<li class="testimonial-duplicate" aria-hidden="true">"В отчёт не только win rate, а ещё управление риском — для меня это принципиально."</li>
-<li class="testimonial-duplicate" aria-hidden="true">"Basic показывает слабые и сильные места трейдера в понятном резюме."</li>
-<li class="testimonial-duplicate" aria-hidden="true">"Basic — это зеркало для трейдера."</li>
-<li class="testimonial-duplicate" aria-hidden="true">"У QUD примерно как у Darwinex, но круче."</li>
 </ul>
 </div>
+<script>
+(() => {
+  const marquee = document.querySelector('.testimonials-marquee');
+  const rail = marquee.querySelector('.testimonials-rail');
+  const originals = Array.from(rail.children);
+  const staticMode = matchMedia('(max-width:760px), (prefers-reduced-motion:reduce)');
+
+  function updateTestimonials(){
+    if(staticMode.matches){
+      marquee.classList.remove('is-looping');
+      rail.querySelectorAll('.testimonial-duplicate').forEach(item=>item.remove());
+      return;
+    }
+    if(marquee.classList.contains('is-looping')) return;
+    marquee.scrollLeft = 0;
+    for(const item of originals){
+      const clone = item.cloneNode(false);
+      clone.classList.add('testimonial-duplicate');
+      clone.setAttribute('aria-hidden','true');
+      const text = document.createElement('span');
+      text.setAttribute('data-nosnippet','');
+      text.textContent = item.textContent;
+      clone.appendChild(text);
+      rail.appendChild(clone);
+    }
+    marquee.classList.add('is-looping');
+  }
+
+  updateTestimonials();
+  staticMode.addEventListener('change',updateTestimonials);
+})();
+</script>
 </section>
 <section class="section status-section" aria-labelledby="status-title">
-<h2 id="status-title">Статус начинает открывать возможности</h2>
-<p class="small status-intro">По мере подтверждения статуса торговая история становится рабочим активом трейдера — расширяет доступ к аналитике, возможностям QUD и капиталу.</p>
+<h2 id="status-title">Какие возможности открывает статус</h2>
+<p class="small status-intro">По мере подтверждения статуса история торговли становится активом трейдера. Она расширяет доступ к аналитике, возможностям QUD и капиталу.</p>
 <dl class="status-list">
 <div class="status-row">
 <dt>АНАЛИТИКА</dt>
-<dd>Отчётность показывает, насколько устойчива стратегия на дистанции: как меняется риск, как проходят просадки, управление SL и последовательность торговых решений.</dd>
+<dd>По отчётам видно, насколько устойчива стратегия с течением времени. Они показывают, как меняется риск, как проходят просадки, как трейдер управляет стоп-лоссами и в какой последовательности принимает решения.</dd>
 </div>
 <div class="status-row">
 <dt>УСЛОВИЯ</dt>
-<dd>По мере роста статуса стоимость аналитической отчётности снижается. После подключения капитала и начала выплат она становится частью сопровождения стратегии внутри QUD и больше не оплачивается трейдером отдельно.</dd>
+<dd>Чем выше статус, тем ниже стоимость отчётов. После подключения капитала и начала выплат отчёты входят в сопровождение стратегии в QUD и отдельно не оплачиваются.</dd>
 </div>
 <div class="status-row">
 <dt>ВОЗМОЖНОСТИ</dt>
-<dd>Подтверждённый статус открывает доступ к возможностям, которые не предоставляются на стартовом этапе: расширенная и сравнительная аналитика, реферальная программа и другие формы участия внутри QUD.</dd>
+<dd>Подтверждённый статус открывает доступ к углублённой и сравнительной аналитике, реферальной программе и другим возможностям QUD, недоступным на старте.</dd>
 </div>
 <div class="status-row">
 <dt>РЕЕСТР</dt>
-<dd>Стратегия получает постоянный Strategy ID и включается в реестр подтверждённых стратегий QUD — пространство, через которое владельцы капитала получают доступ к стратегиям с накопленной и проверяемой историей.</dd>
+<dd>Стратегия получает постоянный идентификатор Strategy ID и попадает в реестр подтверждённых стратегий QUD. Владельцы капитала могут изучить её историю и проверить результаты.</dd>
 </div>
 <div class="status-row">
 <dt>ВЫПЛАТЫ</dt>
-<dd>По мере роста статуса стратегии растёт её ценность, а вместе с ней — стоимость подписки и регулярные выплаты трейдера.</dd>
+<dd>С повышением статуса стратегии стоимость подписки может вырасти. Если стратегию выбирает больше инвесторов, регулярные выплаты трейдеру также могут увеличиться.</dd>
 </div>
 </dl>
-<p class="status-note">Статус стратегии нельзя купить — он формируется из подтверждённой торговой истории.</p>
+<p class="status-note">Статус стратегии нельзя купить. Он формируется на основе подтверждённой истории торговли.</p>
 </section>
 <section class="section" id="trader-calculator" aria-labelledby="trader-calculator-title">
 <h2 id="trader-calculator-title">Потенциал торговой стратегии</h2>
-<p class="small">Подтверждённая история создаёт ценность стратегии, а подключения владельцев капитала превращают эту ценность в регулярные выплаты.</p>
+<p class="small">Подтверждённая история повышает ценность стратегии. Когда владельцы капитала выбирают её, трейдер может получать регулярные выплаты.</p>
 
 <div class="earnings-calculator">
 <div class="calculator-offer-grid">
@@ -1207,7 +1395,7 @@ body{background:var(--bg);color:var(--text)}
 </div>
 </div>
 <div class="potential-result">
-<span class="calculator-kicker">Расчётная выплата / месяц</span>
+<span class="calculator-kicker">Расчётная выплата за месяц</span>
 <strong class="calculator-total" id="subscriptionIncome">$1 020</strong>
 </div>
 </div>
@@ -1215,7 +1403,7 @@ body{background:var(--bg);color:var(--text)}
 
 <article class="card private-capital-summary" aria-labelledby="private-heading">
 <h3 id="private-heading">PRIVATE CAPITAL</h3>
-<p class="private-capital-intro">Подтверждённый статус и история открывают стратегии доступ к новому уровню выплат и взаимодействия с капиталом.</p>
+<p class="private-capital-intro">Высокий статус и подтверждённая история открывают возможности для работы с более крупным капиталом на новых условиях выплат.</p>
 <div class="private-capital-metrics">
 <div class="private-capital-metric">
 <strong class="private-capital-money">$50 000+</strong>
@@ -1226,14 +1414,14 @@ body{background:var(--bg);color:var(--text)}
 <span>Доля трейдера</span>
 </div>
 </div>
-<p class="private-capital-note">Трейдер получает установленную долю положительного результата на подключённом капитале.</p>
+<p class="private-capital-note">Трейдер получает согласованную долю прибыли от торговли на подключённом капитале.</p>
 <p class="private-capital-footnote">* Условия участия, расчёта и выплат определяются действующими регламентами QUD и могут изменяться в предусмотренном ими порядке.</p>
 </article>
 </div>
-<p class="potential-disclaimer">Сценарный расчёт не является гарантией дохода. Показанные значения являются предварительными и предназначены для оценки возможной экономики стратегии.</p>
+<p class="potential-disclaimer">Расчёт носит предварительный характер и иллюстрирует возможные выплаты по стратегии. Доход не гарантирован.</p>
 </div>
 </section>
-<section class="section trader-actions-section" aria-label="Trader actions">
+<section class="section trader-actions-section" aria-label="Действия трейдера">
 <div class="access-actions">
 <button class="access-button primary" type="button">
 Начать TDA Trial
@@ -1244,17 +1432,20 @@ body{background:var(--bg);color:var(--text)}
 <div class="trial-modal" id="trialModal" aria-hidden="true">
 <div class="trial-modal-backdrop" data-trial-close></div>
 <div class="trial-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="trialModalTitle" tabindex="-1">
-<button class="trial-modal-close" type="button" aria-label="Close dialog" data-trial-close>×</button>
+<button class="trial-modal-close" type="button" aria-label="Закрыть окно" data-trial-close>×</button>
 <span class="trial-modal-kicker">QUD</span>
 <h2 id="trialModalTitle">TDA TRIAL</h2>
-<p class="trial-modal-copy">Первая неделя наблюдения. По итогам трейдер получает персональный аудит по стабильности риск-менеджмента в своей торговле.</p>
+<p class="trial-modal-copy">Первая неделя наблюдения. По её итогам вы получите персональный отчёт о том, насколько последовательно вы управляете рисками в торговле.</p>
 <form class="trial-form" id="trialForm" novalidate>
-<label for="trialEmail">Email</label>
+<label for="trialEmail">Электронная почта</label>
 <input id="trialEmail" name="email" type="email" maxlength="50" autocomplete="email" required aria-describedby="trialEmailError trialFormStatus">
 <p class="trial-email-error" id="trialEmailError" aria-live="polite"></p>
-<label class="trial-referral-label" for="trialReferral">Реферальный код — при наличии</label>
+<label class="trial-referral-label" for="trialReferral">Реферальный код, если есть</label>
 <input id="trialReferral" name="referral_code" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="QRF-XXXX">
-<label class="trial-consent"><input type="checkbox" name="consent" required> <span>Я согласен на обработку данных согласно политике конфиденциальности.</span></label>
+<div class="trial-consent">
+<input type="checkbox" id="trialConsent" name="consent" aria-labelledby="trialConsentText" required>
+<span id="trialConsentText"><label for="trialConsent">Я согласен на обработку данных в соответствии с</label> <a href="/ru/privacy-policy/" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span>
+</div>
 <button class="trial-submit" type="submit">Продолжить</button>
 <p class="trial-form-status" id="trialFormStatus" aria-live="polite"></p>
 </form>
@@ -1278,93 +1469,93 @@ body{background:var(--bg);color:var(--text)}
 
 <div class="faq-list">
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">01</span>
 <span>Чем QUD отличается от проп-компании?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-QUD не продаёт трейдеру попытки пройти challenge и не строит модель на повторной оплате тестов. Трейдер продолжает торговать в своём стиле, а QUD формирует подтверждённую историю его стратегии, отслеживает риск-культуру и создаёт инфраструктуру, через которую эта история может получить экономическую ценность.
+QUD не продаёт попытки пройти отбор и не зарабатывает на повторной оплате тестов. Вы продолжаете торговать в своём стиле. QUD формирует подтверждённую историю стратегии, отслеживает соблюдение правил управления риском и создаёт условия для монетизации стратегии.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">02</span>
 <span>Что именно анализирует QUD в моей торговле?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-QUD фиксирует фактические торговые события: риск по сделкам, работу со SL, изменения риска, поведение в просадке и другие параметры торгового процесса. На основе этих данных формируется аналитический отчёт, позволяющий увидеть повторяющиеся особенности поведения на дистанции.
+QUD фиксирует риск по каждой сделке, использование стоп-лоссов, изменения риска, ваши действия во время просадки и другие параметры торговли. По этим данным платформа формирует отчёт, в котором видны повторяющиеся закономерности.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">03</span>
 <span>Как QUD использует AI в аналитике?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-AI не оценивает сделки вместо системы. Он работает поверх уже собранных и рассчитанных торговых данных, помогая перевести их в понятный разбор: выделить повторяющиеся отклонения, изменения за период и зоны, на которые трейдеру стоит обратить внимание.
+AI помогает объяснить результаты анализа. На основе собранных данных и рассчитанных показателей он выделяет повторяющиеся отклонения, изменения за период и моменты, на которые стоит обратить внимание. Оценку сделок выполняет сама система QUD.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">04</span>
-<span>Как формируется статус стратегии?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span>Как определяется статус стратегии?</span>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-Статус не строится только на доходности. QUD использует собственную методологию риск-менеджмента, учитывая его устойчивость и стабильность на дистанции. Хороший короткий результат сам по себе ещё не означает высокий статус.
+Помимо доходности QUD по собственной методике оценивает, насколько устойчивы результаты и как последовательно трейдер управляет рисками. Одного удачного периода недостаточно для высокого статуса.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">05</span>
-<span>Как стратегия начинает приносить трейдеру выплаты?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span>Как трейдер начинает получать выплаты за стратегию?</span>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-На каждую стратегию <strong>должен существовать реальный спрос со стороны владельцев капитала</strong>. При активных подключениях трейдер может получать выплаты из подписной модели, а стратегии с необходимой подтверждённой историей могут получить доступ к Private Capital.
+На стратегию <strong>должен быть реальный спрос со стороны владельцев капитала</strong>. При активных подписках трейдер может получать регулярные выплаты. Стратегиям с необходимой подтверждённой историей может стать доступен Private Capital.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">06</span>
 <span>Что такое Private Capital и когда он становится доступен?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-Private Capital — отдельный контур для стратегий, прошедших необходимый исторический этап и сформировавших подтверждённый статус QUD. Он предполагает работу с крупным объёмом подключённого капитала и выплату трейдеру установленной доли от положительного результата. Конкретные условия определяются действующими регламентами QUD.
+Private Capital — отдельный формат работы со стратегиями, которые прошли необходимый период наблюдения и получили подтверждённый статус QUD. Он предполагает работу с более крупным капиталом. Трейдер получает согласованную долю прибыли. Конкретные условия определяются действующими регламентами QUD.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">07</span>
 <span>Вмешивается ли QUD в мою торговлю?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-Нет. Трейдер самостоятельно принимает торговые решения и сохраняет свой стиль. QUD наблюдает за торговым процессом, фиксирует данные и формирует аналитику. При работе с подключённым капиталом дополнительно действует установленный контур контроля риска.
+Нет. Вы самостоятельно принимаете решения и сохраняете свой стиль торговли. QUD наблюдает за процессом, фиксирует данные и готовит аналитические отчёты. При работе с подключённым капиталом действует дополнительный контроль риска.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">08</span>
 <span>Гарантируют ли статус QUD и подключение капитала доход?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-Нет. Подтверждённая история, статус, подписки и доступ к Private Capital не гарантируют будущий торговый результат или размер выплат. Доход зависит от дальнейших результатов стратегии, спроса со стороны владельцев капитала и действующих условий QUD.
+Нет. Подтверждённая история, статус, подписки и доступ к Private Capital не гарантируют будущих результатов торговли или выплат. Доход зависит от дальнейших результатов стратегии, спроса со стороны владельцев капитала и действующих условий QUD.
 </div>
-</div>
+</details>
 
 </div>
 
@@ -1373,7 +1564,7 @@ Private Capital — отдельный контур для стратегий, �
 </div>
 
 <div class="small disclaimer">
-QUD предоставляет аналитическую инфраструктуру для независимых трейдеров. Исторические результаты не гарантируют будущих результатов, а статус стратегии, доступ к капиталу и размер выплат не являются гарантированными. Условия участия и выплат определяются действующими регламентами QUD и могут изменяться в установленном порядке. Трейдер самостоятельно принимает торговые решения и несёт связанные с ними рыночные риски.
+QUD предоставляет аналитическую инфраструктуру для независимых трейдеров. Прошлые результаты не гарантируют будущих. QUD не гарантирует присвоение статуса стратегии, доступ к капиталу или размер выплат. Условия участия и выплат определяются действующими регламентами QUD и могут меняться в установленном порядке. Трейдер самостоятельно принимает торговые решения и несёт связанные с ними рыночные риски.
 </div>
 
 <footer class="qud-footer-row qud-page-end">
@@ -1393,7 +1584,7 @@ if ('IntersectionObserver' in window) {
 (() => {
 'use strict';
 
-const integer = new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+const integer = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
 const byId = id => document.getElementById(id);
 const clamp = (value,min,max) => Math.min(max,Math.max(min,Number(value)||0));
 
@@ -1408,7 +1599,7 @@ const strategyPayoutAnchors = [
 ];
 
 function formatPublicUsd(value){
-return `$${integer.format(Math.round(value)).replace(/,/g,' ')}`;
+return `$${integer.format(Math.round(value)).replace(/\s/g,' ')}`;
 }
 
 function normalizeStrategyLevel(value){
@@ -1523,7 +1714,7 @@ return false;
 }
 
 if(value.length>50){
-setEmailError('Адрес электронной почты не должен превышать 50 символов.');
+setEmailError('Адрес электронной почты должен содержать не более 50 символов.');
 return false;
 }
 
@@ -1585,31 +1776,22 @@ const isOpen = card.classList.toggle('open');
 const title = card.querySelector('h2').textContent.toLowerCase();
 
 button.setAttribute('aria-expanded', String(isOpen));
-button.setAttribute('aria-label', `${isOpen ? 'Collapse' : 'Expand'} card “${title}”`);
+button.setAttribute('aria-label', `${isOpen ? 'Свернуть' : 'Развернуть'} карточку «${title}»`);
 
 });
 
 });
-document.querySelectorAll('.faq-question').forEach(button => {
 
-button.addEventListener('click', () => {
-
-const item = button.closest('.faq-item');
-const isOpen = item.classList.contains('open');
-
-document.querySelectorAll('.faq-item').forEach(other => {
-other.classList.remove('open');
-other.querySelector('.faq-toggle').textContent = '+';
-});
-
-if(!isOpen){
-item.classList.add('open');
-item.querySelector('.faq-toggle').textContent = '−';
+// Older browsers support details without exclusive name groups.
+if(!('name' in document.createElement('details'))){
+  const faq = document.querySelector('.faq-list');
+  faq.addEventListener('toggle',event=>{
+    if(!event.target.open) return;
+    faq.querySelectorAll('details[open]').forEach(item=>{
+      if(item!==event.target) item.open=false;
+    });
+  },true);
 }
-
-});
-
-});  
 </script>
-</div><script src="./risk-assessment.js?v=5"></script>
+</div><script src="./risk-assessment.js?v=7"></script>
 </body></html>

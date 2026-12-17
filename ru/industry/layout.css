@@ -1,0 +1,10 @@
+.industry-intro p { max-width: none; }
+.industry-copy h2, .opening h1, .contents a { text-wrap: balance; }
+.prose table { width: 100%; }
+.prose th, .prose td { hyphens: auto; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .industry-intro br { display: none; }
+  .industry-feature h2 { font-size: clamp(18px, 5vw, 22px); }
+  .industry-feature .industry-copy { width: 90%; }
+  .prose th, .prose td { padding-inline: 5px; }
+}

@@ -5,49 +5,123 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>QUD — аудит торговых решений</title>
-  <meta name="description" content="QUD — исследование торговых стратегий, анализ торговых решений и рисков." />
+  <title>QUD Capital &amp; Strategies</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="QUD Capital &amp; Strategies" />
+  <meta property="og:url" content="https://fx-qud.com/ru/" />
+  <meta property="og:title" content="QUD Capital &amp; Strategies" />
+  <meta property="og:description" content="Изучите, как независимые трейдеры и торговые алгоритмы получают доходность и управляют рисками." />
+  <meta property="og:image" content="https://fx-qud.com/assets/social/ru/home.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="QUD Capital &amp; Strategies — Платформа инвестиционных исследований. Инвестиционный портфель и две стопки монет." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="QUD Capital &amp; Strategies" />
+  <meta name="twitter:description" content="Изучите, как независимые трейдеры и торговые алгоритмы получают доходность и управляют рисками." />
+  <meta name="twitter:image" content="https://fx-qud.com/assets/social/ru/home-x.jpg" />
+  <meta name="twitter:image:alt" content="QUD Capital &amp; Strategies — Платформа инвестиционных исследований. Инвестиционный портфель и две стопки монет." />
   <link rel="canonical" href="https://fx-qud.com/ru/" />
   <link rel="alternate" hreflang="en" href="https://fx-qud.com/" />
   <link rel="alternate" hreflang="ru" href="https://fx-qud.com/ru/" />
   <link rel="alternate" hreflang="x-default" href="https://fx-qud.com/" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" data-dark="/favicon-dark.svg" />
+  <script>
+    (() => {
+      const icon = document.querySelector('link[rel="icon"][data-dark]');
+      const light = icon.href;
+      const dark = new URL(icon.dataset.dark, document.baseURI).href;
+      const theme = window.matchMedia("(prefers-color-scheme: dark)");
+      function syncIcon() {
+        const next = theme.matches ? dark : light;
+        if (icon.href !== next) icon.href = next;
+      }
+      syncIcon();
+      theme.addEventListener("change", syncIcon);
+    })();
+  </script>
+  <meta name="description" content="Изучите стратегии независимых трейдеров. Оцените риск на виртуальном счёте и выберите стратегию с учётом своих инвестиционных целей. Следите за результатами на брокерском счёте." />
 
   <link rel="stylesheet" href="/style.css" />
-  <link rel="stylesheet" href="/ru/report-stack.css" />
-  <link rel="stylesheet" href="/ru/hero-monitor.css?v=screen-html1" />
-  <link rel="stylesheet" href="/ru/tradermap-theme.css" />
-  <link rel="stylesheet" href="/ru/header-panel.css?v=2" />
-  <link rel="stylesheet" href="/ru/trade-analytics.css?v=38" />
-  <link rel="stylesheet" href="/ru/capital-approach.css?v=1" />
-  <link rel="stylesheet" href="/ru/contact-final.css?v=6" />
+  <link rel="stylesheet" href="report-stack.css" />
+  <link rel="stylesheet" href="hero-monitor.css?v=ru-parity" />
+  <link rel="stylesheet" href="tradermap-theme.css" />
+  <link rel="stylesheet" href="header-panel.css?v=2" />
+  <link rel="stylesheet" href="trade-analytics.css?v=38" />
+  <link rel="stylesheet" href="capital-approach.css?v=1" />
+  <link rel="stylesheet" href="contact-final.css?v=6" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@id": "https://fx-qud.com/#organization",
+        "@type": "Organization",
+        "name": "QUD Capital & Strategies",
+        "alternateName": "QUD",
+        "url": "https://fx-qud.com/",
+        "logo": "https://fx-qud.com/assets/qud-logo.svg",
+        "description": "QUD — платформа инвестиционных исследований. Мы изучаем, как независимые трейдеры и алгоритмические торговые системы управляют рисками и формируют доходность. Данные реальных сделок помогают инвесторам сравнивать стратегии и самостоятельно принимать решения о распределении капитала."
+      },
+      {
+        "@id": "https://fx-qud.com/#website",
+        "@type": "WebSite",
+        "name": "QUD Capital & Strategies",
+        "alternateName": "QUD",
+        "url": "https://fx-qud.com/",
+        "publisher": {
+          "@id": "https://fx-qud.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://fx-qud.com/ru/#webpage",
+        "url": "https://fx-qud.com/ru/",
+        "name": "QUD Capital & Strategies",
+        "inLanguage": "ru",
+        "isPartOf": {
+          "@id": "https://fx-qud.com/#website"
+        },
+        "mainEntity": {
+          "@id": "https://fx-qud.com/#organization"
+        },
+        "relatedLink": [
+          "https://fx-qud.com/ru/traders/tradermap/",
+          "https://fx-qud.com/ru/owner/access/"
+        ]
+      }
+    ]
+  }
+  </script>
 <link rel="stylesheet" href="/back-to-top.css?v=2">
 </head>
 
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#" class="logo" aria-label="QUD home">
+      <a href="#" class="logo" aria-label="Главная страница QUD">
         <img class="logo-image" src="/assets/qud-logo.svg" alt="" width="1320" height="620" />
       </a>
 
-      <nav id="main-navigation" class="main-nav" aria-label="Main navigation">
+      <nav id="main-navigation" class="main-nav" aria-label="Главное меню">
         <a href="#trade-analytics">Аудит</a>
         <a href="/ru/traders/tradermap/">Для трейдеров</a>
         <a href="/ru/owner/access/">Капитал</a>
-        <a href="#how-qud-works">О QUD</a>
+        <a href="/ru/about/">О QUD</a>
+        <a href="/ru/industry/">Индустрия</a>
         <a href="#contacts">Контакты</a>
         <a href="/" class="mobile-language-link">EN</a>
       </nav>
 
       <div class="header-actions">
         <a href="/" class="language-link">EN</a>
-        <a href="/owner/cabinet/?lang=ru" class="header-button">Войти</a>
+        <a href="https://fx-qud.com/owner/cabinet/?lang=ru" class="header-button">Войти</a>
         <button
           class="mobile-menu-toggle"
           type="button"
           aria-controls="main-navigation"
           aria-expanded="false"
-          aria-label="Open menu"
+          aria-label="Открыть меню"
         >
           <span class="mobile-menu-toggle-icon" aria-hidden="true"></span>
         </button>
@@ -59,37 +133,32 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
+          <div class="hero-platform-name" style="font-size:clamp(12px,1vw,13px);line-height:1.35;letter-spacing:0.035em;color:#9da5ae;font-weight:450;margin-bottom:10px;">Платформа инвестиционных исследований</div>
           <h1>Капитал и стратегии</h1>
           <div class="hero-text hero-tagline-viewport" data-hero-tagline>
             <div class="hero-tagline-track" data-hero-tagline-track>
               <span class="hero-tagline-slide">
                 <span class="hero-tagline-copy">
-                  <span>Общее пространство</span>
-                  <span>для <span class="hero-tagline-accent">инвесторов</span> и <span class="hero-tagline-accent">независимых трейдеров</span>.</span>
+                  <span>Инвестиционные исследования</span>
+                  <span>на основе <span class="hero-tagline-accent">реальных торговых данных</span>.</span>
                 </span>
               </span>
               <span class="hero-tagline-slide">
                 <span class="hero-tagline-copy">
-                  <span>Здесь капитал встречается с</span>
-                  <span><span class="hero-tagline-accent">профессиональной торговой экспертизой</span>.</span>
-                </span>
-              </span>
-              <span class="hero-tagline-slide" aria-hidden="true">
-                <span class="hero-tagline-copy">
-                  <span>Общее пространство</span>
-                  <span>для <span class="hero-tagline-accent">инвесторов</span> и <span class="hero-tagline-accent">независимых трейдеров</span>.</span>
+                  <span>Изучайте будущее инвестиций</span>
+                  <span>с <span class="hero-tagline-accent">анализом рисков на основе AI</span>.</span>
                 </span>
               </span>
             </div>
           </div>
-          <div class="hero-paths" aria-label="Explore QUD by audience">
+          <div class="hero-paths" aria-label="Возможности QUD для инвесторов и трейдеров">
             <a class="hero-path" href="/ru/owner/access/">
               <span class="hero-path-title">Для инвесторов <span class="hero-path-arrow" aria-hidden="true"></span></span>
-              <span class="hero-path-description">Следите за стратегиями на разных рынках, изучайте аналитику результатов и рисков и открывайте новые возможности для своего капитала.</span>
+              <span class="hero-path-description" style="text-wrap:balance">Изучайте доходность и просадки. Тестируйте стратегии на виртуальном счёте. Оценивайте инвестиционные риски и сохраняйте контроль над своим капиталом.</span>
             </a>
             <a class="hero-path" href="/ru/traders/tradermap/">
               <span class="hero-path-title">Для трейдеров <span class="hero-path-arrow" aria-hidden="true"></span></span>
-              <span class="hero-path-description">Торгуйте независимо, совершенствуйте стратегию на основе данных и развивайте долгосрочное сотрудничество с QUD.</span>
+              <span class="hero-path-description" style="text-wrap:balance">Сохраняйте авторство своих стратегий и алгоритмов. Демонстрируйте профессиональную квалификацию и открывайте возможности для монетизации.</span>
             </a>
           </div>
         </div>
@@ -97,57 +166,59 @@
         <div
           class="hero-photo-visual"
           role="img"
-          aria-label="QUD strategies and virtual portfolio displayed on an ultrawide monitor"
+          aria-label="Стратегии QUD и виртуальный портфель на широком экране"
         >
-          <div class="hero-monitor-motion" aria-hidden="true">
-            <div class="monitor-app" data-monitor-app></div>
-          </div>
+          <svg class="hero-monitor-motion" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <foreignObject x="815" y="264" width="797" height="378">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="monitor-app" data-monitor-app></div>
+            </foreignObject>
+          </svg>
         </div>
 
         <template id="original-hero-metrics">
-        <div class="hero-panel" aria-label="QUD Behavioral Risk Metrics">
+        <div class="hero-panel" aria-label="Показатели поведенческого риска QUD">
           <div class="panel-header">
             <div>
-              <span>Example trading behaviour metrics</span>
+              <span>Пример показателей торгового поведения</span>
             </div>
-            <span>Live audit report</span>
+            <span>Текущий отчёт об аудите</span>
           </div>
 
           <div class="metrics-grid metrics-grid-six">
             <div class="metric-card">
-              <span class="metric-label">Risk behaviour stability</span>
+              <span class="metric-label">Стабильность управления риском</span>
               <strong>82%</strong>
-              <span class="metric-note">Risk Stability</span>
+              <span class="metric-note">Стабильность риска</span>
             </div>
 
             <div class="metric-card">
-              <span class="metric-label">Response to losses</span>
+              <span class="metric-label">Реакция на убытки</span>
               <strong>64%</strong>
-              <span class="metric-note">Loss Reaction</span>
+              <span class="metric-note">Реакция на убытки</span>
             </div>
 
             <div class="metric-card">
-              <span class="metric-label">Plan deviation</span>
+              <span class="metric-label">Отклонение от плана</span>
               <strong>18%</strong>
-              <span class="metric-note">Plan Deviation</span>
+              <span class="metric-note">Отклонение от плана</span>
             </div>
 
             <div class="metric-card">
-              <span class="metric-label">Intervention load</span>
+              <span class="metric-label">Частота вмешательств</span>
               <strong>7</strong>
-              <span class="metric-note">events</span>
+              <span class="metric-note">событий</span>
             </div>
 
             <div class="metric-card">
-              <span class="metric-label">Decision repeatability</span>
+              <span class="metric-label">Повторяемость решений</span>
               <strong>71%</strong>
-              <span class="metric-note">Decision Pattern</span>
+              <span class="metric-note">Модель принятия решений</span>
             </div>
 
             <div class="metric-card">
-              <span class="metric-label">Hidden tail risk</span>
-              <strong>Medium</strong>
-              <span class="metric-note">Tail Risk</span>
+              <span class="metric-label">Скрытый риск экстремальных потерь</span>
+              <strong>Средний</strong>
+              <span class="metric-note">Хвостовой риск</span>
             </div>
           </div>
         </div>
@@ -165,20 +236,20 @@
           <article class="qud-journey-card" tabindex="0">
             <span class="qud-journey-number">01</span><h3>Торговые стратегии</h3>
             <p>Независимые трейдеры и алгоритмы работают на разных рынках.</p>
-            <div class="qud-journey-visual"><canvas class="qud-candles" aria-label="Simulated candlestick chart"></canvas><div class="qud-journey-markets"><span>FOREX</span><span>STOCK <small>CFDs</small></span><span>INDEX <small>CFDs</small></span><span>CRYPTO <small>CFDs</small></span></div></div>
+            <div class="qud-journey-visual"><canvas class="qud-candles" aria-label="Пример свечного графика"></canvas><div class="qud-journey-markets"><span>FOREX</span><span>АКЦИИ <small>CFD</small></span><span>ИНДЕКСЫ <small>CFD</small></span><span>КРИПТО <small>CFD</small></span></div></div>
           </article>
           <article class="qud-journey-card" tabindex="0">
             <span class="qud-journey-number">02</span><h3>Анализ и отбор</h3>
-            <p>QUD автоматически собирает торговые данные стратегии, анализирует результаты и выявляет риски.</p>
-            <div class="qud-journey-visual qud-journey-bars" aria-label="Illustrative accumulation of trading data over 30 days">
-              <div class="qud-observation-row"><span>Данные сделок</span><i style="--level:80%"></i></div><div class="qud-observation-row"><span>Показатели риска</span><i style="--level:65%"></i></div><div class="qud-observation-row"><span>Исполнение</span><i style="--level:90%"></i></div><div class="qud-observation-row"><span>История</span><i style="--level:67%"></i></div>
+            <p>QUD автоматически собирает данные о сделках, анализирует результаты стратегии и выявляет риски.</p>
+            <div class="qud-journey-visual qud-journey-bars" aria-label="Пример сбора торговых данных за 30 дней">
+              <div class="qud-observation-row"><span>Сделки</span><i style="--level:80%"></i></div><div class="qud-observation-row"><span>Метрики риска</span><i style="--level:65%"></i></div><div class="qud-observation-row"><span>Исполнение</span><i style="--level:90%"></i></div><div class="qud-observation-row"><span>История</span><i style="--level:67%"></i></div>
               <div class="qud-observation-time" aria-hidden="true"><span>ДЕНЬ <b data-observation-day>01</b></span><span class="qud-observation-line"><i class="qud-observation-dot"></i></span><span>ДЕНЬ 30</span><span class="qud-observation-clock"><i></i><i></i></span></div>
             </div>
           </article>
           <article class="qud-journey-card" tabindex="0">
             <span class="qud-journey-number">03</span><h3>Профили стратегий</h3>
-            <p>Торговая история и данные о рисках преобразуются в понятные структурированные профили для сравнения.</p>
-            <div class="qud-journey-visual qud-profile" aria-label="Illustrative strategy profile with a Trust Score of 82 and changing example performance metrics">
+            <p>QUD объединяет историю торговли и показатели риска в профилях стратегий, которые удобно сравнивать.</p>
+            <div class="qud-journey-visual qud-profile" aria-label="Пример профиля стратегии с оценкой Trust Score 82 и динамикой показателей">
               <div class="qud-profile-charts" aria-hidden="true">
                 <div class="qud-profile-gauge"><svg viewBox="0 0 100 60"><path class="qud-gauge-track" d="M 8 52 A 42 42 0 0 1 92 52" pathLength="100"/><path class="qud-gauge-fill" d="M 8 52 A 42 42 0 0 1 92 52" pathLength="100"/></svg><span class="qud-gauge-value">82</span><span class="qud-gauge-caption">TRUST SCORE</span></div>
                 <div class="qud-profile-history"><svg viewBox="0 0 140 72" preserveAspectRatio="none"><path class="qud-history-grid" d="M 0 12 H 140 M 0 36 H 140 M 0 60 H 140"/><path class="qud-history-line" pathLength="100" d="M0 54 L9 50 L18 45 L27 47 L36 37 L45 33 L54 37 L63 29 L72 24 L81 29 L90 30 L99 20 L108 23 L117 17 L126 19 L140 13"/><circle cx="140" cy="13" r="2"/></svg><span class="qud-history-period">W1 <span>W16</span></span></div>
@@ -189,7 +260,7 @@
           <article class="qud-journey-card" tabindex="0">
             <span class="qud-journey-number">04</span><h3>Инвестиционные решения</h3>
             <p>Владельцы капитала сравнивают торговые стратегии, изучают возможности, отслеживают результаты и принимают инвестиционные решения.</p>
-            <button class="qud-strategy-demo" type="button" aria-label="Play example strategy comparison" aria-pressed="false" data-phase="static">
+            <button class="qud-strategy-demo" type="button" aria-label="Показать пример сравнения стратегий" aria-pressed="false" data-phase="static">
               <span class="qud-compare-profile" aria-hidden="true"><span class="qud-compare-title">Стратегия A</span><span class="qud-strategy-metrics"><span>Доходность<b data-metric="return">+5.2%</b></span><span>Макс. просадка<b data-metric="drawdown">4.8%</b></span><span>История<b data-metric="history">24 недели</b></span></span><svg viewBox="0 0 160 50" preserveAspectRatio="none"><path class="qud-compare-line" d="M1 39 L10 34 L19 38 L28 29 L37 32 L46 22 L55 28 L64 35 L73 31 L82 23 L91 25 L100 16 L109 20 L118 27 L127 19 L136 21 L145 11 L159 14"/></svg></span>
               <span class="qud-strategy-labels" aria-hidden="true"><span>Стратегия A</span><span>Стратегия B</span><span>Стратегия C</span><span>Стратегия D</span></span>
             </button>
@@ -203,30 +274,30 @@
         <div class="trade-analytics-heading"><span class="qud-journey-label">ТОРГОВАЯ АНАЛИТИКА</span><h2 id="trade-analytics-title">Аудит торговли и анализ стратегии</h2><p>Объективный анализ торговли — от данных до развития стратегии и долгосрочного сотрудничества с QUD.</p></div>
         <div class="trade-analytics-layout">
           <div class="trade-deck-area">
-            <div class="trade-deck" aria-label="Illustrative trading analytics" tabindex="0">
+            <div class="trade-deck" aria-label="Пример торговой аналитики" tabindex="0">
               <article class="trade-card" data-card="0" aria-label="Стабильность риска">
-                <div class="trade-card-top"><div><h3>Стабильность риска</h3><p>Стабильность риска во времени</p></div><div class="trade-risk-cv"><span>RISK CV</span><b>0.27</b></div></div>
-                <svg class="trade-chart risk-chart" viewBox="0 0 480 200" role="img" aria-label="Illustrative risk observations over 12 weeks"><rect class="risk-zone" x="30" y="54" width="430" height="86"/><path class="chart-grid" d="M30 30 H460 M30 80 H460 M30 130 H460 M30 180 H460"/><path class="median-line" d="M30 103 H460"/><path class="risk-line chart-reveal" pathLength="100" d="M30 82 L49 65 L68 91 L87 115 L106 99 L125 112 L144 86 L163 108 L182 122 L201 101 L220 94 L239 113 L258 146 L277 118 L296 104 L315 111 L334 96 L353 119 L372 106 L391 101 L410 110 L429 94 L448 105"/><g class="risk-dots"><circle cx="30" cy="82" r="3"/><circle cx="49" cy="65" r="3"/><circle cx="68" cy="91" r="3"/><circle cx="87" cy="115" r="3"/><circle cx="106" cy="99" r="3"/><circle cx="125" cy="112" r="3"/><circle cx="144" cy="86" r="3"/><circle cx="163" cy="108" r="3"/><circle cx="182" cy="122" r="3"/><circle cx="201" cy="101" r="3"/><circle cx="220" cy="94" r="3"/><circle cx="239" cy="113" r="3"/><circle cx="258" cy="146" r="3"/><circle cx="277" cy="118" r="3"/><circle cx="296" cy="104" r="3"/><circle cx="315" cy="111" r="3"/><circle cx="334" cy="96" r="3"/><circle cx="353" cy="119" r="3"/><circle cx="372" cy="106" r="3"/><circle cx="391" cy="101" r="3"/><circle cx="410" cy="110" r="3"/><circle cx="429" cy="94" r="3"/><circle cx="448" cy="105" r="3"/></g></svg>
-                <div class="trade-chart-axis"><span>W1</span><span>W3</span><span>W5</span><span>W7</span><span>W9</span><span>W12</span></div><div class="trade-chart-legend"><span>Риск %</span><span>Зона нормального риска</span><span>Медианный риск</span></div>
-                <div class="trade-card-preview" aria-hidden="true"><svg viewBox="0 0 100 90"><path class="preview-grid" d="M0 20H100 M0 50H100 M0 80H100"/><path class="preview-line" d="M0 55 L10 45 L20 58 L30 38 L40 52 L50 48 L60 63 L70 45 L80 51 L90 37 L100 43"/></svg><span>Risk CV 0.27</span></div>
+                <div class="trade-card-top"><div><h3>Стабильность риска</h3><p>Как меняется риск со временем</p></div><div class="trade-risk-cv"><span>CV РИСКА</span><b>0.27</b></div></div>
+                <svg class="trade-chart risk-chart" viewBox="0 0 480 200" role="img" aria-label="Пример наблюдения за риском в течение 12 недель"><rect class="risk-zone" x="30" y="54" width="430" height="86"/><path class="chart-grid" d="M30 30 H460 M30 80 H460 M30 130 H460 M30 180 H460"/><path class="median-line" d="M30 103 H460"/><path class="risk-line chart-reveal" pathLength="100" d="M30 82 L49 65 L68 91 L87 115 L106 99 L125 112 L144 86 L163 108 L182 122 L201 101 L220 94 L239 113 L258 146 L277 118 L296 104 L315 111 L334 96 L353 119 L372 106 L391 101 L410 110 L429 94 L448 105"/><g class="risk-dots"><circle cx="30" cy="82" r="3"/><circle cx="49" cy="65" r="3"/><circle cx="68" cy="91" r="3"/><circle cx="87" cy="115" r="3"/><circle cx="106" cy="99" r="3"/><circle cx="125" cy="112" r="3"/><circle cx="144" cy="86" r="3"/><circle cx="163" cy="108" r="3"/><circle cx="182" cy="122" r="3"/><circle cx="201" cy="101" r="3"/><circle cx="220" cy="94" r="3"/><circle cx="239" cy="113" r="3"/><circle cx="258" cy="146" r="3"/><circle cx="277" cy="118" r="3"/><circle cx="296" cy="104" r="3"/><circle cx="315" cy="111" r="3"/><circle cx="334" cy="96" r="3"/><circle cx="353" cy="119" r="3"/><circle cx="372" cy="106" r="3"/><circle cx="391" cy="101" r="3"/><circle cx="410" cy="110" r="3"/><circle cx="429" cy="94" r="3"/><circle cx="448" cy="105" r="3"/></g></svg>
+                <div class="trade-chart-axis"><span>W1</span><span>W3</span><span>W5</span><span>W7</span><span>W9</span><span>W12</span></div><div class="trade-chart-legend"><span>Риск, %</span><span>Зона нормального риска</span><span>Медианный риск</span></div>
+                <div class="trade-card-preview" aria-hidden="true"><svg viewBox="0 0 100 90"><path class="preview-grid" d="M0 20H100 M0 50H100 M0 80H100"/><path class="preview-line" d="M0 55 L10 45 L20 58 L30 38 L40 52 L50 48 L60 63 L70 45 L80 51 L90 37 L100 43"/></svg><span>CV риска 0,27</span></div>
               </article>
               <article class="trade-card" data-card="1" aria-label="Плановый риск и фактический убыток">
-                <div class="trade-card-top"><div><h3>Плановый риск и<span class="trade-heading-break"> </span>фактический убыток</h3><p>Плановый риск и результаты сделок</p></div><div class="trade-risk-cv trade-risk-drift"><span>RISK DRIFT</span><b>+3.5%</b></div></div>
-                <svg class="trade-chart loss-chart" viewBox="0 0 480 200" role="img" aria-label="Illustrative planned risk and actual loss over 12 weeks"><path class="chart-grid" d="M30 30 H460 M30 80 H460 M30 130 H460 M30 180 H460"/><path class="median-line" d="M30 104 H460"/><g class="loss-bars"><rect x="40" y="132" width="12" height="48"/><rect x="75" y="110" width="12" height="70"/><rect x="110" y="145" width="12" height="35"/><rect x="145" y="105" width="12" height="75"/><rect x="180" y="120" width="12" height="60"/><rect class="loss-over" x="215" y="69" width="12" height="111"/><rect x="250" y="138" width="12" height="42"/><rect x="285" y="112" width="12" height="68"/><rect x="320" y="130" width="12" height="50"/><rect class="loss-over" x="355" y="75" width="12" height="105"/><rect x="390" y="135" width="12" height="45"/><rect x="425" y="117" width="12" height="63"/></g><path class="planned-line chart-reveal" pathLength="100" d="M46 101 L81 96 L116 108 L151 98 L186 106 L221 99 L256 113 L291 105 L326 98 L361 104 L396 110 L431 102"/></svg>
+                <div class="trade-card-top"><div><h3>Плановый риск и<span class="trade-heading-break"> </span>фактический убыток</h3><p>Плановый риск и результаты сделок</p></div><div class="trade-risk-cv trade-risk-drift"><span>ОТКЛОНЕНИЕ</span><b>+3.5%</b></div></div>
+                <svg class="trade-chart loss-chart" viewBox="0 0 480 200" role="img" aria-label="Пример сравнения планового риска и фактического убытка за 12 недель"><path class="chart-grid" d="M30 30 H460 M30 80 H460 M30 130 H460 M30 180 H460"/><path class="median-line" d="M30 104 H460"/><g class="loss-bars"><rect x="40" y="132" width="12" height="48"/><rect x="75" y="110" width="12" height="70"/><rect x="110" y="145" width="12" height="35"/><rect x="145" y="105" width="12" height="75"/><rect x="180" y="120" width="12" height="60"/><rect class="loss-over" x="215" y="69" width="12" height="111"/><rect x="250" y="138" width="12" height="42"/><rect x="285" y="112" width="12" height="68"/><rect x="320" y="130" width="12" height="50"/><rect class="loss-over" x="355" y="75" width="12" height="105"/><rect x="390" y="135" width="12" height="45"/><rect x="425" y="117" width="12" height="63"/></g><path class="planned-line chart-reveal" pathLength="100" d="M46 101 L81 96 L116 108 L151 98 L186 106 L221 99 L256 113 L291 105 L326 98 L361 104 L396 110 L431 102"/></svg>
                 <div class="trade-chart-axis"><span>W1</span><span>W3</span><span>W5</span><span>W7</span><span>W9</span><span>W12</span></div><div class="trade-chart-legend"><span>Плановый риск</span><span>Медианный риск</span><span>Фактический убыток</span><span>Выше плана</span></div>
                 <div class="trade-card-preview" aria-hidden="true"><svg viewBox="0 0 100 90"><path class="preview-grid" d="M0 20H100 M0 50H100 M0 80H100"/><g class="preview-bars"><rect x="4" y="49" width="9" height="31"/><rect x="20" y="36" width="9" height="44"/><rect x="36" y="53" width="9" height="27"/><rect x="52" y="44" width="9" height="36"/><rect x="68" y="57" width="9" height="23"/><rect class="preview-over" x="84" y="24" width="9" height="56"/></g><path class="preview-median" d="M0 46H100"/></svg><span>План / факт</span></div>
               </article>
-              <article class="trade-card" data-card="2" aria-label="Персональный ИИ-ассистент">
-                <div class="trade-card-top"><div><h3>Персональный ИИ-ассистент</h3><p>Наблюдения на основе торговых данных</p></div></div>
-                <div class="trade-ai-flow" aria-label="Illustrative data collection, analysis and result">
-                  <div class="trade-ai-chain-window"><div class="trade-ai-chain-track"><div class="trade-ai-chain-node trade-ai-chain-source"><small>ДАННЫЕ СДЕЛОК</small><div class="trade-ai-packets"><span>EURUSD · R 1.0% · L 1.2%</span><span>GBPUSD · R 0.8% · L 0.7%</span><span>USDJPY · R 1.1% · L 1.4%</span></div></div><div class="trade-ai-chain-link"><i></i></div><div class="trade-ai-chain-node trade-ai-chain-db"><small>БАЗА ДАННЫХ</small><div class="trade-ai-tiles" aria-label="Records accumulating"><i></i><i></i><i></i><i></i></div></div><div class="trade-ai-branches" aria-hidden="true"><i></i><i></i><i></i></div><div class="trade-ai-chain-node trade-ai-chain-analysis"><small>АНАЛИЗ ИИ</small><div class="trade-ai-formula-cards"><span><i>σ / μ<br>ΣR / n<br>Δ<sub>i</sub> = L<sub>i</sub> − R<sub>i</sub></i></span><span><i>ΣL / n<br>max Δ<sub>i</sub><br>n<sub>+</sub> = Σ 1(Δ<sub>i</sub> &gt; 0)</i></span><span><i>R<sub>i</sub> / n<br>σ² / μ<br>Δ̄ = ΣΔ<sub>i</sub> / n</i></span></div></div><div class="trade-ai-branches trade-ai-output-links" aria-hidden="true"><i></i><i></i><i></i></div><div class="trade-ai-chain-node trade-ai-chain-output"><small>ОТЧЁТ ТРЕЙДЕРА</small><div class="trade-ai-chain-results"><p><span>✓</span><b>Максимальное превышение: 0,3 п.п.</b></p><p><span>✓</span><b>Убыток превысил план в 2 из 3 сделок.</b></p><p><span>✓</span><b>Среднее отклонение: +0,13 п.п.</b></p></div></div></div></div>
+              <article class="trade-card" data-card="2" aria-label="Персональный AI-ассистент">
+                <div class="trade-card-top"><div><h3>Персональный AI-ассистент</h3><p>Наблюдения на основе торговых данных</p></div></div>
+                <div class="trade-ai-flow" aria-label="Пример сбора и анализа данных с итоговым отчётом">
+                  <div class="trade-ai-chain-window"><div class="trade-ai-chain-track"><div class="trade-ai-chain-node trade-ai-chain-source"><small>ДАННЫЕ СДЕЛОК</small><div class="trade-ai-packets"><span>EURUSD · R 1.0% · L 1.2%</span><span>GBPUSD · R 0.8% · L 0.7%</span><span>USDJPY · R 1.1% · L 1.4%</span></div></div><div class="trade-ai-chain-link"><i></i></div><div class="trade-ai-chain-node trade-ai-chain-db"><small>БАЗА ДАННЫХ</small><div class="trade-ai-tiles" aria-label="Накопление данных"><i></i><i></i><i></i><i></i></div></div><div class="trade-ai-branches" aria-hidden="true"><i></i><i></i><i></i></div><div class="trade-ai-chain-node trade-ai-chain-analysis"><small>AI-АНАЛИЗ</small><div class="trade-ai-formula-cards"><span><i>σ / μ<br>ΣR / n<br>Δ<sub>i</sub> = L<sub>i</sub> − R<sub>i</sub></i></span><span><i>ΣL / n<br>max Δ<sub>i</sub><br>n<sub>+</sub> = Σ 1(Δ<sub>i</sub> &gt; 0)</i></span><span><i>R<sub>i</sub> / n<br>σ² / μ<br>Δ̄ = ΣΔ<sub>i</sub> / n</i></span></div></div><div class="trade-ai-branches trade-ai-output-links" aria-hidden="true"><i></i><i></i><i></i></div><div class="trade-ai-chain-node trade-ai-chain-output"><small>ОТЧЁТ ТРЕЙДЕРА</small><div class="trade-ai-chain-results"><p><span>✓</span><b>Максимальное превышение: 0,3 п.п.</b></p><p><span>✓</span><b>Убыток превысил план в 2 из 3 сделок.</b></p><p><span>✓</span><b>Среднее отклонение: +0,13 п.п.</b></p></div></div></div></div>
                 </div>
                 <div class="trade-card-preview trade-preview-observations" aria-hidden="true"><div><b>01</b><span>0.8–1.3%</span></div><div><b>02</b><span>24 / 25</span></div><div><b>03</b><span>1.6%</span></div></div>
               </article>
             </div>
-            <div class="trade-deck-controls" aria-label="Choose analytics card"><button type="button" data-deck-go="0" aria-label="Show Стабильность риска" aria-pressed="true"></button><button type="button" data-deck-go="1" aria-label="Show Плановый риск и фактический убыток" aria-pressed="false"></button><button type="button" data-deck-go="2" aria-label="Show Персональный ИИ-ассистент" aria-pressed="false"></button></div>
+            <div class="trade-deck-controls" aria-label="Выберите карточку аналитики"><button type="button" data-deck-go="0" aria-label="Показать стабильность риска" aria-pressed="true"></button><button type="button" data-deck-go="1" aria-label="Сравнить плановый риск с фактическим убытком" aria-pressed="false"></button><button type="button" data-deck-go="2" aria-label="Показать персонального AI-ассистента" aria-pressed="false"></button></div>
           </div>
-          <aside class="trade-traders"><span class="qud-journey-label">ДЛЯ ТРЕЙДЕРОВ</span><h3>Ваша стратегия.<br>Наш долгосрочный фокус.</h3><div><h4>Выводы на основе данных</h4><p>Факты из вашей торговой истории.</p></div><div><h4>Развитие стратегии</h4><p>Изучайте закономерности торгового поведения и рисков.</p></div><div><h4>Долгосрочное сотрудничество</h4><p>Постройте путь к постоянному сотрудничеству с QUD.</p></div><a href="/ru/traders/tradermap/" class="hero-path trade-map-link"><span class="hero-path-title">Trader Map <span class="hero-path-arrow" aria-hidden="true"></span></span><span class="hero-path-description">Узнайте о пути трейдера в QUD — от анализа торговой истории до условий сотрудничества.</span></a></aside>
+          <aside class="trade-traders"><span class="qud-journey-label">ДЛЯ ТРЕЙДЕРОВ</span><h3>Ваша стратегия.<br>Наш долгосрочный приоритет.</h3><div><h4>Выводы на основе данных</h4><p>Факты из вашей торговой истории.</p></div><div><h4>Развитие стратегии</h4><p>Выявляйте закономерности в торговых решениях и управлении риском.</p></div><div><h4>Долгосрочное сотрудничество</h4><p>Узнайте, как начать постоянное сотрудничество с QUD.</p></div><a href="/ru/traders/tradermap/" class="hero-path trade-map-link"><span class="hero-path-title">Trader Map <span class="hero-path-arrow" aria-hidden="true"></span></span><span class="hero-path-description">Узнайте о пути трейдера в QUD — от анализа торговой истории до условий сотрудничества.</span></a></aside>
         </div>
       </div>
     </section>
@@ -238,26 +309,26 @@
       <div class="container">
         <div class="capital-approach-content">
           <span class="capital-approach-label">ЗАЩИТА КАПИТАЛА</span>
-          <h2 id="capital-approach-title">Дисциплина риска — основа QUD.</h2>
+          <h2 id="capital-approach-title">Основа QUD — дисциплина управления риском.</h2>
           <ol class="capital-approach-principles">
             <li>
               <span class="capital-approach-number">01</span>
-              <h3>Определённые параметры риска</h3>
-              <p>QUD устанавливает риск-лимиты торговых стратегий, включая риск позиции, просадку счёта и разрешённые инструменты.</p>
+              <h3>Лимиты риска</h3>
+              <p>QUD задаёт лимиты риска на позицию и просадки счёта, а также определяет разрешённые для стратегии инструменты.</p>
             </li>
             <li>
               <span class="capital-approach-number">02</span>
               <h3>Технический контроль риска</h3>
-              <p>QUD разрабатывает автоматизированный контроль сделок для соблюдения риск-лимитов и немедленных защитных действий при выявлении нарушений.</p>
+              <p>QUD разрабатывает автоматические проверки сделок, которые помогают соблюдать лимиты риска и сразу принимать защитные меры при нарушениях.</p>
             </li>
             <li>
               <span class="capital-approach-number">03</span>
               <h3>Прозрачность и постоянное наблюдение</h3>
-              <p>QUD отслеживает риск позиций, просадки и нарушения лимитов, формируя документированную историю рисков для владельцев капитала.</p>
+              <p>QUD отслеживает риски по позициям, просадки и нарушения лимитов. Инвесторы могут видеть, как менялся риск с течением времени.</p>
             </li>
           </ol>
           <a href="/ru/owner/access/" class="hero-path capital-owner-link"><span class="hero-path-title">Для владельцев капитала <span class="hero-path-arrow" aria-hidden="true"></span></span><span class="hero-path-description">Узнайте о наблюдении за стратегиями, доступных возможностях и условиях работы с QUD.</span></a>
-          <p class="capital-approach-note">QUD разрабатывает финансовые технологии для исследования стратегий и контроля риска.<br>Инвестиционные решения остаются за владельцами капитала.</p>
+          <p class="capital-approach-note">QUD разрабатывает финансовые технологии для исследования стратегий и контроля риска.<br>Владельцы капитала самостоятельно принимают инвестиционные решения.</p>
         </div>
       </div>
     </section>
@@ -267,7 +338,7 @@
         <div class="qud-contact-intro">
           <span class="qud-contact-label">СВЯЗАТЬСЯ С QUD</span>
           <h2 id="qud-contact-title">Начните диалог<br>с QUD.</h2>
-          <p>Расскажите о своём интересе. Мы свяжемся с вами и предоставим необходимую информацию.</p>
+          <p style="container-type:inline-size"><span style="font-size:clamp(0.825rem,5.5cqi - 2.9px,1em)">Расскажите, что вас интересует.<br>Мы свяжемся с вами и ответим на вопросы.</span></p>
         </div>
         <div class="qud-contact-card">
           <h3>Связаться с нами</h3>
@@ -283,7 +354,7 @@
             <label class="qud-contact-field"><span>Email</span><input type="email" name="email" placeholder="name@example.com" autocomplete="email" required></label>
             <label class="qud-contact-field"><span>Ваше сообщение · необязательно</span><textarea name="message" placeholder="Чем мы можем помочь?"></textarea></label>
             <details class="qud-referral"><summary>Добавить реферальный код</summary><label class="qud-contact-field"><span>Реферальный код</span><input type="text" name="referral_code" placeholder="QRF-XXXX" maxlength="20" autocomplete="off" spellcheck="false"></label></details>
-            <label class="contacts-consent"><input type="checkbox" name="consent" required><span>Я согласен на обработку данных в соответствии с<br><a href="#legal-modal" data-legal-modal="privacy">политикой конфиденциальности</a> и <a href="#legal-modal" data-legal-modal="data_processing">условиями обработки данных</a>.</span></label>
+            <label class="contacts-consent"><input type="checkbox" name="consent" required><span>Я согласен на обработку данных<br>в соответствии с <a href="/ru/privacy-policy/" data-legal-modal="privacy">политикой конфиденциальности</a> и <a href="/ru/privacy-policy/#data-processing" data-legal-modal="data_processing">условиями обработки данных</a>.</span></label>
             <button type="submit" class="button button-primary contacts-submit">ОТПРАВИТЬ ЗАЯВКУ</button>
           </form>
         </div>
@@ -294,28 +365,29 @@
   <footer class="site-footer">
     <div class="container footer-inner footer-inner-clean">
       <div class="footer-brand footer-brand-clean">
-        <a href="#" class="footer-logo-clean" aria-label="QUD home"><img src="/assets/qud-logo.svg" alt="" width="1320" height="620"></a>
+        <a href="#" class="footer-logo-clean" aria-label="Главная страница QUD"><img src="/assets/qud-logo.svg" alt="" width="1320" height="620"></a>
       </div>
 
-      <nav class="footer-column" aria-label="QUD navigation">
+      <nav class="footer-column" aria-label="Разделы сайта QUD">
         <strong>Разделы</strong>
         <a href="#trade-analytics">Аудит</a>
         <a href="/ru/traders/tradermap/">Для трейдеров</a>
         <a href="/ru/owner/access/">Капитал</a>
-        <a href="#how-qud-works">О QUD</a>
+        <a href="/ru/about/">О QUD</a>
+        <a href="/ru/industry/">Индустрия</a>
       </nav>
 
       <nav class="footer-column" aria-label="Правовая информация">
         <strong>Информация</strong>
-        <a href="#legal-modal" data-legal-modal="privacy">Политика конфиденциальности</a>
-        <a href="#legal-modal" data-legal-modal="risk">Раскрытие рисков</a>
-        <a href="#legal-modal" data-legal-modal="disclaimer">Отказ от ответственности</a>
+        <a href="/ru/privacy-policy/" data-legal-modal="privacy">Политика конфиденциальности</a>
+        <a href="/ru/risk-disclosure/" data-legal-modal="risk">Раскрытие рисков</a>
+        <a href="/ru/disclaimer/" data-legal-modal="disclaimer">Отказ от ответственности</a>
       </nav>
 
       <div class="footer-column">
         <strong>Контакты</strong>
         <a href="mailto:infoqud@gmail.com">infoqud@gmail.com</a>
-        <a href="#legal-modal" data-legal-modal="partner">Партнёрство</a>
+        <a href="/ru/partnership/" data-legal-modal="partner">Партнёрство</a>
       </div>
     </div>
 
@@ -329,24 +401,22 @@
     <div class="legal-modal-backdrop" data-legal-close></div>
 
     <div class="legal-modal-panel" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
-      <button class="legal-modal-close" type="button" aria-label="Close" data-legal-close>×</button>
+      <button class="legal-modal-close" type="button" aria-label="Закрыть" data-legal-close>×</button>
 
-      <span class="section-label">QUD Legal</span>
+      <span class="section-label">Документы QUD</span>
       <h2 id="legal-modal-title">Правовая информация</h2>
-      <div id="legal-modal-text" class="legal-modal-text">
-        Этот раздел готовится. Полная версия будет добавлена после утверждения документов QUD.
-      </div>
+      <div id="legal-modal-text" class="legal-modal-text"></div>
     </div>
   </div>
 
-  <script src="/script.js?v=3"></script>
-  <script src="/ru/hero-monitor.js?v=screen-html1"></script>
+  <script src="script.js?v=ru-parity"></script>
+  <script src="hero-monitor.js?v=ru-parity"></script>
   <script src="/journey-candles.js" defer></script>
   <script src="/journey-observation.js" defer></script>
   <script src="/journey-profile.js" defer></script>
-  <script src="/ru/journey-strategies.js?v=3" defer></script>
+  <script src="journey-strategies.js?v=3" defer></script>
   <script src="/trade-analytics.js?v=9" defer></script>
-  <script src="/hero-tagline.js"></script>
+  <script src="/hero-tagline-en.js?v=1"></script>
 
   <script>
     (() => {
@@ -360,7 +430,7 @@
         hint.id = 'qud-consent-error';
         hint.setAttribute('role', 'alert');
         hint.hidden = true;
-        hint.innerHTML = '<span aria-hidden="true">!</span><span>Подтвердите согласие, чтобы продолжить.</span>';
+        hint.innerHTML = '<span aria-hidden="true">!</span><span>Чтобы продолжить, подтвердите согласие на обработку данных.</span>';
         consent.closest('label').insertAdjacentElement('afterend', hint);
         consent.addEventListener('invalid', (event) => {
           event.preventDefault();

@@ -43,30 +43,30 @@
 
   app.innerHTML = `
     <div class="monitor-pane monitor-strategies">
-      <div class="monitor-title"><span class="monitor-brand">QUD</span><span class="monitor-title-divider"></span><span>Strategies</span></div>
-      <div class="monitor-columns"><span></span><span>Strategy ID</span><span>Trust Score</span><span>Trust Zone</span><span>Win Ratio</span><span>History</span></div>
-      <div class="monitor-rows">${strategies.map((s, i) => `<div class="monitor-row" data-strategy="${i}"><span class="monitor-row-dot"></span><span>${s.id}</span><span>${s.score}</span><span>${s.zone}</span><span>${(s.wins / s.trades * 100).toFixed(1)}%</span><span class="monitor-row-history">${s.weeks} weeks<span class="monitor-row-arrow">›</span></span></div>`).join('')}</div>
+      <div class="monitor-title"><span class="monitor-brand">QUD</span><span class="monitor-title-divider"></span><span>Стратегии</span></div>
+      <div class="monitor-columns"><span></span><span>Код стратегии</span><span>Балл доверия</span><span>Зона доверия</span><span>Доля прибыльных</span><span>История</span></div>
+      <div class="monitor-rows">${strategies.map((s, i) => `<div class="monitor-row" data-strategy="${i}"><span class="monitor-row-dot"></span><span>${s.id}</span><span>${s.score}</span><span>${s.zone}</span><span>${(s.wins / s.trades * 100).toFixed(1)}%</span><span class="monitor-row-history">${s.weeks} нед.<span class="monitor-row-arrow">›</span></span></div>`).join('')}</div>
       <div class="monitor-detail">
         <div class="monitor-detail-toggle"><span class="monitor-detail-caption"><span class="monitor-selected-dot"></span><span data-detail-id></span></span><span class="monitor-detail-age" data-detail-age></span><span class="monitor-chevron"></span></div>
         <div class="monitor-detail-body">
-          <div class="monitor-stats">${['Closed trades','Return','Max drawdown','Profit factor','Average risk','SL Safe'].map((label,i)=>`<div class="monitor-stat"><span class="monitor-stat-label">${label}</span><span class="monitor-stat-value" data-stat="${i}"></span></div>`).join('')}</div>
-          <div class="monitor-meta">${['Observed weeks','Monitored sessions','Data coverage'].map((label,i)=>`<div class="monitor-stat"><span class="monitor-stat-label">${label}</span><span class="monitor-stat-value" data-meta="${i}"></span></div>`).join('')}</div>
+          <div class="monitor-stats">${['Закрыто сделок','Доходность','Макс. просадка','Профит-фактор','Средний риск','SL Safe'].map((label,i)=>`<div class="monitor-stat"><span class="monitor-stat-label">${label}</span><span class="monitor-stat-value" data-stat="${i}"></span></div>`).join('')}</div>
+          <div class="monitor-meta">${['Недель наблюдения','Торговых сессий','Охват данных'].map((label,i)=>`<div class="monitor-stat"><span class="monitor-stat-label">${label}</span><span class="monitor-stat-value" data-meta="${i}"></span></div>`).join('')}</div>
           <div class="monitor-detail-charts">
-            <div><div class="monitor-chart-heading"><span>Cumulative return · 90D</span><span data-return-value></span></div><div class="monitor-plot" data-return-chart></div></div>
-            <div><div class="monitor-chart-heading"><span>Drawdown</span><span data-drawdown-value></span></div><div class="monitor-plot" data-drawdown-chart></div></div>
+            <div><div class="monitor-chart-heading"><span>Доходность за 90 дней</span><span data-return-value></span></div><div class="monitor-plot" data-return-chart></div></div>
+            <div><div class="monitor-chart-heading"><span>Просадка</span><span data-drawdown-value></span></div><div class="monitor-plot" data-drawdown-chart></div></div>
           </div>
         </div>
       </div>
     </div>
     <div class="monitor-pane monitor-portfolio">
-      <div class="monitor-title"><span class="monitor-brand">QUD</span><span class="monitor-title-divider"></span><span>Virtual Portfolio</span></div>
+      <div class="monitor-title"><span class="monitor-brand">QUD</span><span class="monitor-title-divider"></span><span>Виртуальный портфель</span></div>
       <div class="monitor-summary">${[
-        ['Allocated', dollars(portfolio[0])], ['Current balance', dollars(last(portfolio))], ['Net result', '+' + dollars(last(portfolio)-portfolio[0])],
-        ['Total return', pct(last(portfolioReturn),2)], ['Max drawdown', maxPortfolioDrawdown.toFixed(2)+'%'], ['Active strategies','3']
+        ['Выделено', dollars(portfolio[0])], ['Текущий баланс', dollars(last(portfolio))], ['Чистый результат', '+' + dollars(last(portfolio)-portfolio[0])],
+        ['Доходность', pct(last(portfolioReturn),2)], ['Макс. просадка', maxPortfolioDrawdown.toFixed(2)+'%'], ['Активных стратегий','3']
       ].map(([label,value])=>`<div class="monitor-summary-cell"><span class="monitor-stat-label">${label}</span><span class="monitor-stat-value">${value}</span></div>`).join('')}</div>
-      <div class="monitor-portfolio-heading"><span>Portfolio balance</span><div class="monitor-period"><div class="monitor-period-trigger"><span data-period-label>Last 30 days</span><span class="monitor-chevron"></span></div><div class="monitor-period-menu">${[7,30,90].map(days=>`<div class="monitor-period-option" data-period="${days}"><span>${days} days</span><span class="monitor-period-check"></span></div>`).join('')}</div></div></div>
+      <div class="monitor-portfolio-heading"><span>Баланс портфеля</span><div class="monitor-period"><div class="monitor-period-trigger"><span data-period-label>За 30 дней</span><span class="monitor-chevron"></span></div><div class="monitor-period-menu">${[7,30,90].map(days=>`<div class="monitor-period-option" data-period="${days}"><span>${days} дней</span><span class="monitor-period-check"></span></div>`).join('')}</div></div></div>
       <div class="monitor-portfolio-plot" data-portfolio-chart></div>
-      <div class="monitor-allocation"><div class="monitor-allocation-title">Strategy allocation</div>${[['QST-AX47',45],['QST-NV12',35],['QST-RK31',20]].map(([id,weight])=>`<div class="monitor-allocation-row"><span>${id}</span><span class="monitor-allocation-weight"><span class="monitor-allocation-track"><i style="width:${weight}%"></i></span>${weight}%</span></div>`).join('')}</div>
+      <div class="monitor-allocation"><div class="monitor-allocation-title">Распределение по стратегиям</div>${[['QST-AX47',45],['QST-NV12',35],['QST-RK31',20]].map(([id,weight])=>`<div class="monitor-allocation-row"><span>${id}</span><span class="monitor-allocation-weight"><span class="monitor-allocation-track"><i style="width:${weight}%"></i></span>${weight}%</span></div>`).join('')}</div>
     </div>
     <div class="monitor-cursor"><svg viewBox="0 0 10 13"><path d="M1 1v10l2.7-2.6 1.8 3.5 1.4-.8-1.7-3.3H9Z" fill="#bfcbd4" stroke="#0b1117" stroke-width=".9" /></svg></div>`;
 
@@ -148,25 +148,25 @@
     const s=strategies[index], dd=drawdowns(s.returns), maxDD=-Math.min(...dd);
     rows.forEach((row,i)=>row.classList.toggle('is-selected',i===index));
     app.querySelector('[data-detail-id]').textContent=s.id;
-    app.querySelector('[data-detail-age]').textContent=s.weeks+' weeks observed';
+    app.querySelector('[data-detail-age]').textContent='Наблюдение · '+s.weeks+' нед.';
     [s.trades,pct(last(s.returns)),maxDD.toFixed(1)+'%',s.factor.toFixed(2),s.risk.toFixed(2)+'%',s.safe.toFixed(1)+'%'].forEach((v,i)=>{app.querySelector(`[data-stat="${i}"]`).textContent=v;});
     [s.weeks,s.sessions,s.coverage.toFixed(1)+'%'].forEach((v,i)=>{app.querySelector(`[data-meta="${i}"]`).textContent=v;});
     app.querySelector('[data-return-value]').textContent=pct(last(s.returns));
     app.querySelector('[data-drawdown-value]').textContent=last(dd).toFixed(1)+'%';
-    returnChart.set(s.returns,['Jul 01','Aug 15','Sep 30'],animate);
-    drawdownChart.set(dd,['Jul','Aug','Sep'],animate);
+    returnChart.set(s.returns,['01 июл','15 авг','30 сен'],animate);
+    drawdownChart.set(dd,['Июл','Авг','Сен'],animate);
     app.dataset.selectedStrategy=s.id;
   }
   function renderPeriod(value, animate=true) {
     days=value;
-    app.querySelector('[data-period-label]').textContent=`Last ${days} days`;
+    app.querySelector('[data-period-label]').textContent=`За ${days} дней`;
     options.forEach(option=>{
       const active=Number(option.dataset.period)===days;
       option.classList.toggle('is-selected',active);
       option.querySelector('.monitor-period-check').textContent=active?'✓':'';
     });
     const count=days===90?portfolio.length:days===30?22:6;
-    const labels=days===90?['Jul 01','Aug 15','Sep 30']:days===30?['Sep 01','Sep 15','Sep 30']:['Sep 23','Sep 26','Sep 30'];
+    const labels=days===90?['01 июл','15 авг','30 сен']:days===30?['01 сен','15 сен','30 сен']:['23 сен','26 сен','30 сен'];
     portfolioChart.set(portfolio.slice(-count),labels,animate);
     app.dataset.period=String(days);
   }
@@ -210,15 +210,7 @@
     const r=host.getBoundingClientRect(),p=parent.getBoundingClientRect();
     const w=host.clientWidth,h=host.clientHeight,scale=Math.max(w/1672,h/941);
     const positionX=mobile?(window.matchMedia('(max-width: 640px)').matches ? .72 : .5):(window.matchMedia('(max-width: 1100px)').matches ? .54 : .5);
-    // Origin of the monitor glass within the original 1672 × 941 photograph.
-    const left = r.left - p.left + (w - 1672 * scale) * positionX + 815 * scale;
-    const top = r.top - p.top + (h - 941 * scale) / 2 + 264 * scale;
-    Object.assign(overlay.style, {
-      left: left + 'px',
-      top: top + 'px',
-      transform: 'scale(' + scale + ')',
-      visibility: 'visible'
-    });
+    Object.assign(overlay.style,{width:`${1672*scale}px`,height:`${941*scale}px`,left:`${r.left-p.left+(w-1672*scale)*positionX}px`,top:`${r.top-p.top+(h-941*scale)*.5}px`,transform:'none'});
   }
   new ResizeObserver(alignScreen).observe(scene);
   new ResizeObserver(alignScreen).observe(visual);

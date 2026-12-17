@@ -2,11 +2,42 @@
 <html id="top" lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QUD Capital Owner Access</title>
+<title>Исследование торговых стратегий для инвесторов</title>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="QUD Capital &amp; Strategies" />
+<meta property="og:url" content="https://fx-qud.com/ru/owner/access/" />
+<meta property="og:title" content="Исследование торговых стратегий для инвесторов" />
+<meta property="og:description" content="Сравните доходность и просадки, а затем наблюдайте за выбранной стратегией на виртуальном счёте." />
+<meta property="og:image" content="https://fx-qud.com/assets/social/ru/capital.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="QUD Capital — проверьте стратегию до вложения средств. Диаграмма распределения капитала в портфеле." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Исследование торговых стратегий для инвесторов" />
+<meta name="twitter:description" content="Сравните доходность и просадки, а затем наблюдайте за выбранной стратегией на виртуальном счёте." />
+<meta name="twitter:image" content="https://fx-qud.com/assets/social/ru/capital-x.jpg" />
+<meta name="twitter:image:alt" content="QUD Capital — проверьте стратегию до вложения средств. Диаграмма распределения капитала в портфеле." />
+<meta name="description" content="QUD проверяет каждую сделку на соответствие вашим лимитам риска. AI выявляет закономерности в торговле. Заявки на вывод доступной прибыли можно подавать брокеру каждую неделю." />
 <link rel="canonical" href="https://fx-qud.com/ru/owner/access/" />
 <link rel="alternate" hreflang="en" href="https://fx-qud.com/owner/access/" />
 <link rel="alternate" hreflang="ru" href="https://fx-qud.com/ru/owner/access/" />
 <link rel="alternate" hreflang="x-default" href="https://fx-qud.com/owner/access/" />
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" data-dark="/favicon-dark.svg" />
+<script>
+  (() => {
+    const icon = document.querySelector('link[rel="icon"][data-dark]');
+    const light = icon.href;
+    const dark = new URL(icon.dataset.dark, document.baseURI).href;
+    const theme = window.matchMedia("(prefers-color-scheme: dark)");
+    function syncIcon() {
+      const next = theme.matches ? dark : light;
+      if (icon.href !== next) icon.href = next;
+    }
+    syncIcon();
+    theme.addEventListener("change", syncIcon);
+  })();
+</script>
 <style>
 :root{--bg:#090b0d;--panel:#101317;--border:#22272d;--text:#f3f4f6;--muted:#9aa1aa;--accent:#d8a24b}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}.container{max-width:1100px;margin:auto;padding:40px 24px}.section{padding:45px 0;border-bottom:1px solid var(--border)}.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:26px;margin-top:20px}h1{font-size:52px;line-height:1.05;margin:0}h2{font-size:28px}p{line-height:1.6}.small{color:var(--muted);font-size:14px}.header{display:flex;justify-content:space-between;padding:22px 0 45px;border-bottom:1px solid var(--border)}.header a{color:var(--muted);text-decoration:none}.why{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}.metric{padding:20px 0;border-bottom:1px solid var(--border)}.metric:last-child{border-bottom:none}.calculator{display:grid;gap:22px}.access-layout{
@@ -279,6 +310,7 @@ border-bottom:1px solid var(--border);
 }
 
 .faq-question{
+list-style:none;
 width:100%;
 display:grid;
 grid-template-columns:42px 1fr 24px;
@@ -293,6 +325,8 @@ font-weight:600;
 text-align:left;
 cursor:pointer;
 }
+
+.faq-question::-webkit-details-marker{display:none}
 
 .faq-question:hover{
 background:#0d1013;
@@ -311,17 +345,16 @@ font-weight:400;
 text-align:right;
 }
 
+.faq-toggle::before{content:"+"}
+.faq-item[open] .faq-toggle::before{content:"−"}
+
 .faq-answer{
-display:none;
 padding:0 36px 18px 54px;
 color:var(--muted);
 font-size:14px;
 line-height:1.6;
 }
 
-.faq-item.open .faq-answer{
-display:block;
-}
   
 .calculator label,
 .calculator .range-value,
@@ -526,12 +559,42 @@ max-width:320px;
 
 }
 
-/* Shared visual treatment for the English preview */
+/* Shared visual treatment */
 :root{--bg:#080a0c;--panel:#0e1115;--border:#252c34;--text:#f0f1f3;--muted:#9aa1aa;--accent:#aeb8c2}
 body{background:var(--bg);color:var(--text)}
-.header{align-items:center;margin-top:20px;padding:12px 20px;border:1px solid #292f36;border-radius:14px;background:rgba(14,17,21,.92)}
+.header{align-items:center;padding:12px 20px;border:1px solid #292f36;border-radius:14px;background:rgba(14,17,21,.92)}
 .header b a{display:block;width:116px;height:54px;background:url(/qud-logo.svg) left center / contain no-repeat;font-size:0}
-.header-brand{display:flex;align-items:center}.header-home-back{position:absolute;left:0;top:-27px;display:inline-flex;align-items:center;justify-content:center;width:34px;height:25px;color:#9aa1aa;text-decoration:none;font-size:24px;line-height:1;transition:color .2s ease,transform .2s ease}.header{margin-top:36px;top:30px}.header-home-back:hover,.header-home-back:focus-visible{color:#f0f1f3;transform:translateX(-3px)}
+html{scroll-padding-top:172px}
+.page-navigation{
+  position:sticky;top:18px;z-index:50;
+  background:var(--bg);
+}
+.page-navigation::before,.page-navigation::after{
+  content:"";position:absolute;left:0;right:0;
+}
+.page-navigation::before{bottom:100%;height:18px;background:var(--bg)}
+.page-navigation::after{
+  top:100%;height:12px;pointer-events:none;
+  background:linear-gradient(var(--bg),transparent);
+}
+.header-brand{display:flex;align-items:center}
+.header-home-back{
+  display:flex;align-items:center;gap:8px;
+  width:fit-content;min-width:88px;min-height:48px;
+  margin-top:10px;padding:0 12px 0 6px;
+  border-radius:8px;
+  font-size:13px;font-weight:500;line-height:1;
+  text-decoration:none;color:var(--muted);
+  transition:color .2s ease;
+}
+.header-home-back span{font-size:24px;font-weight:400}
+.header-home-back:is(:hover,:focus-visible){color:var(--text)}
+.header-home-back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page-navigation + .section{padding-top:23px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .header-home-back span{transition:transform .2s ease}
+  .header-home-back:hover span{transform:translateX(-3px)}
+}
 .section{border-color:#1c2228}.card,.path-card{background:var(--panel);border-color:var(--border)}
 .path-card{transition:transform .25s ease,border-color .25s ease,background .25s ease}.path-card:hover{transform:scale(1.025);border-color:#59636d;background:#151a20}
 .access-button,.trial-submit{border-color:#49525d;background:#15191e;color:#dce1e7}
@@ -539,21 +602,86 @@ body{background:var(--bg);color:var(--text)}
 .access-price .price-amount{font-size:20px;line-height:1;color:var(--text)}
 .access-price .price-period{margin-left:8px;font-size:12px;font-weight:500;color:var(--muted)}
 /* Match the landing page navigation and controls. */
-.header{position:sticky;top:18px;z-index:50;background:rgba(16,19,23,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:#30363e;transition:transform .24s ease,border-color .24s ease}
+.header{background:rgba(16,19,23,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:#30363e;transition:transform .24s ease,border-color .24s ease}
 .access-actions .access-button,.access-actions .access-button.primary{background:rgba(154,161,170,.04);border-color:#454c55;color:#b0b7c0;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
 .access-actions .access-button:hover,.access-actions .access-button.primary:hover{background:rgba(154,161,170,.1);border-color:#6f7782;color:#f3f4f6;opacity:1;transform:scale(1.025)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.header:hover{transform:scale(1.01);border-color:#46505b}}
 @media(prefers-reduced-motion:reduce){.header,.access-actions .access-button{transition:none}}
-@media(max-width:650px){.header{margin-top:36px;padding:8px 14px}.header b a{width:90px;height:44px}h1{font-size:clamp(30px,8vw,44px)}}
+@media(max-width:650px){.header{padding:8px 14px}.header b a{width:90px;height:44px}h1{font-size:clamp(30px,8vw,44px)}}
 
+@media(max-width:420px) {
+  .header .small { font-size:clamp(11px,3.3vw,14px); }
+  .faq-question { grid-template-columns:30px minmax(0,1fr) 18px; gap:10px; }
+  .faq-answer { padding-left:40px; }
+  .faq-question span, h2 { overflow-wrap:anywhere; }
+}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://fx-qud.com/ru/owner/access/#webpage",
+      "url": "https://fx-qud.com/ru/owner/access/",
+      "name": "Исследование торговых стратегий для инвесторов",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://fx-qud.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://fx-qud.com/ru/owner/access/#service"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://fx-qud.com/ru/owner/access/#service",
+      "url": "https://fx-qud.com/ru/owner/access/",
+      "name": "Исследовательский доступ QUD",
+      "alternateName": "Доступ для владельцев капитала",
+      "serviceType": "Исследование торговых стратегий",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Инвесторы"
+      },
+      "description": "Исследовательский доступ QUD позволяет инвесторам сравнить доходность и просадки стратегий независимых трейдеров и протестировать выбранную стратегию на виртуальном счёте. После подключения брокерского счёта инвестора QUD воспроизводит только те сделки, которые соответствуют согласованным лимитам риска.",
+      "offers": {
+        "@type": "Offer",
+        "name": "Исследовательский доступ QUD",
+        "description": "$10 за 14 дней исследовательского доступа.",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": 10,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 14,
+            "unitCode": "DAY",
+            "unitText": "дней"
+          }
+        }
+      },
+      "provider": {
+        "@id": "https://fx-qud.com/#organization",
+        "@type": "Organization",
+        "name": "QUD Capital & Strategies",
+        "alternateName": "QUD",
+        "url": "https://fx-qud.com/"
+      }
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="/back-to-top.css?v=2">
 </head>
 <body><div class="container qud-product-page">
-<div class="header"><div class="header-brand"><a class="header-home-back" href="/ru/" aria-label="Вернуться на главную">←</a><b><a href="/ru/" aria-label="На главную QUD">QUD</a></b></div><span class="small">CAPITAL OWNER ACCESS</span></div>
-<div class="section"><h1>Получите доступ к торговым стратегиям независимых трейдеров, прежде чем подключить их к своему капиталу</h1></div>
-<div class="section"><div class="why"><div><h2>Глобальное наблюдение</h2><p class="small">QUD помогает владельцу капитала экономить время на поиске и изучении стратегий: находит независимых трейдеров из разных стран и рынков и проводит системное наблюдение за их торговыми процессами.</p></div><div><div class="metric"><b>Метод наблюдения</b><p class="small">QUD использует собственную инфраструктуру наблюдения, которая фиксирует торговые решения, управление риском и изменения стратегии в процессе реальной торговли.</p></div><div class="metric"><b>История наблюдения</b><p class="small">Каждая стратегия проходит период непрерывного наблюдения, что позволяет на основе исторических данных увидеть особенности стратегии и её поведение в различных рыночных условиях.</p></div><div class="metric"><b>Виртуальное наблюдение</b><p class="small">До подключения собственных средств владелец капитала может изучать динамику и поведение стратегии с виртуальным капиталом без использования реальных средств.</p></div></div></div></div>
-<div class="section"><h2>Сценарная модель капитала</h2><p class="small">Сценарная модель показывает возможный месячный результат владельца после платежей на основе выбранных параметров. Не является прогнозом будущего результата.</p>
+<div class="page-navigation">
+  <div class="header"><div class="header-brand"><b><a href="/ru/" aria-label="Главная страница QUD">QUD</a></b></div><span class="small">ДОСТУП ИНВЕСТОРА</span></div>
+  <a class="header-home-back" href="/ru/" aria-label="Назад на главную страницу"><span aria-hidden="true">←</span>назад</a>
+</div>
+<div class="section"><h1>Изучите стратегии независимых трейдеров, прежде чем подключить их к своему капиталу</h1></div>
+<div class="section"><div class="why"><div><h2>Инвестиционные исследования</h2><p class="small">QUD экономит ваше время на поиске и анализе стратегий независимых трейдеров на мировых рынках. Мы простым языком объясняем, как работает каждая стратегия, какие результаты она показала и с какими рисками связана.</p></div><div><div class="metric"><b>Метод наблюдения</b><p class="small">Собственная система наблюдения QUD фиксирует решения трейдера, его действия по управлению риском и изменения стратегии в ходе реальной торговли.</p></div><div class="metric"><b>История наблюдения</b><p class="small">Мы непрерывно наблюдаем за каждой стратегией. Накопленные данные позволяют изучить её особенности и поведение в разных рыночных условиях.</p></div><div class="metric"><b>Виртуальное наблюдение</b><p class="small">Прежде чем задействовать собственные средства, владелец капитала может оценить результаты и поведение стратегии на виртуальном счёте.</p></div></div></div></div>
+<div class="section"><h2>Сценарная модель капитала</h2><p class="small">Модель показывает возможный результат за месяц с учётом выбранных параметров и за вычетом платежей. Расчёт приведён для примера и не служит прогнозом.</p>
 <div class="earnings-calculator">
 <div class="calculator-offer-grid">
 <div class="calculator-column">
@@ -566,9 +694,9 @@ body{background:var(--bg);color:var(--text)}
 <div class="calculator-scale"><span>$4 500</span><span id="capitalCurrent">$10 000</span></div>
 </div>
 <div class="control">
-<label for="change">Среднее историческое изменение</label>
+<label for="change">Среднее изменение за прошлые периоды</label>
 <input id="change" class="range" type="range" min="1" max="5" step="0.1" value="3">
-<div class="calculator-scale"><span id="changeProfitStart">+1.0%</span><span id="changeCurrent">3%</span></div>
+<div class="calculator-scale"><span id="changeProfitStart">+1,0%</span><span id="changeCurrent">3%</span></div>
 </div>
 <div class="control">
 <label for="strategyLevel">Подтверждённый уровень стратегии</label>
@@ -577,7 +705,7 @@ body{background:var(--bg);color:var(--text)}
 </div>
 </div>
 <div class="calculator-result" aria-live="polite">
-<span class="calculator-kicker">Пример сценария / месяц</span>
+<span class="calculator-kicker">Пример расчёта за месяц</span>
 <strong id="result" class="value">+$205</strong>
 </div>
 </div>
@@ -585,15 +713,15 @@ body{background:var(--bg);color:var(--text)}
 </div>
 
 <article class="card private-capital-summary" aria-labelledby="private-capital-heading">
-<h3 id="private-capital-heading">PRIVATE CAPITAL</h3>
-<p class="private-capital-intro">Для владельцев капитала выше стандартных лимитов предусмотрен отдельный контур подключения к выбранным стратегиям QUD с индивидуальной многоуровневой системой защиты капитала и контроля рисков.</p>
+<h3 id="private-capital-heading">ЧАСТНЫЙ КАПИТАЛ</h3>
+<p class="private-capital-intro">Если размер капитала превышает стандартные лимиты, к отдельным стратегиям QUD можно подключиться на особых условиях. Для каждого инвестора разрабатывается многоуровневая система защиты капитала и контроля рисков.</p>
 <div class="private-capital-metrics">
 <div class="private-capital-metric">
 <strong class="private-capital-money">$50 000+</strong>
-<span>Капитал владельца</span>
+<span>Капитал инвестора</span>
 </div>
 </div>
-<p class="private-capital-note">Подключение рассматривается индивидуально, после согласования условий.</p>
+<p class="private-capital-note">Каждую заявку рассматриваем индивидуально. Подключение возможно после согласования условий.</p>
 </article>
 </div>
 </div>
@@ -607,24 +735,24 @@ body{background:var(--bg);color:var(--text)}
 <h2>Исследовательский доступ QUD</h2>
 
 <p>
-<b class="access-price"><span class="price-amount">$10</span><span class="price-period">14 дней</span></b>
+<b class="access-price"><span class="price-amount">$10</span> <span class="price-period">за 14 дней</span></b>
 </p>
 
 <p class="small">
-Доступ к закрытой среде изучения торговых стратегий перед подключением собственного капитала.
+Изучите торговые стратегии в закрытой исследовательской среде, прежде чем подключать собственный капитал.
 </p>
 
 <p class="small">
-• доступ к стратегиям с историей наблюдения QUD;<br>
-• виртуальное моделирование капитала;<br>
-• анализ торгового процесса и управления риском;<br>
-• информация о процессе подключения капитала к выбранной стратегии;<br>
-• сравнение стратегий между собой по ключевым показателям;<br>
-• регулярное обновление данных по выбранным стратегиям.
+• Доступ к стратегиям с историей наблюдения QUD.<br>
+• Тестирование стратегий на виртуальном счёте.<br>
+• Анализ торгового процесса и управления риском.<br>
+• Информация о подключении капитала к выбранной стратегии.<br>
+• Сравнение доходности стратегий, глубины и продолжительности просадок.<br>
+• Регулярное обновление данных по выбранным стратегиям.
 </p>
 
 <p class="small">
-Средства владельца капитала остаются на его личном счёте у выбранного брокера. QUD предоставляет исследовательскую среду для изучения стратегий, анализа данных и принятия самостоятельных решений.
+Средства остаются на вашем личном счёте у выбранного брокера. QUD предоставляет исследовательскую среду для изучения стратегий, анализа данных и принятия самостоятельных решений.
 </p>
 
 </div>
@@ -671,93 +799,104 @@ body{background:var(--bg);color:var(--text)}
 
 <div class="faq-list">
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">01</span>
 <span>Что такое QUD и чем эта модель отличается от торговых сигналов?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-QUD — это не сервис торговых сигналов. Пользователь не получает указания, когда покупать или продавать. В QUD каждое торговое решение перед исполнением проходит многоуровневую проверку десятков риск-параметров, и только после этого система решает, можно ли допустить его к исполнению на реальном счёте брокера.
+QUD не даёт указаний, когда покупать или продавать. Перед исполнением система проверяет каждое торговое решение по десяткам параметров риска. По итогам проверки она определяет, можно ли воспроизвести сделку на реальном брокерском счёте.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">02</span>
-<span>Как формируются и проверяются данные QUD?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span>Как QUD собирает и проверяет данные?</span>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-Автоматизированный сбор данных QUD осуществляется непосредственно из торгового процесса, а AI используется как дополнительный инструмент исследования и выявления закономерностей в данных. Вся информация обрабатывается по единой утверждённой методологии: для каждого показателя определены формулы расчёта, стандарты проверки и правила сравнения с историей наблюдения.
+QUD автоматически собирает данные в ходе торговли. AI помогает исследовать их и выявлять закономерности. Мы применяем единую методику расчёта показателей, проверки данных и их сопоставления с историей наблюдения.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">03</span>
-<span>Где находятся мои реальные деньги после подключения?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span>Где находятся мои деньги после подключения?</span>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-Средства остаются и хранятся на личном счёте владельца капитала у выбранного им брокера. QUD и трейдер не получают права на вывод или перевод средств — распоряжение деньгами остаётся у владельца счёта.
+Средства остаются на вашем личном счёте у выбранного брокера. Ни QUD, ни трейдер не получают права выводить или переводить ваши деньги. Счётом по-прежнему распоряжаетесь вы.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">04</span>
-<span>Кто фактически совершает сделки после подключения стратегии?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span>Как часто я могу выводить прибыль?</span>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-Владелец капитала сам выбирает стратегию и согласовывает с QUD параметры риска. Трейдер продолжает торговать в обычном режиме на своём отдельном счёте, а инфраструктура QUD повторяет его торговые решения на счёте владельца капитала только в рамках заранее согласованных параметров.
+Вы можете каждую неделю подавать заявку на вывод доступной прибыли непосредственно через своего выбранного брокера. Ваши средства остаются под вашим контролем.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">05</span>
-<span>Гарантирует ли QUD получение прибыли?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span>Кто исполняет сделки после подключения стратегии?</span>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-Нет. QUD не гарантирует получение прибыли. Исторические данные и виртуальные сценарии отражают поведение стратегии в прошлом и не являются прогнозом будущих результатов. Владелец капитала самостоятельно оценивает возможные риски и до подключения согласовывает с QUD параметры риск-ограничений.
+Трейдер торгует на своём счёте. QUD проверяет каждое торговое решение на соответствие согласованным с вами лимитам риска. Если лимиты соблюдены, сделка автоматически воспроизводится на вашем счёте. Сделку исполняет ваш брокер.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">06</span>
-<span>Что произойдёт, если стратегия начнёт показывать плохие результаты?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span>Гарантирует ли QUD получение прибыли?</span>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-Периоды снижения являются нормальной частью любой торговой стратегии и могут отличаться по глубине и продолжительности. Владелец капитала самостоятельно оценивает такой период, а при необходимости может отключиться от стратегии и выбрать другую.
+Нет. QUD не гарантирует прибыль. Исторические данные и виртуальные сценарии отражают поведение стратегии в прошлом и не позволяют предсказать будущие результаты. До подключения вы самостоятельно оцениваете риски и согласовываете с QUD лимиты риска.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">07</span>
-<span>Могу ли я сначала наблюдать за стратегиями без реального капитала?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span>Что делать, если результаты стратегии ухудшатся?</span>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-Да. В личном кабинете владелец капитала изучает аудиты QUD, историю и риски стратегии, может виртуально подключиться к ней и наблюдать без использования реальных средств. После этого он самостоятельно принимает решение о подключении брокерского счёта.
+Просадки — обычная часть торговли. Они различаются по глубине и продолжительности. Вы самостоятельно оцениваете ситуацию и при необходимости можете отключить стратегию и выбрать другую.
 </div>
-</div>
+</details>
 
-<div class="faq-item">
-<button class="faq-question" type="button">
+<details class="faq-item" name="faq">
+<summary class="faq-question">
 <span class="faq-index">08</span>
-<span>Как отключиться от стратегии и прекратить торговлю по ней?</span>
-<span class="faq-toggle">+</span>
-</button>
+<span>Можно ли сначала наблюдать за стратегиями без вложения реальных средств?</span>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
 <div class="faq-answer">
-Владелец капитала всегда сохраняет доступ к своему брокерскому счёту и может инициировать отключение от стратегии. Для немедленного прекращения торговли он письменно уведомляет QUD, после чего QUD технически прекращает исполнение стратегии на его счёте.
+Да. В личном кабинете можно изучить результаты аудитов QUD, историю и риски стратегии, а также наблюдать за её работой на виртуальном счёте без вложения реальных средств. Затем вы сами решаете, подключать ли брокерский счёт.
 </div>
+</details>
+
+<details class="faq-item" name="faq">
+<summary class="faq-question">
+<span class="faq-index">09</span>
+<span>Как отключить стратегию и остановить торговлю?</span>
+<span class="faq-toggle" aria-hidden="true"></span>
+</summary>
+<div class="faq-answer">
+Вы сохраняете доступ к своему брокерскому счёту и можете запросить отключение стратегии. Чтобы немедленно остановить торговлю, письменно уведомите QUD. После этого QUD прекратит воспроизводить сделки на вашем счёте.
 </div>
+</details>
 
 </div>
 
@@ -766,7 +905,7 @@ QUD — это не сервис торговых сигналов. Пользо
 </div>
 
 <div class="small disclaimer">
-QUD предоставляет инфраструктуру наблюдения, анализа и контроля риска. Исторические данные и виртуальные сценарии носят исследовательский характер и не гарантируют доходность. Торговля на финансовых рынках связана с риском частичной или полной потери капитала. Решение о подключении стратегии владелец капитала принимает самостоятельно.
+QUD предоставляет инфраструктуру наблюдения, анализа и контроля риска. Исторические данные и виртуальные сценарии предназначены для исследований и не гарантируют доходности. Торговля на финансовых рынках связана с риском частичной или полной потери капитала. Владелец капитала самостоятельно решает, подключать ли стратегию.
 </div>
 
 <footer class="qud-footer-row qud-page-end">
@@ -776,11 +915,11 @@ QUD предоставляет инфраструктуру наблюдения
 
 <div class="lead-modal" id="leadModal" aria-hidden="true">
 <div class="lead-modal-panel" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
-<button class="lead-modal-close" id="leadModalClose" type="button" aria-label="Close">×</button>
+<button class="lead-modal-close" id="leadModalClose" type="button" aria-label="Закрыть">×</button>
 <h2 id="leadModalTitle">Получить доступ</h2>
 <form class="lead-form" id="leadForm" novalidate>
 <label class="lead-field" for="leadEmail">
-Email
+Электронная почта
 <input id="leadEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" maxlength="50" aria-describedby="leadEmailError" required>
 </label>
 <div class="lead-error" id="leadEmailError" aria-live="polite"></div>
@@ -788,7 +927,7 @@ Email
 <span>Сообщение</span>
 <p>Хочу получить исследовательский доступ</p>
 </div>
-<input name="message" type="hidden" value="I would like research access">
+<input name="message" type="hidden" value="Хочу получить исследовательский доступ">
 <button class="access-button primary lead-submit" type="submit">Отправить</button>
 <p class="lead-form-status" id="leadFormStatus" aria-live="polite"></p>
 </form>
@@ -824,13 +963,13 @@ const ch = +change.value / 100;
 const gross = c * ch;
 const scenario = gross - fees;
 
-const formatUsd = value=>'$'+Math.round(Math.abs(value)).toLocaleString('en-US');
+const formatUsd = value=>'$'+Math.round(Math.abs(value)).toLocaleString('ru-RU');
 const signedUsd = value=>(value>=0?'+':'−')+formatUsd(value);
-const formatPercent = value=>Number(value).toFixed(1).replace(/\.0$/,'')+'%';
+const formatPercent = value=>Number(value).toFixed(1).replace(/\.0$/,'').replace('.',',')+'%';
 
 result.textContent = signedUsd(scenario);
-capitalCurrent.textContent = '$'+Math.round(c).toLocaleString('en-US');
-changeProfitStart.textContent = `+${firstProfitRate.toFixed(1)}%`;
+capitalCurrent.textContent = '$'+Math.round(c).toLocaleString('ru-RU');
+changeProfitStart.textContent = '+'+firstProfitRate.toFixed(1).replace('.',',')+'%';
 changeCurrent.textContent = Number(change.value)>=5 ? '5%+' : formatPercent(change.value);
 strategyLevelCurrent.textContent = Math.round(level);
 
@@ -962,7 +1101,7 @@ referral_code:''
 
 try{
 leadSubmitButton.disabled = true;
-setLeadFormStatus('Отправляем заявку...');
+setLeadFormStatus('Отправляем заявку…');
 
 const response = await fetch(QUD_LEADS_ENDPOINT,{
 method:'POST',
@@ -970,7 +1109,7 @@ headers:{'Content-Type':'text/plain;charset=utf-8'},
 body:JSON.stringify(payload)
 });
 
-if(!response.ok || (await response.json()).ok !== true) throw new Error('Lead submission failed');
+if(!response.ok || (await response.json()).ok !== true) throw new Error('Ошибка при отправке заявки');
 
 leadForm.reset();
 setLeadFormStatus('Заявка отправлена. Мы свяжемся с вами по электронной почте.','success');
@@ -982,25 +1121,15 @@ leadSubmitButton.disabled = false;
 }
 });
 
-document.querySelectorAll('.faq-question').forEach(button => {
-
-button.addEventListener('click', () => {
-
-const item = button.closest('.faq-item');
-const isOpen = item.classList.contains('open');
-
-document.querySelectorAll('.faq-item').forEach(other => {
-other.classList.remove('open');
-other.querySelector('.faq-toggle').textContent = '+';
-});
-
-if(!isOpen){
-item.classList.add('open');
-item.querySelector('.faq-toggle').textContent = '−';
+// Older browsers support details without exclusive name groups.
+if(!('name' in document.createElement('details'))){
+  const faq = document.querySelector('.faq-list');
+  faq.addEventListener('toggle',event=>{
+    if(!event.target.open) return;
+    faq.querySelectorAll('details[open]').forEach(item=>{
+      if(item!==event.target) item.open=false;
+    });
+  },true);
 }
-
-});
-
-});  
 </script>
 </div></body></html>

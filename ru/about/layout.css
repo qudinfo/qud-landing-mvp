@@ -1,0 +1,5 @@
+.hero-copy { min-width: 0; container-type: inline-size; }
+.hero-copy h1 { font-size: min(7cqi, 42px); line-height: 1.12; }
+@media (max-width: 760px) {
+  .hero-copy h1 { font-size: min(7cqi, 36px); }
+}

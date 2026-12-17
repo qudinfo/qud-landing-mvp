@@ -122,18 +122,26 @@
 
   const shell = document.createElement('div');
   shell.innerHTML = `
-    <aside class="risk-launcher" aria-label="Самооценка рисков QUD">
+    <aside class="risk-launcher" aria-label="Самооценка рисков">
       <div class="risk-launcher-preview" id="risk-launcher-preview" aria-hidden="true">
         <span class="risk-launcher-kicker">Предварительная оценка</span>
-        <strong>Самооценка рисков QUD</strong>
-        <p>12 вопросов · предварительная оценка рисков<br>Около 3 минут</p>
+        <strong>Самооценка рисков</strong>
+        <p>12 вопросов · оценка рисков<br>Около 3 минут</p>
         <button class="risk-launcher-start" type="button" data-risk-open>Пройти тест</button>
       </div>
-      <button class="risk-launcher-tab" type="button" aria-expanded="false" aria-controls="risk-launcher-preview" aria-label="Открыть самооценку рисков QUD">
+      <button class="risk-launcher-tab" type="button" aria-expanded="false" aria-controls="risk-launcher-preview" aria-label="Открыть самооценку рисков">
         <span class="risk-launcher-icon" aria-hidden="true">
-          <svg viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 3 57 13v18c0 17-10 29-25 37C17 60 7 48 7 31V13L32 3Z" fill="rgba(38,48,58,.84)" stroke="currentColor" stroke-width="2"/><path d="m19 34 9 9 18-20" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 72 52" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+            <path class="risk-cap-band" d="M16 24.5V38Q34 50 52 38V24.5Z"/>
+            <path class="risk-cap-board" d="M3 19 34 5 65 19 34 33Z"/>
+            <g class="risk-cap-tassel">
+              <path d="M65 19V31"/>
+              <circle class="risk-cap-band" cx="65" cy="33.5" r="2.5"/>
+              <path class="risk-cap-band" d="M64.5 36 62 47H68L65.5 36Z"/>
+            </g>
+          </svg>
         </span>
-        <span class="risk-launcher-label">Оценка рисков</span>
+        <span class="risk-launcher-label">Самооценка рисков</span>
         <span class="risk-launcher-dot" aria-hidden="true"></span>
       </button>
     </aside>
@@ -151,9 +159,9 @@
           <div class="risk-view is-active" data-risk-view="intro">
             <div class="risk-intro-grid">
               <div>
-                <span class="risk-dialog-kicker">Самооценка рисков QUD</span>
-                <h2 id="risk-dialog-title">Узнайте предварительный<br class="risk-intro-break"> профиль рисков вашей торговли.</h2>
-                <p class="risk-view-lead">Ответьте на 12 вопросов о риске, Stop Loss, просадке, дисциплине и записи решений. Результат — отправная точка диагностики, а не аудит.</p>
+                <span class="risk-dialog-kicker">Самооценка рисков</span>
+                <h2 id="risk-dialog-title">Оцените риски<br class="risk-intro-break"> своей торговли.</h2>
+                <p class="risk-view-lead">Ответьте на 12 вопросов об управлении риском, стоп-лоссах, просадках, дисциплине и ведении журнала сделок. Предварительная оценка не заменяет аудит.</p>
                 <p class="risk-intro-meta">12 вопросов&nbsp;&nbsp;·&nbsp;&nbsp;Около 3 минут&nbsp;&nbsp;·&nbsp;&nbsp;Без показа баллов</p>
                 <div class="risk-actions">
                   <button class="risk-primary-action" type="button" data-risk-start>Начать тест</button>
@@ -215,7 +223,7 @@
             <form class="risk-form" novalidate>
               <div class="risk-form-grid">
                 <label>Имя<input type="text" name="name" autocomplete="name" required></label>
-                <label>Email<input type="email" name="email" autocomplete="email" required></label>
+                <label>Электронная почта<input type="email" name="email" autocomplete="email" required></label>
                 <label>Telegram<input type="text" name="telegram" placeholder="@username"></label>
                 <label>Комментарий<input type="text" name="comment" placeholder="Необязательно"></label>
               </div>
@@ -262,7 +270,20 @@
     launcher.style.top = `${best}px`;
   };
   const scheduleLauncher = () => { if (!positionFrame) positionFrame = requestAnimationFrame(positionLauncher); };
-  window.addEventListener('scroll', scheduleLauncher, {passive:true});
+  const tassel = launcherTab.querySelector('.risk-cap-tassel');
+  const allowMotion = matchMedia('(prefers-reduced-motion: no-preference)');
+  let lastScrollY = Math.max(0, window.scrollY);
+  const endSwing = () => tassel.classList.remove('is-swinging');
+  tassel.addEventListener('animationend', endSwing);
+  tassel.addEventListener('animationcancel', endSwing);
+  window.addEventListener('scroll', () => {
+    scheduleLauncher();
+    const y = Math.max(0, window.scrollY);
+    if (y > lastScrollY && allowMotion.matches && !tassel.classList.contains('is-swinging')) {
+      tassel.classList.add('is-swinging');
+    }
+    lastScrollY = y;
+  }, {passive:true});
   window.addEventListener('resize', scheduleLauncher, {passive:true});
   scheduleLauncher();
   const dialog = document.querySelector('.risk-dialog');
