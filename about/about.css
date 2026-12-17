@@ -1,0 +1,72 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#080a0c;--border:#252c34;--text:#f0f1f3;--muted:#a4adb7;--accent:#aeb8c2}
+html{scroll-padding-top:172px;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid #aeb8c2;outline-offset:3px;border-radius:6px}
+p,h1{margin:0}
+::selection{background:#324558;color:#fff}
+.wrap{width:100%;max-width:1100px;margin:0 auto;padding:40px 24px 24px}
+.nav{position:sticky;top:18px;z-index:5;background:var(--bg)}
+.nav::before,.nav::after{content:'';position:absolute;left:0;right:0;pointer-events:none}
+.nav::before{bottom:100%;height:19px;background:var(--bg)}
+.nav::after{top:100%;height:12px;background:linear-gradient(var(--bg),transparent)}
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border:1px solid #30363e;border-radius:14px;background:rgba(16,19,23,.62);color:#9aa1aa;font-size:14px;line-height:1.4;font-weight:450;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.logo,.logo img{display:block;width:116px;height:54px}
+.header span{font-weight:500;letter-spacing:.015em;text-transform:uppercase}
+.back,.top{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:fit-content;min-width:88px;min-height:48px;color:#9aa1aa;font-size:13px;font-weight:500;line-height:1}
+.back{margin:10px 0 0;padding:0 12px 0 6px}
+.back span{font:400 24px/1 Arial,sans-serif}
+.hero{display:grid;grid-template-columns:48fr 52fr;align-items:center;isolation:isolate;position:relative;padding:15px 0 47px;min-height:337px}
+.hero-copy{position:relative;z-index:1}
+h1{font-size:clamp(38px,4.6vw,52px);line-height:1.06;font-weight:720;letter-spacing:-.043em;text-wrap:balance}
+.lead{max-width:447px;color:#b1bac4;font-size:clamp(17px,1.6vw,19px);font-weight:400;line-height:1.54;letter-spacing:-.014em;margin-top:24px;text-wrap:pretty}
+.market-chart{
+  min-width:0;
+  aspect-ratio:16/9;
+  margin:0 -4px 0 -12px;
+  overflow:hidden;
+  -webkit-mask-image:radial-gradient(ellipse 66% 64% at 51% 50%,#000 34%,rgba(0,0,0,.92) 49%,rgba(0,0,0,.5) 65%,transparent 80%);
+  mask-image:radial-gradient(ellipse 66% 64% at 51% 50%,#000 34%,rgba(0,0,0,.92) 49%,rgba(0,0,0,.5) 65%,transparent 80%);
+}
+.market-chart img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 40%;
+  filter:saturate(.28) brightness(.84);
+}
+.research{
+  border-top:1px solid var(--border);
+  padding:35px 0 42px;
+  font-size:17px;
+  line-height:1.68;
+  letter-spacing:-.009em;
+  color:var(--muted);
+  text-wrap:pretty;
+}
+.insight{margin-top:22px;font-size:17px;color:#cbd2d9}
+footer{padding-top:16px;border-top:1px solid #222930;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#9aa1aa}
+.top{justify-content:flex-end;min-width:44px;gap:10px}
+.top span{font-size:17px}
+@media(min-width:761px) and (max-width:940px){.hero{grid-template-columns:52fr 48fr}.lead{font-size:16px}.market-chart{margin-inline:0}.research,.insight{font-size:16px}}
+@media(max-width:760px){
+html{scroll-padding-top:134px}.wrap{max-width:600px;padding:18px 20px}.nav{top:12px}.nav::before{height:13px}
+.header{padding:8px 14px;font-size:12px}.logo,.logo img{width:90px;height:44px}
+.back{margin-top:5px;padding-left:2px;min-height:48px}
+.hero{display:block;min-height:0;padding:18px 0 22px}
+h1{font-size:clamp(28px,8.65vw,44px);line-height:1.07;letter-spacing:-.038em}
+.lead{margin-top:17px;font-size:16px;max-width:34em;line-height:1.52}
+.market-chart{margin:17px auto 0;width:100%}
+.research{padding:24px 0 31px;font-size:15px;line-height:1.62}
+.insight{margin-top:18px;font-size:16px}
+footer,.top{font-size:12px}footer{padding-top:9px}
+}
+@media(max-width:365px){.wrap{padding-inline:16px}.lead,.research{font-size:14.5px}.insight{font-size:15px}footer,.top{font-size:11px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}.back,.back span,.top,.top span,.header{transition:transform .24s ease,color .24s ease,background-color .24s ease,border-color .24s ease}
+.back:hover span{transform:translateX(-3px)}.top:hover span{transform:translateY(-3px)}
+.header:hover{transform:scale(1.01);border-color:#46505b}
+}
+.top:hover,.back:hover{color:var(--text)}
