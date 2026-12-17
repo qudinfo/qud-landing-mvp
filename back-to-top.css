@@ -1,55 +1,82 @@
+/* Match the bottom row of About QUD on every public page. */
+:root {
+  --qud-footer-bottom: 24px;
+  --qud-footer-gap: 42px;
+}
+
 .qud-footer-row {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 24px;
-}
-
-.qud-footer-row > nav {
-  flex: 1 1 auto;
-}
-
-.qud-page-end {
-  margin-top: 32px;
-  padding-top: 12px;
+  justify-content: space-between;
+  gap: 12px;
   border-top: 1px solid #222930;
+  padding: 16px 0 0;
+  color: #9aa1aa;
+  font: 400 13px/1.55 Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
 }
 
-.qud-back-top {
+.qud-footer-row > a {
   display: flex;
-  width: fit-content;
-  min-height: 48px;
-  margin-inline-start: auto;
   align-items: center;
+  min-height: 48px;
+  text-decoration: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+.qud-footer-row .qud-back-top {
+  flex: none;
+  justify-content: flex-end;
   gap: 10px;
-  color: #9aa1aa;
-  font-size: 13px;
+  min-width: 44px;
   font-weight: 500;
   line-height: 1;
-  text-decoration: none;
   white-space: nowrap;
 }
 
-.qud-footer-row .qud-back-top > span {
-  color: inherit;
-  font-size: 17px;
-}
+.qud-back-top > span { font-size: 17px; }
+.qud-footer-row > a:is(:hover, :focus-visible) { color: #f0f1f3; }
+.qud-footer-row > a:focus-visible { outline: 2px solid #aeb8c2; outline-offset: 3px; border-radius: 6px; }
 
-.qud-back-top:is(:hover, :focus-visible) { color: #f0f1f3; }
-.qud-back-top:focus-visible { outline: 2px solid #aeb8c2; outline-offset: 3px; border-radius: 6px; }
+/* Home and product pages already have their own content containers. */
+.site-footer, .qud-product-page, .qud-info-page { padding-bottom: var(--qud-footer-bottom); }
+.site-footer .qud-footer-row, .qud-page-end { margin-top: var(--qud-footer-gap); }
+
+/* Keep short pages bottom-aligned without covering the page when it scrolls. */
+.qud-info-page, .qud-industry-page, .qud-about-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.qud-info-page > main, .qud-industry-page > main, .qud-about-page > main {
+  flex: 1 0 auto;
+  margin-block: 0;
+}
+.qud-info-page .qud-footer-row { margin-top: 16px; }
+.qud-industry-page > .qud-footer-row {
+  margin-block: 0;
+  padding-bottom: var(--qud-footer-bottom);
+}
+.qud-industry-page > .industry-home,
+.qud-industry-page > .industry-home + .qud-footer-row { width: min(1320px, 94%); }
+.qud-industry-page > .industry-home,
+.qud-industry-page .related { padding-bottom: var(--qud-footer-gap); }
 
 @media (max-width: 760px) {
-  .qud-back-top { font-size: 12px; }
-  .qud-footer-row > nav { flex-basis: 100%; }
+  :root { --qud-footer-bottom: 18px; --qud-footer-gap: 31px; }
+  .qud-footer-row { font-size: 12px; padding-top: 9px; }
 }
 
 @media (max-width: 365px) {
-  .qud-back-top { font-size: 11px; }
+  .qud-footer-row { font-size: 11px; }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   html#top:target { scroll-behavior: smooth; }
-  .qud-back-top { transition: color .24s ease; }
+  .qud-footer-row > a { transition: color .24s ease; }
   .qud-back-top > span { transition: transform .24s ease; }
   .qud-back-top:hover > span { transform: translateY(-3px); }
 }
