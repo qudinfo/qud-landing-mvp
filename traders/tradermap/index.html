@@ -1252,6 +1252,12 @@ html{scroll-padding-top:172px}
 }
 </script>
 <link rel="stylesheet" href="/back-to-top.css?v=2">
+<style>
+@media (max-width: 760px) {
+  .qud-footer-in-view .risk-launcher { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .qud-footer-in-view .risk-launcher:not(.is-preview-open):not(:focus-within) { visibility: hidden; }
+}
+</style>
 </head>
 <body><div class="container qud-product-page">
 <div class="page-navigation">
@@ -1565,6 +1571,13 @@ QUD provides analytical infrastructure for independent traders. Past performance
   <span>QUD Capital &amp; Strategies</span>
   <a class="qud-back-top" href="#top">back to top<span aria-hidden="true">↑</span></a>
 </footer>
+<script>
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    document.body.classList.toggle('qud-footer-in-view', entry.isIntersecting);
+  }).observe(document.querySelector('.qud-page-end'));
+}
+</script>
 
 <script src="./trader-leads.js?v=5"></script>
 <script>
