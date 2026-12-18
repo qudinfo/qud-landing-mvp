@@ -40,35 +40,12 @@
 </script>
 <style>
 :root{--bg:#090b0d;--panel:#101317;--border:#22272d;--text:#f3f4f6;--muted:#9aa1aa;--accent:#d8a24b}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}.container{max-width:1100px;margin:auto;padding:40px 24px}.section{padding:45px 0;border-bottom:1px solid var(--border)}.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:26px;margin-top:20px}h1{font-size:52px;line-height:1.05;margin:0}h2{font-size:28px}p{line-height:1.6}.small{color:var(--muted);font-size:14px}.header{display:flex;justify-content:space-between;padding:22px 0 45px;border-bottom:1px solid var(--border)}.header a{color:var(--muted);text-decoration:none}.why{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}.metric{padding:20px 0;border-bottom:1px solid var(--border)}.metric:last-child{border-bottom:none}.calculator{display:grid;gap:22px}.access-layout{
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}.container{max-width:1100px;margin:auto;padding:40px 24px}.section{padding:45px 0;border-bottom:1px solid var(--border)}.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:26px;margin-top:20px}h1{font-size:52px;line-height:1.05;margin:0}h2{font-size:28px}p{line-height:1.6}.small{color:var(--muted);font-size:14px}.header{display:flex;justify-content:space-between;padding:22px 0 45px;border-bottom:1px solid var(--border)}.header a{color:var(--muted);text-decoration:none}.why{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}.metric{padding:20px 0;border-bottom:1px solid var(--border)}.metric:last-child{border-bottom:none}.access-layout{
 display:grid;
 grid-template-columns:1fr 1fr;
 gap:70px;
 align-items:center;
-}.control{margin-bottom:18px}.range{
-width:100%;
-height:4px;
-appearance:none;
-background:#3a4048;
-border-radius:4px;
 }
-
-.range::-webkit-slider-thumb{
-appearance:none;
-width:14px;
-height:14px;
-background:#a5adb8;
-border-radius:50%;
-cursor:pointer;
-}
-
-.range::-moz-range-thumb{
-width:14px;
-height:14px;
-background:#a5adb8;
-border-radius:50%;
-cursor:pointer;
-}.range-value{float:right}.value{font-size:32px;color:var(--accent);font-weight:700}
 
 .access-price{
 display:inline-block;
@@ -356,171 +333,37 @@ line-height:1.6;
 }
 
   
-.calculator label,
-.calculator .range-value,
-.calculator p{
-color:#9aa1aa;
+.capital-title{
+  font-size:clamp(20px,min(7.5vw - 3.6px,2.1vw + 17.5px),42px);
+  line-height:1.12;
+  letter-spacing:-.025em;
+}
+.capital-observation{padding:48px 0}
+.capital-observation h2{margin:0;line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.capital-observation h3{margin:0 0 8px;font-size:16px;line-height:1.32;font-weight:600;letter-spacing:-.012em;text-wrap:balance}
+.capital-observation p{margin:0;font-size:14px;line-height:1.58;color:var(--muted);text-wrap:pretty}
+.capital-observation .observation-lead{margin:16px 0 34px;font-size:15px;line-height:1.6;color:var(--accent);max-width:980px}
+.observation-content{display:grid;grid-template-columns:minmax(0,1fr) min(46.2%,486px);gap:22px clamp(36px,5vw,68px)}
+.observation-portfolio{grid-column:2;grid-row:1/5;align-self:center;min-width:0;margin:0}
+.observation-portfolio img{display:block;width:100%;height:auto;padding:10px 20px 8px;background:#090b0d;border:1px solid var(--border);border-radius:14px}
+.observation-portfolio figcaption{margin-top:13px;font-size:10px;line-height:1.5;text-align:center;color:var(--muted);text-wrap:balance}
+@media(hover:hover) and (pointer:fine){
+  .observation-portfolio img:hover{border-color:#69727d;background:rgba(25,30,35,.92)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .observation-portfolio img{transition:transform .24s ease,border-color .24s ease,background-color .24s ease}
+  .observation-portfolio img:hover{transform:scale(1.035)}
+}
+@media(max-width:850px){
+  .capital-observation{padding:42px 0}
+  .capital-observation h2{font-size:clamp(23px,6.45vw,28px)}
+  .capital-observation .observation-lead{margin:14px 0 26px;font-size:14px}
+  .observation-content{grid-template-columns:100%;gap:22px}
+  .observation-portfolio{grid-column:auto;grid-row:auto;width:min(100%,500px);margin:0 auto 3px}
+  .observation-portfolio img{padding:6px clamp(8px,2.6vw,16px) 4px}
+  .observation-portfolio figcaption{margin-top:10px}
 }
 
-.calculator-controls{
-display:grid;
-gap:22px;
-}
-
-.calculator .control{
-display:grid;
-gap:14px;
-margin:0;
-}
-
-.calculator .control label{
-color:var(--muted);
-font-size:10px;
-font-weight:700;
-letter-spacing:.08em;
-text-transform:uppercase;
-}
-
-.calculator-scale{
-display:flex;
-justify-content:space-between;
-gap:16px;
-color:var(--muted);
-font-size:10px;
-}
-
-.calculator-result{
-padding-top:26px;
-border-top:1px solid var(--border);
-}
-
-.calculator-kicker{
-display:block;
-color:var(--muted);
-font-size:11px;
-font-weight:700;
-letter-spacing:.08em;
-text-transform:uppercase;
-}
-
-.calculator-result .value{
-display:block;
-margin-top:12px;
-font-size:clamp(32px,5vw,49px);
-line-height:1;
-letter-spacing:-.04em;
-}
-
-#strategyLevel{
-background:linear-gradient(to right,rgba(58,64,72,.08) 0%,rgba(58,64,72,.10) 10%,rgba(58,64,72,.14) 20%,rgba(58,64,72,.22) 29.3%,rgba(58,64,72,.42) 34%,rgba(58,64,72,.70) 37%,#3a4048 39.4%,#3a4048 100%);
-}
-
-.earnings-calculator{
-margin-top:24px;
-}
-
-.calculator-offer-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:20px;
-align-items:stretch;
-}
-
-.calculator-offer-grid .card{
-margin-top:0;
-padding:22px;
-}
-
-.calculator-column>.card,
-.private-capital-summary{
-height:100%;
-}
-
-.owner-scenario-card h3,
-.private-capital-summary h3{
-margin:0;
-font-size:21px;
-letter-spacing:.03em;
-}
-
-.owner-scenario-card .calculator{
-margin-top:24px;
-}
-
-.private-capital-summary{
-display:flex;
-flex-direction:column;
-}
-
-.private-capital-intro{
-margin:10px 0 0;
-color:var(--muted);
-font-size:12px;
-line-height:1.55;
-}
-
-.private-capital-metrics{
-margin-top:20px;
-padding:18px 0;
-border-top:1px solid var(--border);
-border-bottom:1px solid var(--border);
-}
-
-.private-capital-metric+.private-capital-metric{
-margin-top:16px;
-}
-
-.private-capital-metric strong,
-.private-capital-metric span{
-display:block;
-}
-
-.private-capital-metric strong{
-color:var(--accent);
-font-size:24px;
-line-height:1;
-letter-spacing:-.04em;
-}
-
-.private-capital-metric .private-capital-money{
-font-size:29px;
-}
-
-.private-capital-metric strong sup{
-position:relative;
-top:-.25em;
-font-size:.42em;
-}
-
-.private-capital-metric span{
-margin-top:10px;
-color:var(--muted);
-font-size:10px;
-font-weight:700;
-letter-spacing:.08em;
-text-transform:uppercase;
-}
-
-.private-capital-note{
-margin:20px 0 0;
-color:var(--muted);
-font-size:12px;
-line-height:1.6;
-}
-
-.private-capital-footnote{
-margin:14px 0 0;
-color:#6f7782;
-font-size:10px;
-line-height:1.5;
-}
-
-.potential-disclaimer{
-margin:14px 0 0;
-color:var(--muted);
-font-size:11px;
-line-height:1.6;
-}
 @media(max-width:760px){
 
 h1{
@@ -528,8 +371,6 @@ font-size:34px;
 }
   
 .why,
-.calculator,
-.calculator-offer-grid,
 .access-layout,
 .faq-layout{
 grid-template-columns:1fr;
@@ -644,7 +485,7 @@ html{scroll-padding-top:172px}
         "@type": "Audience",
         "audienceType": "Инвесторы"
       },
-      "description": "Исследовательский доступ QUD позволяет инвесторам сравнить доходность и просадки стратегий независимых трейдеров и протестировать выбранную стратегию на виртуальном счёте. После подключения брокерского счёта инвестора QUD воспроизводит только те сделки, которые соответствуют согласованным лимитам риска.",
+      "description": "Исследовательский доступ QUD позволяет инвесторам сравнить доходность и просадки стратегий независимых трейдеров и протестировать выбранную стратегию на виртуальном счёте. На брокерском счёте инвестора QUD воспроизводит только те сделки, которые соответствуют согласованным лимитам риска.",
       "offers": {
         "@type": "Offer",
         "name": "Исследовательский доступ QUD",
@@ -679,53 +520,34 @@ html{scroll-padding-top:172px}
   <div class="header"><div class="header-brand"><b><a href="/ru/" aria-label="Главная страница QUD">QUD</a></b></div><span class="small">ДОСТУП ИНВЕСТОРА</span></div>
   <a class="header-home-back" href="/ru/" aria-label="Назад на главную страницу"><span aria-hidden="true">←</span>назад</a>
 </div>
-<div class="section"><h1>Изучите стратегии независимых трейдеров, прежде чем подключить их к своему капиталу</h1></div>
+<div class="section"><h1 class="capital-title">Среда для анализа<br> инвестиционных стратегий</h1></div>
 <div class="section"><div class="why"><div><h2>Инвестиционные исследования</h2><p class="small">QUD экономит ваше время на поиске и анализе стратегий независимых трейдеров на мировых рынках. Мы простым языком объясняем, как работает каждая стратегия, какие результаты она показала и с какими рисками связана.</p></div><div><div class="metric"><b>Метод наблюдения</b><p class="small">Собственная система наблюдения QUD фиксирует решения трейдера, его действия по управлению риском и изменения стратегии в ходе реальной торговли.</p></div><div class="metric"><b>История наблюдения</b><p class="small">Мы непрерывно наблюдаем за каждой стратегией. Накопленные данные позволяют изучить её особенности и поведение в разных рыночных условиях.</p></div><div class="metric"><b>Виртуальное наблюдение</b><p class="small">Прежде чем задействовать собственные средства, владелец капитала может оценить результаты и поведение стратегии на виртуальном счёте.</p></div></div></div></div>
-<div class="section"><h2>Сценарная модель капитала</h2><p class="small">Модель показывает возможный результат за месяц с учётом выбранных параметров и за вычетом платежей. Расчёт приведён для примера и не служит прогнозом.</p>
-<div class="earnings-calculator">
-<div class="calculator-offer-grid">
-<div class="calculator-column">
-<div class="card owner-scenario-card">
-<div class="calculator">
-<div class="calculator-controls">
-<div class="control">
-<label for="capital">Капитал</label>
-<input id="capital" class="range" type="range" min="4500" max="25000" step="500" value="10000">
-<div class="calculator-scale"><span>$4 500</span><span id="capitalCurrent">$10 000</span></div>
-</div>
-<div class="control">
-<label for="change">Среднее изменение за прошлые периоды</label>
-<input id="change" class="range" type="range" min="1" max="5" step="0.1" value="3">
-<div class="calculator-scale"><span id="changeProfitStart">+1,0%</span><span id="changeCurrent">3%</span></div>
-</div>
-<div class="control">
-<label for="strategyLevel">Подтверждённый уровень стратегии</label>
-<input id="strategyLevel" class="range" type="range" min="1" max="100" step="1" value="75">
-<div class="calculator-scale"><span>1</span><span id="strategyLevelCurrent">75</span></div>
-</div>
-</div>
-<div class="calculator-result" aria-live="polite">
-<span class="calculator-kicker">Пример расчёта за месяц</span>
-<strong id="result" class="value">+$205</strong>
-</div>
-</div>
-</div>
-</div>
-
-<article class="card private-capital-summary" aria-labelledby="private-capital-heading">
-<h3 id="private-capital-heading">ЧАСТНЫЙ КАПИТАЛ</h3>
-<p class="private-capital-intro">Если размер капитала превышает стандартные лимиты, к отдельным стратегиям QUD можно подключиться на особых условиях. Для каждого инвестора разрабатывается многоуровневая система защиты капитала и контроля рисков.</p>
-<div class="private-capital-metrics">
-<div class="private-capital-metric">
-<strong class="private-capital-money">$50 000+</strong>
-<span>Капитал инвестора</span>
-</div>
-</div>
-<p class="private-capital-note">Каждую заявку рассматриваем индивидуально. Подключение возможно после согласования условий.</p>
-</article>
-</div>
-</div>
-</div>
+<section id="capital-observation" class="section capital-observation" aria-labelledby="observation-title">
+  <h2 id="observation-title">Управление личным капиталом</h2>
+  <p class="observation-lead">QUD объединяет профессиональный опыт независимых трейдеров, инвестиционные исследования и технологии анализа данных, предоставляя частным инвесторам инструменты для самостоятельного формирования инвестиционного портфеля.</p>
+  <div class="observation-content">
+    <div class="observation-topic">
+      <h3>Инвестиционная аналитика</h3>
+      <p>QUD систематизирует большие объёмы торговых данных и с помощью AI выявляет закономерности, влияющие на результаты стратегий. Вы получаете возможность оценивать качество работы специалистов без необходимости самостоятельно анализировать каждую сделку.</p>
+    </div>
+    <div class="observation-topic">
+      <h3>Виртуальный портфель</h3>
+      <p>Распределяйте виртуальный капитал между выбранными стратегиями, определяйте допустимый уровень просадки и наблюдайте за изменением стоимости портфеля на основе реальных торговых результатов.</p>
+    </div>
+    <figure class="observation-portfolio">
+      <img src="./virtual-strategy.svg" alt="Пример виртуального портфеля QUD. Распределено $3 000, доходность +11,30%, результат +$339. Отдельно показана динамика стратегии с 18 сентября по 11 декабря 2026 года. Сентябрь −1,90%, октябрь +5,28%, ноябрь +3,27%, декабрь +3,68%." width="444" height="414" decoding="async">
+      <figcaption>Личный кабинет инвестора · Демонстрационные данные</figcaption>
+    </figure>
+    <div class="observation-topic">
+      <h3>Развитие инвестиционных компетенций</h3>
+      <p>В процессе наблюдения вы приобретаете практический опыт формирования портфеля, оценки рисков и распределения капитала до вложения собственных средств.</p>
+    </div>
+    <div class="observation-topic">
+      <h3>Инвестиционные возможности</h3>
+      <p>Вы самостоятельно определяете, какую часть личного капитала готовы направить на реализацию выбранных стратегий с целью его долгосрочного роста или получения дополнительного дохода.</p>
+    </div>
+  </div>
+</section>
 <div class="section">
 
 <div class="access-layout">
@@ -739,20 +561,16 @@ html{scroll-padding-top:172px}
 </p>
 
 <p class="small">
-Изучите торговые стратегии в закрытой исследовательской среде, прежде чем подключать собственный капитал.
+Изучите торговые стратегии в закрытой исследовательской среде, прежде чем вкладывать собственные средства.
 </p>
 
 <p class="small">
 • Доступ к стратегиям с историей наблюдения QUD.<br>
 • Тестирование стратегий на виртуальном счёте.<br>
 • Анализ торгового процесса и управления риском.<br>
-• Информация о подключении капитала к выбранной стратегии.<br>
-• Сравнение доходности стратегий, глубины и продолжительности просадок.<br>
+• Условия применения стратегии на брокерском счёте.<br>
+• Сравнение доходности и просадок.<br>
 • Регулярное обновление данных по выбранным стратегиям.
-</p>
-
-<p class="small">
-Средства остаются на вашем личном счёте у выбранного брокера. QUD предоставляет исследовательскую среду для изучения стратегий, анализа данных и принятия самостоятельных решений.
 </p>
 
 </div>
@@ -824,7 +642,7 @@ QUD автоматически собирает данные в ходе тор�
 <details class="faq-item" name="faq">
 <summary class="faq-question">
 <span class="faq-index">03</span>
-<span>Где находятся мои деньги после подключения?</span>
+<span>Где хранятся мои средства во время торговли?</span>
 <span class="faq-toggle" aria-hidden="true"></span>
 </summary>
 <div class="faq-answer">
@@ -846,7 +664,7 @@ QUD автоматически собирает данные в ходе тор�
 <details class="faq-item" name="faq">
 <summary class="faq-question">
 <span class="faq-index">05</span>
-<span>Кто исполняет сделки после подключения стратегии?</span>
+<span>Кто исполняет сделки на моём счёте?</span>
 <span class="faq-toggle" aria-hidden="true"></span>
 </summary>
 <div class="faq-answer">
@@ -861,7 +679,7 @@ QUD автоматически собирает данные в ходе тор�
 <span class="faq-toggle" aria-hidden="true"></span>
 </summary>
 <div class="faq-answer">
-Нет. QUD не гарантирует прибыль. Исторические данные и виртуальные сценарии отражают поведение стратегии в прошлом и не позволяют предсказать будущие результаты. До подключения вы самостоятельно оцениваете риски и согласовываете с QUD лимиты риска.
+Нет. QUD не гарантирует прибыль. Исторические данные и виртуальные сценарии отражают поведение стратегии в прошлом и не позволяют предсказать будущие результаты. До начала торговли вы самостоятельно оцениваете риски и согласовываете с QUD лимиты риска.
 </div>
 </details>
 
@@ -883,7 +701,7 @@ QUD автоматически собирает данные в ходе тор�
 <span class="faq-toggle" aria-hidden="true"></span>
 </summary>
 <div class="faq-answer">
-Да. В личном кабинете можно изучить результаты аудитов QUD, историю и риски стратегии, а также наблюдать за её работой на виртуальном счёте без вложения реальных средств. Затем вы сами решаете, подключать ли брокерский счёт.
+Да. В личном кабинете можно изучить результаты аудитов QUD, историю и риски стратегии, а также наблюдать за её работой на виртуальном счёте без вложения реальных средств. Затем вы сами решаете, использовать ли стратегию на своём брокерском счёте.
 </div>
 </details>
 
@@ -905,7 +723,8 @@ QUD автоматически собирает данные в ходе тор�
 </div>
 
 <div class="small disclaimer">
-QUD предоставляет инфраструктуру наблюдения, анализа и контроля риска. Исторические данные и виртуальные сценарии предназначены для исследований и не гарантируют доходности. Торговля на финансовых рынках связана с риском частичной или полной потери капитала. Владелец капитала самостоятельно решает, подключать ли стратегию.
+QUD предоставляет инфраструктуру наблюдения, анализа и контроля риска. Исторические данные и виртуальные сценарии предназначены для исследований и не гарантируют доходности.<br>
+Торговля на финансовых рынках связана с риском частичной или полной потери капитала. Владелец капитала самостоятельно решает, применять ли стратегию.
 </div>
 
 <footer class="qud-footer-row qud-page-end">
@@ -935,83 +754,6 @@ QUD предоставляет инфраструктуру наблюдения
 </div>
 
 <script>
-function calc(resetToProfitStart=false){
-
-const PROTECTED_ACCESS = 50;
-const tiers = [
-{min:40,max:49,label:'Room 40–49',price:30},
-{min:50,max:59,label:'Room 50–59',price:35},
-{min:60,max:69,label:'Room 60–69',price:40},
-{min:70,max:79,label:'Room 70–79',price:45},
-{min:80,max:89,label:'Elite 80–89',price:60},
-{min:90,max:100,label:'Elite 90–100',price:70}
-];
-
-const c = +capital.value;
-const level = +strategyLevel.value;
-const tier = tiers.find(item=>level>=item.min&&level<=item.max) || tiers[0];
-const fees = PROTECTED_ACCESS + tier.price;
-const breakEvenRate = fees / c * 100;
-const firstProfitRate = Math.min(5,Math.floor((breakEvenRate+1e-9)*10)/10+0.1);
-
-change.min = firstProfitRate.toFixed(1);
-if(resetToProfitStart||Number(change.value)<firstProfitRate){
-change.value = firstProfitRate.toFixed(1);
-}
-
-const ch = +change.value / 100;
-const gross = c * ch;
-const scenario = gross - fees;
-
-const formatUsd = value=>'$'+Math.round(Math.abs(value)).toLocaleString('ru-RU');
-const signedUsd = value=>(value>=0?'+':'−')+formatUsd(value);
-const formatPercent = value=>Number(value).toFixed(1).replace(/\.0$/,'').replace('.',',')+'%';
-
-result.textContent = signedUsd(scenario);
-capitalCurrent.textContent = '$'+Math.round(c).toLocaleString('ru-RU');
-changeProfitStart.textContent = '+'+firstProfitRate.toFixed(1).replace('.',',')+'%';
-changeCurrent.textContent = Number(change.value)>=5 ? '5%+' : formatPercent(change.value);
-strategyLevelCurrent.textContent = Math.round(level);
-
-};
-
-capital.addEventListener('input',()=>calc(true));
-strategyLevel.addEventListener('input',()=>calc(true));
-change.addEventListener('input',()=>calc(false));
-calc(false);
-
-// Introduce the calculator once, without changing values after user interaction.
-(() => {
-  const panel = document.querySelector('.owner-scenario-card');
-  const sliders = [capital, change, strategyLevel];
-  if (!panel || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let interacted = false;
-  let running = false;
-  sliders.forEach(slider => {
-    ['pointerdown', 'keydown', 'touchstart'].forEach(type => slider.addEventListener(type, () => { interacted = true; }, {passive:true}));
-  });
-  const observer = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting) || running || interacted) return;
-    running = true;
-    observer.disconnect();
-    const targets = sliders.map(slider => Number(slider.value));
-    const starts = sliders.map(slider => Number(slider.min));
-    const startTime = performance.now();
-    const duration = 2400;
-    const animate = now => {
-      if (interacted) return;
-      const progress = Math.min(1, (now - startTime) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      sliders.forEach((slider, i) => { slider.value = starts[i] + (targets[i] - starts[i]) * eased; });
-      calc(false);
-      if (progress < 1) requestAnimationFrame(animate);
-      else { sliders.forEach((slider, i) => { slider.value = targets[i]; }); calc(false); }
-    };
-    requestAnimationFrame(animate);
-  }, {threshold:.65});
-  observer.observe(panel);
-})();
-
 const leadModal = document.getElementById('leadModal');
 const getAccessButton = document.getElementById('getAccessButton');
 const leadModalClose = document.getElementById('leadModalClose');

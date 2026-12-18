@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="444" height="414" viewBox="0 0 444 414" role="img" aria-labelledby="name description" lang="ru">
+  <title id="name">Мой Virtual Portfolio — демонстрационные данные</title>
+  <desc id="description">Распределено $3 000. Доходность виртуального портфеля +11,30%, результат +$339. Отдельно показана динамика стратегии с 18 сентября по 11 декабря 2026 года и доходность по завершённым периодам каждого месяца.</desc>
+  <style>
+    text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#f0f1f3;font-variant-numeric:tabular-nums}
+    .eyebrow{fill:#a1acb6;font-size:12px;letter-spacing:1.55px;font-weight:700}
+    .label{fill:#abb5be;font-size:9px;font-weight:600;letter-spacing:.9px}
+    .amount{font-size:17px;font-weight:600;letter-spacing:-.4px}
+    .heading{font-size:12px;fill:#abb5be;font-weight:600}
+    .axis{font-size:9px;fill:#97a2ac}
+    .rule{stroke:#252c33;stroke-width:1}
+    .month,.rate{font-size:11px}
+    .month{fill:#dce1e6}
+    .rate{font-weight:600;text-anchor:end}
+    .up{fill:#83d9af}
+    .down{fill:#e9837b}
+    @media(max-width:375px){
+      .eyebrow{font-size:13px}
+      .label{font-size:11.5px;letter-spacing:.55px}
+      .amount{font-size:20px}
+      .heading{font-size:14.5px}
+      .axis{font-size:11.5px}
+      .month,.rate{font-size:13px}
+    }
+  </style>
+  <g>
+    <text class="eyebrow" x="1" y="20">МОЙ VIRTUAL PORTFOLIO</text>
+    <g>
+      <text class="label" x="1" y="49">РАСПРЕДЕЛЕНО</text>
+      <text class="amount" x="1" y="72">$3 000</text>
+    </g>
+    <g text-anchor="middle">
+      <text class="label" x="222" y="49">ДОХОДНОСТЬ</text>
+      <text class="amount up" x="222" y="72">+11,30%</text>
+    </g>
+    <g text-anchor="end">
+      <text class="label" x="443" y="49">РЕЗУЛЬТАТ</text>
+      <text class="amount up" x="443" y="72">+$339</text>
+    </g>
+    <path class="rule" d="M0 91.5H444"/>
+  </g>
+  <g>
+    <text class="heading" x="1" y="118">Динамика стратегии</text>
+    <text class="axis" x="442" y="118" text-anchor="end">Накопительный результат, %</text>
+    <path class="rule" d="M51 139H441 M51 166H441 M51 193H441 M51 220H441 M51 247H441"/>
+    <g text-anchor="end">
+      <text class="axis" x="43" y="142.5">12,08%</text>
+      <text class="axis" x="43" y="169.5">8,21%</text>
+      <text class="axis" x="43" y="196.5">4,34%</text>
+      <text class="axis" x="43" y="223.5">0,47%</text>
+      <text class="axis" x="43" y="250.5">−3,40%</text>
+    </g>
+    <defs>
+      <polyline id="history" points="51,221.26 83.5,236.54 116,236.33 148.5,221.23 181,204.92 213.5,216.71 246,200.37 278.5,205.29 311,193.46 343.5,176.85 376,176.86 408.5,153.71 441,149.44"/>
+    </defs>
+    <path d="M51 221.26L83.5 236.54L116 236.33L148.5 221.23L181 204.92L213.5 216.71L246 200.37L278.5 205.29L311 193.46L343.5 176.85L376 176.86L408.5 153.71L441 149.44V247H51Z" fill="#bbc5ce" fill-opacity=".12"/>
+    <path d="M51 223.2H441" stroke="#78818b" stroke-dasharray="4 4"/>
+    <use href="#history" fill="none" stroke="#c4cbd2" stroke-width="1.5" stroke-linejoin="round"/>
+    <g fill="#cbd2d9">
+      <circle cx="51" cy="221.26" r="2.2"/>
+      <circle cx="83.5" cy="236.54" r="2.2"/>
+      <circle cx="116" cy="236.33" r="2.2"/>
+      <circle cx="148.5" cy="221.23" r="2.2"/>
+      <circle cx="181" cy="204.92" r="2.2"/>
+      <circle cx="213.5" cy="216.71" r="2.2"/>
+      <circle cx="246" cy="200.37" r="2.2"/>
+      <circle cx="278.5" cy="205.29" r="2.2"/>
+      <circle cx="311" cy="193.46" r="2.2"/>
+      <circle cx="343.5" cy="176.85" r="2.2"/>
+      <circle cx="376" cy="176.86" r="2.2"/>
+      <circle cx="408.5" cy="153.71" r="2.2"/>
+      <circle cx="441" cy="149.44" r="2.2"/>
+    </g>
+    <text class="axis" x="51" y="265">18.09.2026</text>
+    <text class="axis" x="246" y="265" text-anchor="middle">30.10.2026</text>
+    <text class="axis" x="442" y="265" text-anchor="end">11.12.2026</text>
+  </g>
+  <path class="rule" d="M0 279.5H444"/>
+  <g>
+    <text class="heading" x="1" y="304">Доходность по месяцам</text>
+    <g>
+      <text class="month" x="1" y="329">Декабрь 2026</text>
+      <text class="month" x="1" y="352">Ноябрь 2026</text>
+      <text class="month" x="1" y="375">Октябрь 2026</text>
+      <text class="month" x="1" y="398">Сентябрь 2026</text>
+    </g>
+    <text class="rate up" x="192" y="329">+3,68%</text>
+    <text class="rate up" x="192" y="352">+3,27%</text>
+    <text class="rate up" x="192" y="375">+5,28%</text>
+    <text class="rate down" x="192" y="398">−1,90%</text>
+    <g transform="translate(296.5 0) scale(.9 1)" fill="#59b779">
+      <path stroke="#64717d" d="M0 319.5v11 M0 342.5v11 M0 365.5v11 M0 388.5v11"/>
+      <rect x=".5" y="322.5" width="100.36" height="5" rx="1.3"/>
+      <rect x=".5" y="345.5" width="89.18" height="5" rx="1.3"/>
+      <rect x=".5" y="368.5" width="144" height="5" rx="1.3"/>
+      <rect x="-52.32" y="391.5" width="51.82" height="5" rx="1.3" fill="#d0645c"/>
+    </g>
+  </g>
+</svg>
