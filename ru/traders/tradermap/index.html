@@ -7,7 +7,7 @@
 <meta property="og:site_name" content="QUD Capital &amp; Strategies" />
 <meta property="og:url" content="https://fx-qud.com/ru/traders/tradermap/" />
 <meta property="og:title" content="Trader Map · QUD" />
-<meta property="og:description" content="Сохраняйте контроль над своими стратегиями и алгоритмами. Узнайте, как монетизировать их через подписки инвесторов." />
+<meta property="og:description" content="Сохраняйте авторство и контроль над торговыми стратегиями и алгоритмами. Подтверждённая история сделок поможет показать инвесторам вашу квалификацию и монетизировать стратегии." />
 <meta property="og:image" content="https://fx-qud.com/assets/social/ru/trader-map.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
@@ -15,7 +15,7 @@
 <meta property="og:image:alt" content="QUD Trader Map — Подтвердите историю торговли. Свечной график на графитовом фоне." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Trader Map · QUD" />
-<meta name="twitter:description" content="Сохраняйте контроль над своими стратегиями и алгоритмами. Узнайте, как монетизировать их через подписки инвесторов." />
+<meta name="twitter:description" content="Сохраняйте авторство и контроль над торговыми стратегиями и алгоритмами. Подтверждённая история сделок поможет показать инвесторам вашу квалификацию и монетизировать стратегии." />
 <meta name="twitter:image" content="https://fx-qud.com/assets/social/ru/trader-map-x.jpg" />
 <meta name="twitter:image:alt" content="QUD Trader Map — Подтвердите историю торговли. Свечной график на графитовом фоне." />
 <meta name="description" content="Сохраняйте авторство и контроль над торговыми стратегиями и алгоритмами. Подтверждённая история сделок поможет показать инвесторам вашу квалификацию и монетизировать стратегии." />
@@ -656,7 +656,6 @@ line-height:1.55;
 margin-top:20px;
 padding:18px 0;
 border-top:1px solid var(--border);
-border-bottom:1px solid var(--border);
 }
 
 .private-capital-metric+ .private-capital-metric{
@@ -679,10 +678,11 @@ letter-spacing:-.04em;
 font-size:29px;
 }
 
-.private-capital-metric strong sup{
-position:relative;
-top:-.25em;
-font-size:.42em;
+.private-capital-metric .trader-share{
+font-size:18px;
+font-weight:400;
+line-height:1.25;
+letter-spacing:normal;
 }
 
 .private-capital-metric span{
@@ -698,15 +698,8 @@ text-transform:uppercase;
 font-size:9px;
 }
 
-.private-capital-note{
-margin:20px 0 0;
-color:var(--muted);
-font-size:12px;
-line-height:1.6;
-}
-
 .private-capital-footnote{
-margin:14px 0 0;
+margin:auto 0 0;
 color:#6f7782;
 font-size:10px;
 line-height:1.5;
@@ -1223,7 +1216,7 @@ html{scroll-padding-top:172px}
         "@type": "Audience",
         "audienceType": "Независимые трейдеры и разработчики торговых алгоритмов"
       },
-      "description": "Trader Map от QUD помогает независимым трейдерам и разработчикам торговых алгоритмов формировать подтверждённую историю торговли, анализировать риски и демонстрировать инвесторам свою квалификацию. Авторы сохраняют контроль над стратегиями и могут монетизировать их за счёт активных подписок инвесторов.",
+      "description": "Trader Map от QUD помогает независимым трейдерам и разработчикам алгоритмов формировать подтверждённую историю торговли, анализировать риски и демонстрировать инвесторам свою квалификацию. Трейдеры сохраняют авторство и контроль над своими стратегиями и алгоритмами. Они могут монетизировать стратегии, которые выбирают инвесторы. По итогам индивидуального отбора QUD может предложить трейдеру долгосрочный контракт на управление капиталом.",
       "offers": {
         "@type": "Offer",
         "name": "TDA Basic",
@@ -1277,11 +1270,11 @@ html{scroll-padding-top:172px}
   </h1>
 </div>
 <div class="section">
-<ol class="trader-path" aria-label="Путь трейдера в QUD">
+<ol id="trader-path" class="trader-path" aria-label="Путь трейдера в QUD">
 <li><article class="path-card"><h2>СТАРТ</h2><div id="path-start" class="path-copy"><p class="small">Вы сохраняете авторство и контроль над своими стратегиями и алгоритмами. QUD анализирует ваши торговые решения на основе реальных сделок.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-start" aria-label="Развернуть карточку «Старт»"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
 <li><article class="path-card"><h2>ИСТОРИЯ</h2><div id="path-history" class="path-copy"><p class="small">Формируйте подтверждённую историю торговли. В еженедельных отчётах вы увидите, какие закономерности выявил AI в торговых данных и как риск на сделку связан с результатом.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-history" aria-label="Развернуть карточку «История»"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
 <li><article class="path-card"><h2>СТАТУС</h2><div id="path-status" class="path-copy"><p class="small">QUD изучает устойчивость результатов и дисциплину управления рисками. После включения стратегии в реестр инвесторы могут изучить её профиль.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-status" aria-label="Развернуть карточку «Статус»"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
-<li><article class="path-card"><h2>ДОХОД</h2><div id="path-income" class="path-copy"><p class="small">Ваша профессиональная квалификация может стать источником регулярного дохода, когда инвесторы выбирают ваши стратегии.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-income" aria-label="Развернуть карточку «Доход»"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
+<li><article class="path-card"><h2>ДОХОД</h2><div id="path-income" class="path-copy"><p class="small">Монетизируйте свою стратегию, сохраняя авторство и контроль над ней. QUD может предложить вам долгосрочный контракт и место в команде трейдеров.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-income" aria-label="Развернуть карточку «Доход»"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
 </ol>
 </div>
 <section class="section history-section" aria-labelledby="history-title">
@@ -1289,8 +1282,8 @@ html{scroll-padding-top:172px}
 <div class="history-columns">
 <article class="history-column">
 <h3>TDA TRIAL</h3>
-<div class="history-price">Бесплатно</div>
-<p class="small history-description">Первая неделя наблюдения. По её итогам вы получите персональный отчёт о том, насколько последовательно вы управляете рисками в торговле.</p>
+<div class="history-price">Без оплаты</div>
+<p class="small history-description">Ознакомительный формат включает неделю наблюдения за вашей торговлей и персональный отчёт о том, насколько последовательно вы управляете рисками.</p>
 </article>
 <div class="history-divider" aria-hidden="true"></div>
 <article class="history-column">
@@ -1299,7 +1292,7 @@ html{scroll-padding-top:172px}
 <p class="small history-description">Еженедельные отчёты помогают отслеживать изменения риска и соблюдение торговых правил. За это время у стратегии формируется подтверждённая история в QUD.</p>
 </article>
 </div>
-<p class="history-note">Чем выше подтверждённый уровень стратегии, тем ниже стоимость TDA Basic. После подключения капитала и начала выплат TDA Basic становится для трейдера бесплатным.</p>
+<p class="history-note">Чем выше подтверждённый уровень стратегии, тем ниже стоимость TDA Basic.<br>После подключения капитала и начала выплат TDA Basic становится для трейдера бесплатным.</p>
 </section>
 <section class="trader-testimonials" aria-label="Отзывы трейдеров">
 <div class="testimonials-head"><svg class="testimonials-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.25 5.5h8.5a3.25 3.25 0 0 1 3.25 3.25v4.5a3.25 3.25 0 0 1-3.25 3.25h-4.9l-3.6 2.7v-2.7a3.25 3.25 0 0 1-3.25-3.25v-4.5A3.25 3.25 0 0 1 7.25 5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.75 16.5v.75A3.25 3.25 0 0 1 12.5 20.5H8.6L5 23v-2.5a3.25 3.25 0 0 1-2-3V13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Отзывы трейдеров</span></div>
@@ -1348,7 +1341,7 @@ html{scroll-padding-top:172px}
 </section>
 <section class="section status-section" aria-labelledby="status-title">
 <h2 id="status-title">Какие возможности открывает статус</h2>
-<p class="small status-intro">По мере подтверждения статуса история торговли становится активом трейдера. Она расширяет доступ к аналитике, возможностям QUD и капиталу.</p>
+<p class="small status-intro">Подтверждённая история торговли открывает вам доступ к более подробной аналитике и помогает инвесторам оценить вашу стратегию.</p>
 <dl class="status-list">
 <div class="status-row">
 <dt>АНАЛИТИКА</dt>
@@ -1368,20 +1361,20 @@ html{scroll-padding-top:172px}
 </div>
 <div class="status-row">
 <dt>ВЫПЛАТЫ</dt>
-<dd>С повышением статуса стратегии стоимость подписки может вырасти. Если стратегию выбирает больше инвесторов, регулярные выплаты трейдеру также могут увеличиться.</dd>
+<dd>Расчётное вознаграждение за месяц зависит от подтверждённого уровня стратегии и числа инвесторов, которые её выбрали.</dd>
 </div>
 </dl>
 <p class="status-note">Статус стратегии нельзя купить. Он формируется на основе подтверждённой истории торговли.</p>
 </section>
 <section class="section" id="trader-calculator" aria-labelledby="trader-calculator-title">
 <h2 id="trader-calculator-title">Потенциал торговой стратегии</h2>
-<p class="small">Подтверждённая история повышает ценность стратегии. Когда владельцы капитала выбирают её, трейдер может получать регулярные выплаты.</p>
+<p class="small">Формируйте подтверждённую историю торговли, монетизируйте свои стратегии и открывайте возможности для профессиональной карьеры в QUD.</p>
 
 <div class="earnings-calculator">
 <div class="calculator-offer-grid">
 <div class="calculator-column">
 <div class="card subscription-potential" aria-labelledby="subscriptions-heading" aria-live="polite">
-<h3 id="subscriptions-heading">ПОДПИСКИ НА СТРАТЕГИЮ</h3>
+<h3 id="subscriptions-heading">МОНЕТИЗАЦИЯ СТРАТЕГИИ</h3>
 <div class="potential-control">
 <div class="potential-slider">
 <div class="calc-control-head"><label for="strategyLevel">Подтверждённый уровень стратегии</label></div>
@@ -1389,36 +1382,35 @@ html{scroll-padding-top:172px}
 <div class="calc-scale"><span>1</span><span>100</span></div>
 </div>
 <div class="potential-slider">
-<div class="calc-control-head"><label for="subscriptions">Активные подключения</label></div>
+<div class="calc-control-head"><label for="subscriptions">Число инвесторов</label></div>
 <input class="range" id="subscriptions" type="range" min="1" max="30" step="1" value="22">
 <div class="calc-scale"><span>1</span><span>30+</span></div>
 </div>
 </div>
 <div class="potential-result">
-<span class="calculator-kicker">Расчётная выплата за месяц</span>
-<strong class="calculator-total" id="subscriptionIncome">$1 020</strong>
+<span class="calculator-kicker">Расчётное вознаграждение в месяц*</span>
+<strong class="calculator-total" id="subscriptionIncome" aria-describedby="estimate-note">$1 020</strong>
 </div>
 </div>
 </div>
 
 <article class="card private-capital-summary" aria-labelledby="private-heading">
-<h3 id="private-heading">PRIVATE CAPITAL</h3>
-<p class="private-capital-intro">Высокий статус и подтверждённая история открывают возможности для работы с более крупным капиталом на новых условиях выплат.</p>
+<h3 id="private-heading">КОНТРАКТ ТРЕЙДЕРА</h3>
+<p class="private-capital-intro">QUD может предложить вам долгосрочный контракт и возможность стать частью профессиональной команды трейдеров платформы, управляя выделенным капиталом.</p>
 <div class="private-capital-metrics">
 <div class="private-capital-metric">
 <strong class="private-capital-money">$50 000+</strong>
-<span>Подключённый капитал</span>
+<span>Капитал в управлении</span>
 </div>
 <div class="private-capital-metric">
-<strong>от 30%<sup>*</sup></strong>
-<span>Доля трейдера</span>
+<strong class="trader-share">Доля прибыли + бонусы</strong>
+<span>Вознаграждение трейдера</span>
 </div>
 </div>
-<p class="private-capital-note">Трейдер получает согласованную долю прибыли от торговли на подключённом капитале.</p>
-<p class="private-capital-footnote">* Условия участия, расчёта и выплат определяются действующими регламентами QUD и могут изменяться в предусмотренном ими порядке.</p>
+<p class="private-capital-footnote">Размер доли от прибыли и условия начисления бонусов определяются индивидуальным контрактом.</p>
 </article>
 </div>
-<p class="potential-disclaimer">Расчёт носит предварительный характер и иллюстрирует возможные выплаты по стратегии. Доход не гарантирован.</p>
+<p class="potential-disclaimer" id="estimate-note">* Расчёт носит ориентировочный характер и не гарантирует выплату указанной суммы.</p>
 </div>
 </section>
 <section class="section trader-actions-section" aria-label="Действия трейдера">
@@ -1435,7 +1427,7 @@ html{scroll-padding-top:172px}
 <button class="trial-modal-close" type="button" aria-label="Закрыть окно" data-trial-close>×</button>
 <span class="trial-modal-kicker">QUD</span>
 <h2 id="trialModalTitle">TDA TRIAL</h2>
-<p class="trial-modal-copy">Первая неделя наблюдения. По её итогам вы получите персональный отчёт о том, насколько последовательно вы управляете рисками в торговле.</p>
+<p class="trial-modal-copy">Ознакомительный формат включает неделю наблюдения за вашей торговлей и персональный отчёт о том, насколько последовательно вы управляете рисками.</p>
 <form class="trial-form" id="trialForm" novalidate>
 <label for="trialEmail">Электронная почта</label>
 <input id="trialEmail" name="email" type="email" maxlength="50" autocomplete="email" required aria-describedby="trialEmailError trialFormStatus">
@@ -1452,7 +1444,7 @@ html{scroll-padding-top:172px}
 </div>
 </div>
   
-<div class="section faq-section">
+<div id="faq" class="section faq-section">
 
 <div class="faq-layout">
 
@@ -1516,22 +1508,22 @@ AI помогает объяснить результаты анализа. На
 <details class="faq-item" name="faq">
 <summary class="faq-question">
 <span class="faq-index">05</span>
-<span>Как трейдер начинает получать выплаты за стратегию?</span>
+<span>Как монетизировать свою стратегию?</span>
 <span class="faq-toggle" aria-hidden="true"></span>
 </summary>
 <div class="faq-answer">
-На стратегию <strong>должен быть реальный спрос со стороны владельцев капитала</strong>. При активных подписках трейдер может получать регулярные выплаты. Стратегиям с необходимой подтверждённой историей может стать доступен Private Capital.
+После включения стратегии в реестр QUD инвесторы могут изучить её торговую историю. Если они выбирают вашу стратегию, вы можете получать <strong>регулярные выплаты</strong>.
 </div>
 </details>
 
 <details class="faq-item" name="faq">
 <summary class="faq-question">
 <span class="faq-index">06</span>
-<span>Что такое Private Capital и когда он становится доступен?</span>
+<span>Как попасть в команду трейдеров QUD?</span>
 <span class="faq-toggle" aria-hidden="true"></span>
 </summary>
 <div class="faq-answer">
-Private Capital — отдельный формат работы со стратегиями, которые прошли необходимый период наблюдения и получили подтверждённый статус QUD. Он предполагает работу с более крупным капиталом. Трейдер получает согласованную долю прибыли. Конкретные условия определяются действующими регламентами QUD.
+QUD рассматривает каждую кандидатуру индивидуально. Фиксированных критериев отбора нет. По долгосрочному контракту вы управляете капиталом от $50 000. В контракте закреплены ваша доля от торговой прибыли и условия начисления бонусов.
 </div>
 </details>
 
@@ -1549,11 +1541,11 @@ Private Capital — отдельный формат работы со страт
 <details class="faq-item" name="faq">
 <summary class="faq-question">
 <span class="faq-index">08</span>
-<span>Гарантируют ли статус QUD и подключение капитала доход?</span>
+<span>Гарантирует ли подтверждённый статус стратегии доход или контракт с QUD?</span>
 <span class="faq-toggle" aria-hidden="true"></span>
 </summary>
 <div class="faq-answer">
-Нет. Подтверждённая история, статус, подписки и доступ к Private Capital не гарантируют будущих результатов торговли или выплат. Доход зависит от дальнейших результатов стратегии, спроса со стороны владельцев капитала и действующих условий QUD.
+Нет. Выплаты зависят от спроса инвесторов на вашу стратегию. Калькулятор показывает примерную сумму за месяц. Решение о том, предложить ли вам контракт, QUD принимает отдельно.
 </div>
 </details>
 

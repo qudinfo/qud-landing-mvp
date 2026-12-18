@@ -7,7 +7,7 @@
 <meta property="og:site_name" content="QUD Capital &amp; Strategies" />
 <meta property="og:url" content="https://fx-qud.com/traders/tradermap/" />
 <meta property="og:title" content="Trader Map · QUD" />
-<meta property="og:description" content="Keep control of your strategies and algorithms. Learn how to monetize them through investor subscriptions." />
+<meta property="og:description" content="Retain ownership and control of your trading strategies and algorithms. A verified track record can help you show investors your skills and monetize your strategies." />
 <meta property="og:image" content="https://fx-qud.com/assets/social/en/trader-map.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
@@ -15,7 +15,7 @@
 <meta property="og:image:alt" content="QUD Trader Map — Build a verified track record. A candlestick chart on a graphite grid." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Trader Map · QUD" />
-<meta name="twitter:description" content="Keep control of your strategies and algorithms. Learn how to monetize them through investor subscriptions." />
+<meta name="twitter:description" content="Retain ownership and control of your trading strategies and algorithms. A verified track record can help you show investors your skills and monetize your strategies." />
 <meta name="twitter:image" content="https://fx-qud.com/assets/social/en/trader-map-x.jpg" />
 <meta name="twitter:image:alt" content="QUD Trader Map — Build a verified track record. A candlestick chart on a graphite grid." />
 <meta name="description" content="Retain ownership and control of your trading strategies and algorithms. A verified track record can help you show investors your skills and monetize your strategies." />
@@ -656,7 +656,6 @@ line-height:1.55;
 margin-top:20px;
 padding:18px 0;
 border-top:1px solid var(--border);
-border-bottom:1px solid var(--border);
 }
 
 .private-capital-metric+ .private-capital-metric{
@@ -679,10 +678,11 @@ letter-spacing:-.04em;
 font-size:29px;
 }
 
-.private-capital-metric strong sup{
-position:relative;
-top:-.25em;
-font-size:.42em;
+.private-capital-metric .trader-share{
+font-size:18px;
+font-weight:400;
+line-height:1.25;
+letter-spacing:normal;
 }
 
 .private-capital-metric span{
@@ -698,15 +698,8 @@ text-transform:uppercase;
 font-size:9px;
 }
 
-.private-capital-note{
-margin:20px 0 0;
-color:var(--muted);
-font-size:12px;
-line-height:1.6;
-}
-
 .private-capital-footnote{
-margin:14px 0 0;
+margin:auto 0 0;
 color:#6f7782;
 font-size:10px;
 line-height:1.5;
@@ -1223,7 +1216,7 @@ html{scroll-padding-top:172px}
         "@type": "Audience",
         "audienceType": "Independent traders and developers of trading algorithms"
       },
-      "description": "QUD’s Trader Map helps independent traders and developers of trading algorithms build a verified track record, analyze risk, and demonstrate their expertise to investors. They retain control of their strategies and can monetize them through active investor subscriptions.",
+      "description": "QUD’s Trader Map helps independent traders and algorithm developers build a verified track record, analyze risk and demonstrate their expertise to investors. Traders retain ownership and control of their strategies and algorithms. They can monetize the strategies investors choose. After reviewing each candidate individually, QUD may offer a long-term contract to manage trading capital.",
       "offers": {
         "@type": "Offer",
         "name": "TDA Basic",
@@ -1277,11 +1270,11 @@ html{scroll-padding-top:172px}
   </h1>
 </div>
 <div class="section">
-<ol class="trader-path" aria-label="The trader journey at QUD">
+<ol id="trader-path" class="trader-path" aria-label="The trader journey at QUD">
 <li><article class="path-card"><h2>START</h2><div id="path-start" class="path-copy"><p class="small">You own and control your strategies and algorithms. QUD analyzes trading decisions based on your actual trades.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-start" aria-label="Expand Start card"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
 <li><article class="path-card"><h2>HISTORY</h2><div id="path-history" class="path-copy"><p class="small">Build a verified track record. Weekly reports reveal patterns identified by AI in your trading data and show how risk per trade relates to performance.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-history" aria-label="Expand History card"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
 <li><article class="path-card"><h2>STATUS</h2><div id="path-status" class="path-copy"><p class="small">QUD examines performance consistency and risk management discipline. Once your strategy enters the registry, investors can review its profile.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-status" aria-label="Expand Status card"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
-<li><article class="path-card"><h2>INCOME</h2><div id="path-income" class="path-copy"><p class="small">Your trading expertise can become a source of recurring income as investors choose to use your strategies.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-income" aria-label="Expand Income card"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
+<li><article class="path-card"><h2>INCOME</h2><div id="path-income" class="path-copy"><p class="small">Monetize your strategy while retaining ownership and control. QUD may also offer you a long-term contract to join its trading team.</p></div><button class="path-toggle" type="button" aria-expanded="false" aria-controls="path-income" aria-label="Expand Income card"><span class="path-arrow" aria-hidden="true"></span></button></article></li>
 </ol>
 </div>
 <section class="section history-section" aria-labelledby="history-title">
@@ -1289,8 +1282,8 @@ html{scroll-padding-top:172px}
 <div class="history-columns">
 <article class="history-column">
 <h3>TDA TRIAL</h3>
-<div class="history-price">Free of charge</div>
-<p class="small history-description">The first week of observation. At the end, the trader receives a personal audit of risk management stability in their trading.</p>
+<div class="history-price">No charge</div>
+<p class="small history-description">During the introductory trial, QUD observes your trading for one week. You then receive a personalized report on how consistently you manage risk.</p>
 </article>
 <div class="history-divider" aria-hidden="true"></div>
 <article class="history-column">
@@ -1299,7 +1292,7 @@ html{scroll-padding-top:172px}
 <p class="small history-description">The trader receives a weekly report and can track risk and discipline, while the strategy builds a verified history within QUD.</p>
 </article>
 </div>
-<p class="history-note">The higher the verified strategy level, the lower the cost of TDA Basic. Once capital is connected and payments begin, TDA Basic is provided to the trader free of charge.</p>
+<p class="history-note">The higher the verified strategy level, the lower the cost of TDA Basic.<br>Once capital is connected and payments begin, TDA Basic is provided to the trader free of charge.</p>
 </section>
 <section class="trader-testimonials" aria-label="Trader testimonials">
 <div class="testimonials-head"><svg class="testimonials-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.25 5.5h8.5a3.25 3.25 0 0 1 3.25 3.25v4.5a3.25 3.25 0 0 1-3.25 3.25h-4.9l-3.6 2.7v-2.7a3.25 3.25 0 0 1-3.25-3.25v-4.5A3.25 3.25 0 0 1 7.25 5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.75 16.5v.75A3.25 3.25 0 0 1 12.5 20.5H8.6L5 23v-2.5a3.25 3.25 0 0 1-2-3V13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Trader testimonials</span></div>
@@ -1348,7 +1341,7 @@ html{scroll-padding-top:172px}
 </section>
 <section class="section status-section" aria-labelledby="status-title">
 <h2 id="status-title">Status opens opportunities</h2>
-<p class="small status-intro">As status is verified, the trading history becomes a working asset for the trader, expanding access to analytics, QUD opportunities and capital.</p>
+<p class="small status-intro">A verified track record gives you access to more detailed analytics and helps investors assess your strategy.</p>
 <dl class="status-list">
 <div class="status-row">
 <dt>ANALYTICS</dt>
@@ -1368,20 +1361,20 @@ html{scroll-padding-top:172px}
 </div>
 <div class="status-row">
 <dt>PAYMENTS</dt>
-<dd>A higher strategy status can increase its subscription value and create opportunities for higher recurring payments as more investors choose the strategy.</dd>
+<dd>Your estimated monthly payout depends on your strategy’s verified level and the number of investors who choose it.</dd>
 </div>
 </dl>
 <p class="status-note">Strategy status cannot be purchased; it is built from verified trading history.</p>
 </section>
 <section class="section" id="trader-calculator" aria-labelledby="trader-calculator-title">
 <h2 id="trader-calculator-title">Trading strategy potential</h2>
-<p class="small">A verified history creates strategy value, while capital owner connections turn that value into regular payments.</p>
+<p class="small">Build a verified trading history, monetize your strategies and explore opportunities for a professional trading career with QUD.</p>
 
 <div class="earnings-calculator">
 <div class="calculator-offer-grid">
 <div class="calculator-column">
 <div class="card subscription-potential" aria-labelledby="subscriptions-heading" aria-live="polite">
-<h3 id="subscriptions-heading">STRATEGY SUBSCRIPTIONS</h3>
+<h3 id="subscriptions-heading">STRATEGY MONETIZATION</h3>
 <div class="potential-control">
 <div class="potential-slider">
 <div class="calc-control-head"><label for="strategyLevel">Verified strategy level</label></div>
@@ -1389,36 +1382,35 @@ html{scroll-padding-top:172px}
 <div class="calc-scale"><span>1</span><span>100</span></div>
 </div>
 <div class="potential-slider">
-<div class="calc-control-head"><label for="subscriptions">Active connections</label></div>
+<div class="calc-control-head"><label for="subscriptions">Number of investors</label></div>
 <input class="range" id="subscriptions" type="range" min="1" max="30" step="1" value="22">
 <div class="calc-scale"><span>1</span><span>30+</span></div>
 </div>
 </div>
 <div class="potential-result">
-<span class="calculator-kicker">Estimated payment / month</span>
-<strong class="calculator-total" id="subscriptionIncome">$1 020</strong>
+<span class="calculator-kicker">Estimated monthly payout*</span>
+<strong class="calculator-total" id="subscriptionIncome" aria-describedby="estimate-note">$1 020</strong>
 </div>
 </div>
 </div>
 
 <article class="card private-capital-summary" aria-labelledby="private-heading">
-<h3 id="private-heading">PRIVATE CAPITAL</h3>
-<p class="private-capital-intro">A strong status and history open access to a new level of payments and capital collaboration.</p>
+<h3 id="private-heading">TRADER CONTRACT</h3>
+<p class="private-capital-intro">QUD may offer you a long-term contract to join its professional trading team and manage capital on the platform.</p>
 <div class="private-capital-metrics">
 <div class="private-capital-metric">
-<strong class="private-capital-money">$50 000+</strong>
-<span>Connected capital</span>
+<strong class="private-capital-money">$50,000+</strong>
+<span>Capital under management</span>
 </div>
 <div class="private-capital-metric">
-<strong>from 30%<sup>*</sup></strong>
-<span>Trader share</span>
+<strong class="trader-share">Profit share + bonuses</strong>
+<span>Trader compensation</span>
 </div>
 </div>
-<p class="private-capital-note">The trader receives an agreed share of the positive result on connected capital.</p>
-<p class="private-capital-footnote">* Participation, calculation and payment terms are governed by QUD’s current regulations and may change in accordance with those regulations.</p>
+<p class="private-capital-footnote">Your profit share and bonus terms are agreed individually and set out in your contract.</p>
 </article>
 </div>
-<p class="potential-disclaimer">The scenario calculation does not guarantee income. Values shown are preliminary and intended to illustrate possible strategy economics.</p>
+<p class="potential-disclaimer" id="estimate-note">* The monthly payout shown is an estimate and is not guaranteed.</p>
 </div>
 </section>
 <section class="section trader-actions-section" aria-label="Trader actions">
@@ -1435,7 +1427,7 @@ Start TDA Trial
 <button class="trial-modal-close" type="button" aria-label="Close dialog" data-trial-close>×</button>
 <span class="trial-modal-kicker">QUD</span>
 <h2 id="trialModalTitle">TDA TRIAL</h2>
-<p class="trial-modal-copy">The first week of observation. At the end, the trader receives a personal audit of risk management stability in their trading.</p>
+<p class="trial-modal-copy">During the introductory trial, QUD observes your trading for one week. You then receive a personalized report on how consistently you manage risk.</p>
 <form class="trial-form" id="trialForm" novalidate>
 <label for="trialEmail">Email</label>
 <input id="trialEmail" name="email" type="email" maxlength="50" autocomplete="email" required aria-describedby="trialEmailError trialFormStatus">
@@ -1452,7 +1444,7 @@ Start TDA Trial
 </div>
 </div>
   
-<div class="section faq-section">
+<div id="faq" class="section faq-section">
 
 <div class="faq-layout">
 
@@ -1516,22 +1508,22 @@ Status is not based on returns alone. QUD uses its own risk management methodolo
 <details class="faq-item" name="faq">
 <summary class="faq-question">
 <span class="faq-index">05</span>
-<span>How does a strategy begin generating payments for a trader?</span>
+<span>How can I monetize my strategy?</span>
 <span class="faq-toggle" aria-hidden="true"></span>
 </summary>
 <div class="faq-answer">
-Each strategy <strong>must have genuine demand from capital owners</strong>. With active connections, traders may receive subscription-based payments, while strategies with the required verified history may access Private Capital.
+Once your strategy is listed in the QUD registry, investors can review its track record. If they choose to use it, you may receive <strong>recurring payments</strong>.
 </div>
 </details>
 
 <details class="faq-item" name="faq">
 <summary class="faq-question">
 <span class="faq-index">06</span>
-<span>What is Private Capital, and when does it become available?</span>
+<span>How can I join QUD’s trading team?</span>
 <span class="faq-toggle" aria-hidden="true"></span>
 </summary>
 <div class="faq-answer">
-Private Capital is a separate arrangement for strategies that have completed the required history stage and achieved verified QUD status. It involves larger connected capital and payment to the trader of an agreed share of positive results. Specific terms are governed by QUD’s current regulations.
+QUD considers each trader individually. There are no fixed selection criteria. Under a long-term contract, you manage at least $50,000 in trading capital. The contract sets your share of trading profits and the terms for bonuses.
 </div>
 </details>
 
@@ -1549,11 +1541,11 @@ No. Traders make their own decisions and retain their style. QUD observes the tr
 <details class="faq-item" name="faq">
 <summary class="faq-question">
 <span class="faq-index">08</span>
-<span>Do QUD status and connected capital guarantee income?</span>
+<span>Does a strategy’s verified status guarantee income or a contract with QUD?</span>
 <span class="faq-toggle" aria-hidden="true"></span>
 </summary>
 <div class="faq-answer">
-No. Verified history, status, subscriptions and Private Capital access do not guarantee future trading results or payments. Income depends on subsequent strategy performance, capital owner demand and QUD’s current terms.
+No. Payments depend on investor demand. The calculator shows an estimate of potential monthly payments. QUD decides separately whether to offer you a contract.
 </div>
 </details>
 
