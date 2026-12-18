@@ -1158,8 +1158,9 @@ html{scroll-padding-top:172px}
 /* Keep the heading height stable while the homepage tagline script loads. */
 .trader-headline{
   overflow:hidden;
-  line-height:1.1;
-  font-size:clamp(26px,(100vw - 48px) / 21,50px);
+  font-size:clamp(20px,min(7.5vw - 3.6px,2.1vw + 17.5px),42px);
+  line-height:1.12;
+  letter-spacing:-.025em;
 }
 .trader-headline [data-hero-tagline-track]{
   display:grid;
@@ -1174,7 +1175,6 @@ html{scroll-padding-top:172px}
 .trader-headline-frame:first-child{grid-area:1/1}
 .trader-headline-frame:nth-child(2):last-child{grid-area:1/1;visibility:hidden}
 @media(max-width:600px){
-  .trader-headline{font-size:clamp(21px,7vw,26px)}
   .trader-headline-frame br{display:none}
 }
 </style>
@@ -1251,6 +1251,143 @@ html{scroll-padding-top:172px}
   .qud-footer-in-view .risk-launcher:not(.is-preview-open):not(:focus-within) { visibility: hidden; }
 }
 </style>
+
+<style>
+/* TDA sample within the existing trading history section */
+.tda-sample {
+  --tda-line:#262e36;
+  --tda-blue:#96b1d1;
+  --tda-green:#74a77d;
+  --tda-yellow:#c7a957;
+  --tda-red:#ca645d;
+  --tda-pad:clamp(20px,2.4vw,30px);
+  margin:36px 0 0;
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+}
+.tda-sheet{
+  padding:22px var(--tda-pad) 21px;
+  background:linear-gradient(115deg,rgba(43,56,69,.1),transparent 72%) #0d1013;
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+@media (hover:hover) and (pointer:fine){
+  .tda-sheet:hover{
+    border-color:#69727d;
+    background-color:rgba(25,30,35,.92);
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .tda-sheet{transition:transform .24s ease,border-color .24s ease,background-color .24s ease}
+  .tda-sheet:hover{transform:scale(1.035)}
+}
+.tda-sample p{margin:0;line-height:1.35}
+.tda-sample figcaption{
+  font-size:11px;line-height:1.5;text-align:center;color:var(--muted);
+  margin-top:12px;text-wrap:balance;
+}
+.tda-sample .tda-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-inline:calc(-1 * var(--tda-pad))}
+.tda-metric{
+  min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);
+  align-items:center;column-gap:12px;row-gap:5px;
+  padding-inline:var(--tda-pad);
+}
+.tda-metric+.tda-metric{border-left:1px solid var(--tda-line)}
+.tda-name,.tda-heading{
+  font-size:11px;line-height:1.3;font-weight:600;
+  letter-spacing:.075em;text-transform:uppercase;color:#acb6c1;
+}
+.tda-name{grid-column:1/-1}
+.tda-metric strong{
+  font-size:23px;line-height:1.12;letter-spacing:-.03em;font-weight:600;
+  white-space:nowrap;
+}
+.tda-spark{justify-self:end;width:min(100%,86px);height:auto;color:var(--tda-blue);overflow:visible}
+.tda-panels{
+  display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+  padding-top:21px;border-top:1px solid var(--tda-line);margin-top:20px;
+}
+.tda-graph{padding-right:var(--tda-pad)}
+.tda-sample .tda-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:20px}
+.tda-heading{font-size:12px;letter-spacing:.065em;color:#c3ccd5}
+.tda-cv{display:flex;align-items:center;gap:10px;font-size:11px;line-height:1.2;color:#b8c2cd;white-space:nowrap}
+.tda-bar{
+  position:relative;display:block;height:6px;border-radius:4px;
+  background:linear-gradient(to right,var(--tda-green) 30%,var(--tda-yellow) 30% 60%,#bb8150 60% 80%,var(--tda-red) 80%);
+}
+.tda-cv .tda-bar{
+  height:4px;width:78px;
+  background:linear-gradient(to right,var(--tda-green) 50%,var(--tda-yellow) 50% 78%,var(--tda-red) 78%);
+}
+.tda-bar::after{
+  content:"";position:absolute;top:50%;left:var(--mark);transform:translate(-50%,-50%);
+  width:3px;height:16px;border-radius:3px;background:#f4eac3;box-shadow:0 0 0 1.5px #0e1114;
+}
+.tda-cv .tda-bar::after{height:11px;width:2px;box-shadow:0 0 0 1px #0e1114}
+.tda-plot{position:relative;margin:19px 2px 0 40px;height:104px}
+.tda-axis{
+  position:absolute;right:calc(100% + 9px);top:-5px;bottom:-5px;
+  display:flex;flex-direction:column;justify-content:space-between;text-align:right;
+  font-size:10px;line-height:10px;color:#99a5b1;
+}
+.tda-plot svg{display:block;width:100%;height:100%;overflow:visible}
+.tda-weeks{margin:9px 2px 0 40px;display:grid;grid-template-columns:repeat(8,1fr);font-size:10px;line-height:1.2;text-align:center;color:#99a5b1}
+.tda-legend{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:15px;color:#adb6c0;font-size:11px;line-height:1.3}
+.tda-legend span{display:inline-flex;align-items:center;gap:6px}
+.tda-legend span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--tda-green)}
+.tda-legend span:nth-child(2)::before{width:13px;border-top:1.5px dashed var(--tda-yellow);height:0;border-radius:0;background:none}
+.tda-legend span:last-child::before{background:var(--tda-red);width:7px;height:7px;border-radius:50%}
+.tda-sample .tda-map{
+  padding-left:var(--tda-pad);border-left:1px solid var(--tda-line);
+  display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:20px;
+  grid-template-rows:20px repeat(4,1fr);align-items:center;
+}
+.tda-map .tda-heading{grid-column:1/-1}
+.tda-dimension{font-size:12px;color:#b2bdc7;font-weight:500;line-height:1.4}
+.tda-map .tda-bar{margin-right:2px}
+.tda-sample-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:940px){
+  .tda-panels{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .tda-metric strong{font-size:21px}
+  .tda-sample .tda-map{column-gap:12px}
+  .tda-legend{column-gap:12px;font-size:10.5px}
+  .tda-name{font-size:10px}
+}
+@media(max-width:760px){
+  .tda-sample{margin-top:28px;--tda-pad:clamp(14px,4.6vw,22px)}
+  .tda-sheet{padding-block:19px 18px;transform-origin:50% 70%}
+  .tda-sample .tda-metrics{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+  .tda-metric:nth-child(3){border-left:0}
+  .tda-metric{column-gap:8px;row-gap:4px}
+  .tda-spark{max-width:70px}
+  .tda-panels{display:block;margin-top:18px;padding-top:16px}
+  .tda-graph{padding-right:0}
+  .tda-heading{font-size:11px}
+  .tda-cv{font-size:10px;gap:7px}
+  .tda-cv .tda-bar{width:54px}
+  .tda-plot{margin-top:16px;height:98px}
+  .tda-weeks,.tda-plot{margin-left:34px}
+  .tda-axis{right:calc(100% + 6px)}
+  .tda-legend{gap:7px 12px;font-size:10px;margin-top:13px}
+  .tda-legend span{gap:4px}
+  .tda-sample .tda-map{
+    margin:17px 0 0;border:0;border-top:1px solid var(--tda-line);
+    grid-template-rows:22px repeat(4,30px);column-gap:22px;padding:14px 0 0;
+  }
+  .tda-bar{height:5px}
+  .tda-bar::after{height:14px}
+  .tda-sample figcaption{font-size:10px;margin-top:10px}
+}
+@media(max-width:370px){
+  .tda-metric strong{font-size:18px}
+  .tda-name{font-size:9.5px;letter-spacing:.02em}
+  .tda-sample .tda-head{gap:4px}
+  .tda-heading{letter-spacing:.035em;font-size:10px}
+  .tda-cv .tda-bar{width:36px}
+  .tda-legend{column-gap:8px}
+  .tda-sample .tda-map{column-gap:15px}
+}
+</style>
 </head>
 <body><div class="container qud-product-page">
 <div class="page-navigation">
@@ -1293,6 +1430,47 @@ html{scroll-padding-top:172px}
 </article>
 </div>
 <p class="history-note">The higher the verified strategy level, the lower the cost of TDA Basic.<br>Once capital is connected and payments begin, TDA Basic is provided to the trader free of charge.</p>
+<figure class="tda-sample" id="tda-report" aria-labelledby="tda-report-caption">
+  <div class="tda-sheet">
+    <p class="tda-metrics">
+      <span class="tda-metric"><span class="tda-name">Win ratio</span><strong>57.5%</strong><svg class="tda-spark" aria-hidden="true" viewBox="0 0 86 24" fill="none"><polyline points="1.0,5.5 12.7,17.3 24.4,13.4 36.1,5.5 47.8,10.2 59.5,9.4 71.2,12.2 82.9,8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82.9" cy="8.5" r="2.35" fill="currentColor"/></svg></span>
+<span class="tda-metric"><span class="tda-name">Profit factor</span><strong>1.86</strong><svg class="tda-spark" aria-hidden="true" viewBox="0 0 86 24" fill="none"><polyline points="1.0,17.6 12.7,12.4 24.4,14.6 36.1,5.2 47.8,9.8 59.5,8.2 71.2,10.2 82.9,6.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82.9" cy="6.8" r="2.35" fill="currentColor"/></svg></span>
+<span class="tda-metric"><span class="tda-name">Average risk</span><strong>0.87%</strong><svg class="tda-spark" aria-hidden="true" viewBox="0 0 86 24" fill="none"><polyline points="1.0,16.5 12.7,16.1 24.4,12.8 36.1,12.5 47.8,10.2 59.5,11.4 71.2,9.6 82.9,9.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82.9" cy="9.8" r="2.35" fill="currentColor"/></svg></span>
+<span class="tda-metric"><span class="tda-name">SL Safe</span><strong>95.0%</strong><svg class="tda-spark" aria-hidden="true" viewBox="0 0 86 24" fill="none"><polyline points="1.0,7.0 12.7,7.0 24.4,15.3 36.1,13.2 47.8,12.0 59.5,15.3 71.2,14.1 82.9,13.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82.9" cy="13.2" r="2.35" fill="currentColor"/></svg></span>
+    </p>
+    <div class="tda-panels">
+      <div class="tda-graph">
+        <p class="tda-head">
+          <span class="tda-heading">Risk consistency</span>
+          <span class="tda-cv">Risk CV 0.17<span class="tda-bar" aria-hidden="true" style="--mark:17.4%"></span></span>
+        </p>
+        <div class="tda-plot" role="img" aria-label="Risk per trade over eight weeks. Two of 40 trades exceeded the normal range, in weeks 5 and 7.">
+          <div class="tda-axis"><span>1.6%</span><span>1.2%</span><span>0.8%</span><span>0.4%</span></div>
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <rect x="0" y="26.46" width="100" height="71.25" fill="#70aa7e" opacity=".095"/>
+    <path d="M0 0.00H100 M0 33.33H100 M0 66.67H100 M0 100.00H100" fill="none" stroke="#293139" vector-effect="non-scaling-stroke"/>
+    <path d="M12.5 0V100 M25.0 0V100 M37.5 0V100 M50.0 0V100 M62.5 0V100 M75.0 0V100 M87.5 0V100" fill="none" stroke="#73828c" stroke-opacity=".14" vector-effect="non-scaling-stroke"/>
+    <path d="M0 62.08H100" fill="none" stroke="var(--tda-yellow)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+    <polyline points="1.25,76.67 3.75,71.67 6.25,57.50 8.75,73.33 11.25,61.67 13.75,66.67 16.25,53.33 18.75,64.17 21.25,81.67 23.75,70.83 26.25,60.00 28.75,57.50 31.25,71.67 33.75,43.33 36.25,53.33 38.75,64.17 41.25,67.50 43.75,56.67 46.25,65.00 48.75,60.83 51.25,70.00 53.75,52.50 56.25,20.00 58.75,55.00 61.25,60.83 63.75,53.33 66.25,68.33 68.75,62.50 71.25,77.50 73.75,81.67 76.25,65.83 78.75,57.50 81.25,43.33 83.75,23.33 86.25,55.83 88.75,69.17 91.25,57.50 93.75,65.83 96.25,55.00 98.75,64.17" stroke="var(--tda-blue)" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke" fill="none"/>
+  </svg>
+  <g stroke="#101418" stroke-width="1.15"><circle cx="1.25%" cy="76.67%" r="2.65" fill="var(--tda-blue)"/><circle cx="3.75%" cy="71.67%" r="2.65" fill="var(--tda-blue)"/><circle cx="6.25%" cy="57.50%" r="2.65" fill="var(--tda-blue)"/><circle cx="8.75%" cy="73.33%" r="2.65" fill="var(--tda-blue)"/><circle cx="11.25%" cy="61.67%" r="2.65" fill="var(--tda-blue)"/><circle cx="13.75%" cy="66.67%" r="2.65" fill="var(--tda-blue)"/><circle cx="16.25%" cy="53.33%" r="2.65" fill="var(--tda-blue)"/><circle cx="18.75%" cy="64.17%" r="2.65" fill="var(--tda-blue)"/><circle cx="21.25%" cy="81.67%" r="2.65" fill="var(--tda-blue)"/><circle cx="23.75%" cy="70.83%" r="2.65" fill="var(--tda-blue)"/><circle cx="26.25%" cy="60.00%" r="2.65" fill="var(--tda-blue)"/><circle cx="28.75%" cy="57.50%" r="2.65" fill="var(--tda-blue)"/><circle cx="31.25%" cy="71.67%" r="2.65" fill="var(--tda-blue)"/><circle cx="33.75%" cy="43.33%" r="2.65" fill="var(--tda-blue)"/><circle cx="36.25%" cy="53.33%" r="2.65" fill="var(--tda-blue)"/><circle cx="38.75%" cy="64.17%" r="2.65" fill="var(--tda-blue)"/><circle cx="41.25%" cy="67.50%" r="2.65" fill="var(--tda-blue)"/><circle cx="43.75%" cy="56.67%" r="2.65" fill="var(--tda-blue)"/><circle cx="46.25%" cy="65.00%" r="2.65" fill="var(--tda-blue)"/><circle cx="48.75%" cy="60.83%" r="2.65" fill="var(--tda-blue)"/><circle cx="51.25%" cy="70.00%" r="2.65" fill="var(--tda-blue)"/><circle cx="53.75%" cy="52.50%" r="2.65" fill="var(--tda-blue)"/><circle cx="56.25%" cy="20.00%" r="3.7" fill="var(--tda-red)"/><circle cx="58.75%" cy="55.00%" r="2.65" fill="var(--tda-blue)"/><circle cx="61.25%" cy="60.83%" r="2.65" fill="var(--tda-blue)"/><circle cx="63.75%" cy="53.33%" r="2.65" fill="var(--tda-blue)"/><circle cx="66.25%" cy="68.33%" r="2.65" fill="var(--tda-blue)"/><circle cx="68.75%" cy="62.50%" r="2.65" fill="var(--tda-blue)"/><circle cx="71.25%" cy="77.50%" r="2.65" fill="var(--tda-blue)"/><circle cx="73.75%" cy="81.67%" r="2.65" fill="var(--tda-blue)"/><circle cx="76.25%" cy="65.83%" r="2.65" fill="var(--tda-blue)"/><circle cx="78.75%" cy="57.50%" r="2.65" fill="var(--tda-blue)"/><circle cx="81.25%" cy="43.33%" r="2.65" fill="var(--tda-blue)"/><circle cx="83.75%" cy="23.33%" r="3.7" fill="var(--tda-red)"/><circle cx="86.25%" cy="55.83%" r="2.65" fill="var(--tda-blue)"/><circle cx="88.75%" cy="69.17%" r="2.65" fill="var(--tda-blue)"/><circle cx="91.25%" cy="57.50%" r="2.65" fill="var(--tda-blue)"/><circle cx="93.75%" cy="65.83%" r="2.65" fill="var(--tda-blue)"/><circle cx="96.25%" cy="55.00%" r="2.65" fill="var(--tda-blue)"/><circle cx="98.75%" cy="64.17%" r="2.65" fill="var(--tda-blue)"/></g>
+</svg>
+        </div>
+        <div class="tda-weeks" aria-hidden="true"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span></div>
+        <div class="tda-legend"><span>Normal range</span><span>Median</span><span>Above range</span></div>
+      </div>
+      <p class="tda-map">
+        <span class="tda-heading">QUD Leak Map</span>
+        <span class="tda-dimension">Risk leak<span class="tda-sample-sr"> — low</span></span><span class="tda-bar" aria-hidden="true" style="--mark:14.0%"></span>
+<span class="tda-dimension">SL leak<span class="tda-sample-sr"> — moderate</span></span><span class="tda-bar" aria-hidden="true" style="--mark:34.0%"></span>
+<span class="tda-dimension">Behavior leak<span class="tda-sample-sr"> — elevated</span></span><span class="tda-bar" aria-hidden="true" style="--mark:63.0%"></span>
+<span class="tda-dimension">Execution leak<span class="tda-sample-sr"> — low</span></span><span class="tda-bar" aria-hidden="true" style="--mark:26.0%"></span>
+      </p>
+    </div>
+  </div>
+  <figcaption id="tda-report-caption">TDA report excerpt · 8 weeks of sample data</figcaption>
+</figure>
 </section>
 <section class="trader-testimonials" aria-label="Trader testimonials">
 <div class="testimonials-head"><svg class="testimonials-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.25 5.5h8.5a3.25 3.25 0 0 1 3.25 3.25v4.5a3.25 3.25 0 0 1-3.25 3.25h-4.9l-3.6 2.7v-2.7a3.25 3.25 0 0 1-3.25-3.25v-4.5A3.25 3.25 0 0 1 7.25 5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.75 16.5v.75A3.25 3.25 0 0 1 12.5 20.5H8.6L5 23v-2.5a3.25 3.25 0 0 1-2-3V13.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Trader testimonials</span></div>
