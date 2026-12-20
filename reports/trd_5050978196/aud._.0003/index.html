@@ -3,7 +3,81 @@
 <style>
 :root{--bg:#0b0d0f;--panel:#111315;--text:#c6c6c6;--text-strong:#f0f0ed;--muted:#8a8a8a;--blue:#8fa6c8;--green:#6fa56f;--yellow:#bda351;--orange:#b87945;--red:#b4514b;--border-soft:#1f2428}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 30% -10%,#151b21 0%,#0b0d0f 44%,#08090a 100%);color:var(--text);font-family:Inter,Arial,sans-serif}.page{max-width:1240px;margin:0 auto;padding:20px 22px}.panel{background:linear-gradient(180deg,rgba(17,20,22,.72),rgba(10,12,14,.82));border:1px solid rgba(255,255,255,.06);border-radius:0;padding:14px;box-shadow:0 10px 28px rgba(0,0,0,.14);position:relative;overflow:visible}h1{font-size:24px;margin:0 0 6px;color:var(--text-strong)}h2{font-size:12px;margin:0 0 6px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:800}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#d5c27a;font-weight:700;margin-bottom:8px}.subtitle{margin:0;color:var(--muted);font-size:13px}.label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}.badge{display:inline-flex;border:1px solid rgba(189,163,81,.45);border-radius:999px;padding:5px 10px;color:#d5c27a;background:rgba(189,163,81,.06);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.badge.good{border-color:rgba(111,165,111,.45);color:#8ec58e;background:rgba(111,165,111,.07)}.badge.warn{border-color:rgba(189,163,81,.45);color:#d5c27a;background:rgba(189,163,81,.07)}.badge.danger{border-color:rgba(180,81,75,.5);color:#d97f78;background:rgba(180,81,75,.08)}.badge.neutral{border-color:rgba(143,166,200,.35);color:var(--blue);background:rgba(143,166,200,.07)}.top{margin-bottom:12px}.top-combined{display:grid;grid-template-columns:1.75fr .7fr .7fr;gap:24px;align-items:center}.top-title-block{padding-left:62px}.score-wrap{position:relative;height:154px}.score-gauge{width:100%;height:100%}.score-value{position:absolute;left:50%;top:64%;transform:translate(-50%,-50%);font-size:42px;color:var(--green);font-weight:850;text-align:center}.score-value small{display:block;font-size:12px;color:var(--muted);margin-top:4px}.gauge-track{fill:none;stroke:rgba(255,255,255,.07);stroke-width:12;stroke-linecap:round}.gauge-seg{fill:none;stroke-width:12;stroke-linecap:round}.gauge-seg.red{stroke:var(--red)}.gauge-seg.orange{stroke:var(--orange)}.gauge-seg.green{stroke:var(--green)}.gauge-marker{stroke:#efe8d2;stroke-width:4;stroke-linecap:round}.gauge-tick{fill:var(--muted);font-size:10px}.status-badges{height:154px;display:flex;flex-direction:column;justify-content:center;gap:8px}.status-line{display:flex;align-items:center;gap:8px}.status-note{font-size:10px;color:var(--muted);font-weight:600}.top-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:20px 0 24px}.metric-card{padding:10px 24px 10px 0;display:grid;grid-template-columns:auto 104px;grid-template-rows:auto auto;column-gap:18px;align-items:end}.metric-card:first-child{padding-left:24px}.metric-card+.metric-card{padding-left:24px;border-left:1px solid rgba(255,255,255,.12)}.metric-value{font-size:22px;color:var(--text-strong);font-weight:800;margin-top:8px}.metric-spark{grid-column:2;grid-row:1/span 2;width:104px;height:38px;align-self:center}.pre-account-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:24px}.pre-leak-panel{grid-column:span 4;min-height:270px;overflow:hidden}.pre-score-panel{grid-column:span 8}.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:16px;row-gap:26px}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}.section-head{display:flex;justify-content:space-between;margin-bottom:14px}.chart-box{height:220px;margin-top:8px}.account-chart{height:250px}.planned-risk-chart{height:252px}.svg-chart{width:100%;height:100%;display:block}.gridline{stroke:rgba(255,255,255,.055);stroke-width:1}.axis-label{fill:var(--muted);font-size:10px;font-weight:600}.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:10px;color:var(--muted)}.leg{display:inline-flex;align-items:center;gap:6px}.sw{width:10px;height:10px;border-radius:3px;background:var(--blue)}.sw.green{background:var(--green)}.sw.yellow{background:var(--yellow)}.sw.red{background:var(--red)}.sw.gray{background:#66717b}.mini-leak-stack{display:grid;gap:26px;margin-top:38px;padding:0 10px 8px}.mini-leak-row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;align-items:center}.mini-leak-name{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:850;white-space:nowrap}.mini-leak-bar{height:7px;width:100%;max-width:100%;border-radius:999px;background:linear-gradient(90deg,var(--green) 0 30%,var(--yellow) 30% 60%,var(--orange) 60% 80%,var(--red) 80% 100%);position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02);overflow:visible}.mini-leak-bar .marker{position:absolute;top:-7px;width:4px;height:21px;background:#e9e0b6;border-radius:4px;box-shadow:0 0 0 2px rgba(0,0,0,.48);transform:translateX(-2px)}.pre-leak-panel h2{font-size:13px;letter-spacing:.1em;margin-bottom:8px}.analysis-panel{padding:28px 14px 30px;background:transparent;border:0;box-shadow:none}.analysis-panel h2{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.analysis-head-value{order:-1;font-size:16px;color:var(--text-strong);font-weight:850}.analysis-winrate{font-size:9px;color:var(--muted)}.analysis-winrate b{font-size:11px}.analysis-gauge-wrap{height:92px;margin-top:18px;display:grid;place-items:center}.analysis-gauge{width:100%;height:78px}.sl-protection-layout{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:center}.donut-center{font-size:28px;fill:var(--green);font-weight:850}.donut-sub{font-size:10px;fill:var(--muted);letter-spacing:.12em}.timeline-dots{height:172px;width:100%}.legend-list{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;font-size:10px;color:var(--muted)}.legend-row{display:inline-flex;gap:6px;align-items:center}.sq{width:10px;height:10px;border-radius:3px}.risk-zone-summary{position:relative;z-index:1;display:flex;justify-content:flex-start;align-items:center;gap:58px;margin-top:-50px;margin-bottom:16px;padding:0 0 0 10px;text-align:left}.risk-zone-summary>div{min-width:104px}.risk-zone-value{font-size:20px;color:var(--text-strong);font-weight:850}.risk-zone-value.up{color:var(--red)}.risk-zone-value.down{color:var(--green)}.risk-zone-value.neutral{color:var(--muted)}.risk-zone-label{font-size:10px;color:var(--muted);margin-top:5px;font-weight:750}.risk-cv-scale{width:190px;margin-top:8px;margin-left:auto;margin-right:20px}.risk-after-note{margin-top:38px;color:var(--muted);font-size:14px}.risk-after-note b{font-size:22px;color:var(--green);font-weight:850}.risk-after-note b.up{color:var(--red)}.risk-cv-title{font-size:10px;color:var(--text-strong);font-weight:850;letter-spacing:.07em;margin-bottom:5px}.risk-cv-scale-top{position:relative;height:20px}.risk-cv-line{position:absolute;left:0;right:0;top:12px;height:5px;border-radius:999px;background:linear-gradient(90deg,var(--green) 0 50%,var(--yellow) 50% 78%,var(--red) 78% 100%)}.risk-cv-marker{position:absolute;top:0;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid #efe8d2}.risk-cv-ticks,.risk-cv-labels{display:flex;justify-content:space-between;font-size:8px;color:var(--muted);font-weight:750;margin-top:2px}.findings-panel{background:transparent;border:0;box-shadow:none;padding:18px 10px}.finding-list{display:grid;gap:18px;margin-top:18px}.finding-list .item{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center}.item-num{width:24px;height:24px;border-radius:7px;font-size:11px;background:transparent;border:1.5px solid currentColor;display:grid;place-items:center;font-weight:800}.item-num.good{color:var(--green)}.item-num.warn{color:var(--yellow)}.item-num.danger{color:var(--red)}.item-title{font-size:12px;line-height:1.28;font-weight:500;color:var(--text)}.item-sub{display:none}.footer{display:flex;justify-content:space-between;margin-top:14px;color:var(--muted);font-size:12px;border-top:1px solid var(--border-soft);padding-top:12px}.not-available{fill:var(--muted);font-size:13px;font-weight:700}.help{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:6px;border:1px solid rgba(255,255,255,.18);border-radius:50%;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:0;line-height:1;cursor:help;vertical-align:middle;text-transform:none}.help:hover{border-color:rgba(255,255,255,.34);color:var(--text-strong)}.qud-tooltip{position:fixed;z-index:9999;max-width:420px;padding:18px 20px;background:rgba(10,12,14,.96);border:1px solid rgba(255,255,255,.14);border-radius:12px;box-shadow:0 22px 60px rgba(0,0,0,.5);color:var(--text);font-size:13px;line-height:1.42;pointer-events:none}.qud-tooltip-title{font-size:14px;font-weight:850;color:var(--text-strong);margin-bottom:12px}.qud-tooltip b{display:block;margin-top:9px;margin-bottom:3px;color:#d5c27a;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.qud-tooltip p{margin:0 0 3px}.qud-tooltip .muted{color:var(--muted)}@media(max-width:1100px){.top-combined,.grid,.pre-account-grid,.top-metrics{display:block}.panel{margin-bottom:14px}}
 .risk-zone-value.baseline{color:var(--green)}.footer a{color:inherit;text-decoration:none}.footer a:hover{color:var(--text-strong);text-decoration:underline}
-.section-head>.badge.good{align-self:flex-start;font-size:5px;padding:2px 4px;line-height:1.1;letter-spacing:.06em;opacity:.82}.qud-tooltip{max-width:220px;padding:9px 10px;border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.46);font-size:9.5px;line-height:1.32}.qud-tooltip-title{font-size:11px;margin-bottom:6px}.qud-tooltip b{margin-top:6px;margin-bottom:2px;font-size:8px;letter-spacing:.07em}.qud-tooltip p{margin:0 0 2px}@media(max-width:1100px){.qud-tooltip{width:min(220px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow-y:auto;padding:9px 10px;font-size:9px;line-height:1.3}}</style><style>.review-notice{margin-top:20px;padding:14px;border:1px solid rgba(189,163,81,.38);background:rgba(189,163,81,.06);border-radius:8px}.review-notice[hidden]{display:none}.review-notice-title{color:#d5c27a;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px}.review-notice-text{font-size:12px;line-height:1.5;color:var(--text)}</style></head><body><main class="page">
+.section-head>.badge.good{align-self:flex-start;font-size:5px;padding:2px 4px;line-height:1.1;letter-spacing:.06em;opacity:.82}.qud-tooltip{max-width:220px;padding:9px 10px;border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.46);font-size:9.5px;line-height:1.32}.qud-tooltip-title{font-size:11px;margin-bottom:6px}.qud-tooltip b{margin-top:6px;margin-bottom:2px;font-size:8px;letter-spacing:.07em}.qud-tooltip p{margin:0 0 2px}@media(max-width:1100px){.qud-tooltip{width:min(220px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow-y:auto;padding:9px 10px;font-size:9px;line-height:1.3}}
+/* Time series · controls and expanded chart */
+.history-panel,.history-panel .chart-box{min-width:0}
+.history-head{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:8px}
+.history-head h2{margin:0}
+.history-head .risk-cv-scale{margin-top:0;max-width:100%}
+.history-controls{display:flex;align-items:center;gap:4px;margin-left:auto;max-width:100%;flex-wrap:wrap}
+.history-controls button{display:inline-grid;place-items:center;cursor:pointer;min-width:32px;height:26px;padding:0 6px;border:1px solid transparent;border-radius:6px;color:#858585;background:transparent;font:700 10px Inter,Arial,sans-serif}
+.history-controls button:enabled:hover,.history-controls button:focus-visible{background:#222;color:#bcbcbc}
+.history-controls button[aria-pressed=true]{color:#adadad;background:#222;border-color:#494949}
+.history-controls button.history-expand,.history-controls .history-nav button{font-size:16px;min-width:26px;padding:0 4px}
+.history-nav:not([hidden]){display:inline-flex;border-left:1px solid #353535;padding-left:4px}
+.history-nav button:disabled{color:#606060;opacity:1;cursor:default}
+.history-frame{position:relative;min-width:0;width:100%;height:100%;--axis-space:0px}
+.history-axis{position:absolute;inset:0 auto auto 0;width:100%;height:100%;pointer-events:none}
+.history-scroll{margin-left:var(--axis-space);height:100%;min-width:0;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#485563 transparent}
+.history-scroll svg{display:block;max-width:none;margin-left:calc(-1 * var(--axis-space));-webkit-user-select:none;user-select:none}
+.sl-protection-layout .history-frame{height:172px}
+.history-dialog{background:#0d1013;color:var(--text);border:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;padding:clamp(12px,2.4vw,36px);margin:0}
+.history-dialog[open]{display:flex;flex-direction:column;gap:10px}
+.history-dialog .history-frame{flex:1;min-height:120px;height:auto}
+.history-dialog .history-scroll svg{height:100%}
+body:has(.history-dialog[open]){overflow:hidden}
+@media(max-width:1100px){
+  .sl-protection-layout{display:block}
+  .sl-protection-layout #slDonut{display:block;margin:0 auto}
+  .sl-protection-layout .history-frame{height:180px;margin-top:12px}
+  .history-controls button{height:32px}
+}
+@media(max-width:600px){
+  .history-controls{width:100%;order:3;margin:0}
+  .history-controls .history-expand{margin-left:auto}
+  .history-head .risk-cv-scale{margin-right:0}
+}
+/* QUD Leak Map · chart links */
+button.mini-leak-name{appearance:none;justify-self:start;line-height:14px;font-family:inherit;text-align:left;background:none;border:1px solid transparent;border-radius:2px;cursor:pointer;padding:7px 8px;margin:-8px -9px}
+@media(hover:hover){
+  button.mini-leak-name:hover{border-color:rgba(207,218,228,.18);color:#bac1c7}
+}
+@media(hover:none),(pointer:coarse),(max-width:767px){
+  button.mini-leak-name{border-color:rgba(207,218,228,.18);padding-block:10px;margin-block:-11px}
+}
+button.mini-leak-name:focus-visible,.leak-nav button:focus-visible{outline:1px solid #aebcc8;outline-offset:2px}
+button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
+.mini-leak-row:has(.mini-leak-name:is(:hover,:focus-visible))::after{display:none}
+.pre-leak-panel .leak-note{position:absolute;bottom:14px;left:24px;right:16px;font:500 10px/1.35 Inter,Arial,sans-serif;color:var(--muted);pointer-events:none}
+.panel.leak-related h2{color:#b3c2d1}
+.panel.leak-current{background:linear-gradient(180deg,#1b242c,#0d1116)}
+.panel.leak-current h2{color:#e0e8ef}
+.leak-nav{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9990;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 24px);width:max-content;padding:5px 8px;background:#11161bf7;color:#c1cbd4;border:1px solid #30383f;border-radius:10px;box-shadow:0 6px 20px #0006;font:500 12px/1.4 Inter,Arial,sans-serif}
+.leak-nav button{appearance:none;background:none;border:0;color:#d4dde5;cursor:pointer;min-width:32px;min-height:32px;padding:4px 6px;font:600 16px/1 Inter,Arial,sans-serif;border-radius:5px}
+.leak-nav button:hover{background:#242d36}
+.leak-nav button:first-child{font-size:11px;letter-spacing:.04em;white-space:nowrap;color:#aabed2}
+.leak-nav .leak-cue{padding:0 10px;border-left:1px solid #38424a}
+.leak-nav .leak-step{font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+  .leak-nav{gap:2px;flex-wrap:wrap;justify-content:center;padding:4px 8px}
+  .leak-nav button{min-width:36px;min-height:36px}
+  .leak-nav .leak-cue{order:1;flex:0 0 100%;text-align:center;border:0;padding:0 0 5px}
+  .leak-nav button:first-child{margin-right:auto}
+}
+.mini-leak-row{position:relative;cursor:help}
+.mini-leak-bar .previous-leak{position:absolute;top:-15px;transform:translateX(-50%);border-top:6px solid #9ca3aa;border-left:4px solid transparent;border-right:4px solid transparent}
+.mini-leak-row[data-comparison]:is(:hover,:focus)::after{content:attr(data-comparison);position:absolute;right:0;top:calc(100% + 6px);z-index:2;padding:5px 8px;border:1px solid #384049;border-radius:6px;background:#11161a;color:#ddd;font:600 11px/1.35 Inter,Arial,sans-serif;pointer-events:none}
+.history-controls .history-expand svg{display:block;width:14px;height:14px}
+@media(max-width:1300px){
+  .history-panel .history-controls{margin-right:28px}
+  .history-panel .history-expand{margin-left:0}
+}
+@media(max-width:370px){
+  .history-controls{gap:2px}
+  .history-controls button{min-width:28px;padding:0 4px}
+  .history-panel .history-controls{margin-right:18px}
+}
+</style><style>.review-notice{margin-top:20px;padding:14px;border:1px solid rgba(189,163,81,.38);background:rgba(189,163,81,.06);border-radius:8px}.review-notice[hidden]{display:none}.review-notice-title{color:#d5c27a;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px}.review-notice-text{font-size:12px;line-height:1.5;color:var(--text)}</style></head><body><main class="page">
 <section class="top"><div class="panel"><div class="top-combined"><div class="top-title-block"><div class="eyebrow">Trade Decision Audit Report</div><h1>—</h1><p class="subtitle" id="headerMeta">—</p></div><div><div class="score-wrap"><svg class="score-gauge" id="scoreGauge" viewBox="0 0 320 180"></svg><div class="score-value" id="scoreValue">—</div></div><div class="label" style="text-align:center">Trust Score</div></div><div><div class="status-badges"><div class="status-line"><span class="badge" id="riskMode">—</span><span class="status-note">risk</span></div><div class="status-line"><span class="badge neutral" id="trustZone">—</span><span class="status-note">trust</span></div><div class="status-line"><span class="badge neutral" id="scoreDelta">—</span><span class="status-note">prev.period</span></div></div><div class="label" style="text-align:center">Trust status</div></div></div></div></section>
 <section class="top-metrics"><div class="metric-card"><div class="label">Win Ratio</div><div class="metric-value" id="topWinRatio">—</div><svg class="metric-spark" id="sparkWinRatio"></svg></div><div class="metric-card"><div class="label">Profit Factor</div><div class="metric-value" id="topProfitFactor">—</div><svg class="metric-spark" id="sparkProfitFactor"></svg></div><div class="metric-card"><div class="label">Average Risk %</div><div class="metric-value" id="topAverageRisk">—</div><svg class="metric-spark" id="sparkAverageRisk"></svg></div><div class="metric-card"><div class="label">SL Safe</div><div class="metric-value" id="topSlSafe">—</div><svg class="metric-spark" id="sparkSlSafe"></svg></div></section>
 <section class="pre-account-grid"><div class="panel pre-leak-panel"><h2>QUD Leak Map</h2><div class="mini-leak-stack" id="miniLeakGrid"></div></div><div class="panel pre-score-panel"><h2>TRUST SCORE OVER TIME</h2><div class="chart-box"><svg class="svg-chart" id="scoreTrend"></svg></div><div class="legend"><span class="leg"><span class="sw"></span>Score</span><span class="leg"><span class="sw red"></span>pre QUD</span><span class="leg"><span class="sw" style="background:var(--orange)"></span>QUD Room</span><span class="leg"><span class="sw green"></span>QUD Elite</span></div></div></section>
@@ -29,7 +103,7 @@
     "plan": "TDA_BASIC",
     "display_name": "QUD TDA Basic",
     "type": "TRADER_REGULAR",
-    "generated_at": "2026-12-13",
+    "generated_at": "2026-12-20",
     "version": "BASIC_AUDIT_v1"
   },
   "trader": {
@@ -37,17 +111,17 @@
     "account_login": 756010900
   },
   "period": {
-    "start": "2026-12-07",
-    "end": "2026-12-11",
-    "current_period": "2026-12-07 — 2026-12-11"
+    "start": "2026-12-14",
+    "end": "2026-12-18",
+    "current_period": "2026-12-14 — 2026-12-18"
   },
   "score": {
-    "qud_tda_score": 97,
-    "weekly_quality_score": 97,
+    "qud_tda_score": 89,
+    "weekly_quality_score": 89,
     "history_trust_factor": 1,
     "trust_zone": "QUD Elite",
     "risk_mode": "low",
-    "trust_score_delta": 7.5,
+    "trust_score_delta": -8,
     "display_class": "good",
     "zones": [
       {
@@ -231,10 +305,16 @@
         "label": "W27",
         "period": "2026-12-07 — 2026-12-11",
         "value": 97,
+        "source": "recalculated_from_raw"
+      },
+      {
+        "label": "W28",
+        "period": "2026-12-14 — 2026-12-18",
+        "value": 89,
         "source": "current_report_recalculated"
       }
     ],
-    "history_calculation_scope": "weekly_raw_recalculated_W1_W27",
+    "history_calculation_scope": "weekly_raw_recalculated_W1_W28",
     "unavailable_block_rule": "exclude_and_normalize_available_weights"
   },
   "trends": {
@@ -372,6 +452,11 @@
       {
         "period": "2026-12-07 — 2026-12-11",
         "value": 55.56,
+        "source": "cumulative_to_period_end"
+      },
+      {
+        "period": "2026-12-14 — 2026-12-18",
+        "value": 54.39,
         "source": "cumulative_to_period_end"
       }
     ],
@@ -537,6 +622,12 @@
         "value": 1.237621,
         "source": "cumulative_to_period_end",
         "status": "live"
+      },
+      {
+        "period": "2026-12-14 — 2026-12-18",
+        "value": 1.163787,
+        "source": "cumulative_to_period_end",
+        "status": "live"
       }
     ],
     "average_risk_pct": [
@@ -673,6 +764,11 @@
       {
         "period": "2026-12-07 — 2026-12-11",
         "value": 1.23,
+        "source": "cumulative_to_period_end"
+      },
+      {
+        "period": "2026-12-14 — 2026-12-18",
+        "value": 1.22,
         "source": "cumulative_to_period_end"
       }
     ],
@@ -811,6 +907,11 @@
         "period": "2026-12-07 — 2026-12-11",
         "value": 98.15,
         "source": "cumulative_to_period_end"
+      },
+      {
+        "period": "2026-12-14 — 2026-12-18",
+        "value": 98.25,
+        "source": "cumulative_to_period_end"
       }
     ]
   },
@@ -824,8 +925,8 @@
     "main_leak": "Execution Leak",
     "scope": "cumulative_to_period_end",
     "history_start": "2026-06-04",
-    "history_end": "2026-12-11",
-    "sample_trades_count": 108,
+    "history_end": "2026-12-18",
+    "sample_trades_count": 114,
     "methodology_version": "BASIC_AUDIT_v1_LEAK_MAP_CUMULATIVE_v1",
     "items": [
       {
@@ -847,31 +948,31 @@
     ]
   },
   "risk": {
-    "avg_pct": 1.34,
-    "median_pct": 1.35,
-    "max_pct": 1.66,
-    "min_pct": 1,
-    "std_pct": 0.34,
+    "avg_pct": 1.08,
+    "median_pct": 1.09,
+    "max_pct": 1.3,
+    "min_pct": 0.84,
+    "std_pct": 0.2,
     "cv_value": 0.29,
     "cv": {
       "value": 0.29,
-      "marker_pct": 29.21,
+      "marker_pct": 28.95,
       "label": "RISK CV",
       "status": "stable",
       "min_label": "0.0",
       "mid_label": "0.5",
       "max_label": "1.0+",
       "scope": "cumulative_to_period_end",
-      "sample_trades_count": 107,
-      "source_average_risk_pct": 1.2326,
-      "source_std_risk_pct": 0.3601,
+      "sample_trades_count": 113,
+      "source_average_risk_pct": 1.2246,
+      "source_std_risk_pct": 0.3546,
       "methodology_version": "BASIC_AUDIT_v1_RISK_CV_CUMULATIVE_v1"
     },
-    "personal_risk_baseline_pct": 1.2359,
-    "personal_risk_low_bound_pct": 0.618,
-    "personal_risk_high_bound_pct": 1.8539,
+    "personal_risk_baseline_pct": 1.2329,
+    "personal_risk_low_bound_pct": 0.6164,
+    "personal_risk_high_bound_pct": 1.8493,
     "risk_reduced_count": 0,
-    "risk_normal_count": 4,
+    "risk_normal_count": 6,
     "risk_expansion_count": 0,
     "risk_expansion_pct": 0,
     "risk_drift_count": 0,
@@ -890,7 +991,7 @@
       },
       {
         "label": "Normal Risk",
-        "count": 4,
+        "count": 6,
         "pct": 100,
         "status": "normal"
       },
@@ -905,21 +1006,21 @@
       "data_status": "live",
       "scope": "cumulative_to_period_end",
       "history_start": "2026-06-04",
-      "history_end": "2026-12-11",
-      "valid_risk_trades_count": 107,
-      "personal_risk_baseline_pct": 1.2359,
-      "personal_risk_low_bound_pct": 0.618,
-      "personal_risk_high_bound_pct": 1.8539,
+      "history_end": "2026-12-18",
+      "valid_risk_trades_count": 113,
+      "personal_risk_baseline_pct": 1.2329,
+      "personal_risk_low_bound_pct": 0.6164,
+      "personal_risk_high_bound_pct": 1.8493,
       "risk_reduced_count": 2,
-      "risk_normal_count": 101,
+      "risk_normal_count": 107,
       "risk_expansion_count": 4,
-      "risk_expansion_pct": 3.74,
+      "risk_expansion_pct": 3.54,
       "risk_drift_count": 2,
-      "risk_drift_pct": 1.87,
+      "risk_drift_pct": 1.77,
       "drift": {
         "count": 2,
-        "pct": 1.87,
-        "value": 1.87,
+        "pct": 1.77,
+        "value": 1.77,
         "direction": "toward_expansion",
         "status": "expansion",
         "label": "Risk Drift"
@@ -928,19 +1029,19 @@
         {
           "label": "Reduced Risk",
           "count": 2,
-          "pct": 1.87,
+          "pct": 1.77,
           "status": "reduced"
         },
         {
           "label": "Normal Risk",
-          "count": 101,
-          "pct": 94.39,
+          "count": 107,
+          "pct": 94.69,
           "status": "normal"
         },
         {
           "label": "Risk Expansion",
           "count": 4,
-          "pct": 3.74,
+          "pct": 3.54,
           "status": "expansion"
         }
       ],
@@ -1695,34 +1796,76 @@
         "timestamp": "2026-12-11 09:58:29",
         "week": "W27",
         "status": "normal"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59802208578",
+        "risk_pct": 1.3009,
+        "timestamp": "2026-12-14 09:56:52",
+        "week": "W28",
+        "status": "normal"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59823142651",
+        "risk_pct": 1.2926,
+        "timestamp": "2026-12-15 09:54:46",
+        "week": "W28",
+        "status": "normal"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59843430213",
+        "risk_pct": 0.8405,
+        "timestamp": "2026-12-16 09:13:19",
+        "week": "W28",
+        "status": "normal"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59844065078",
+        "risk_pct": 0.8772,
+        "timestamp": "2026-12-16 09:57:41",
+        "week": "W28",
+        "status": "normal"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59863673195",
+        "risk_pct": 1.1809,
+        "timestamp": "2026-12-17 09:59:02",
+        "week": "W28",
+        "status": "normal"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59882070557",
+        "risk_pct": 1.0074,
+        "timestamp": "2026-12-18 10:05:05",
+        "week": "W28",
+        "status": "normal"
       }
     ],
     "trades_above_2pct": 0,
     "trades_above_3pct": 0,
-    "valid_risk_trades_count": 4,
+    "valid_risk_trades_count": 6,
     "data_status": "live",
     "scope": "cumulative_to_period_end",
     "history_start": "2026-06-04",
-    "history_end": "2026-12-11",
-    "risk_drift_pct": 1.87,
+    "history_end": "2026-12-18",
+    "risk_drift_pct": 1.77,
     "methodology_version": "BASIC_AUDIT_v1_RISK_ZONE_CUMULATIVE_v2"
   },
   "sl": {
     "trades_without_sl_at_open": 0,
-    "trades_with_sl_at_open": 4,
-    "sl_set_within_30s_count": 4,
+    "trades_with_sl_at_open": 6,
+    "sl_set_within_30s_count": 6,
     "sl_set_after_30s_count": 0,
     "closed_without_sl_count": 0,
     "avg_sl_install_delay_sec": 0,
     "max_sl_install_delay_sec": 0,
     "unsafe_trades_count": 0,
-    "sl_safe_count": 4,
+    "sl_safe_count": 6,
     "sl_safe_pct": 100,
     "sl_changed_count": 0,
     "sl_removed_count": 0,
     "risk_increase_after_sl_change_count": 0,
-    "personal_risk_baseline_pct": 1.3537,
-    "sl_risk_high_bound_pct": 2.0305,
+    "personal_risk_baseline_pct": 1.0942,
+    "sl_risk_high_bound_pct": 1.6412,
     "sl_risk_expansion_after_change_count": 0,
     "max_risk_after_sl_change_pct": null,
     "block_score": 100,
@@ -1730,7 +1873,7 @@
     "protection_segments": [
       {
         "label": "Protected",
-        "value": 4,
+        "value": 6,
         "status": "safe"
       },
       {
@@ -1743,13 +1886,13 @@
       "data_status": "live",
       "scope": "cumulative_to_period_end",
       "history_start": "2026-06-04",
-      "history_end": "2026-12-11",
-      "trades_total": 108,
+      "history_end": "2026-12-18",
+      "trades_total": 114,
       "no_sl_count": 0,
       "sl_removed_count": 0,
       "sl_changed_count": 2,
-      "sl_safe_count": 106,
-      "sl_safe_pct": 98.15,
+      "sl_safe_count": 112,
+      "sl_safe_pct": 98.25,
       "segments": [
         {
           "label": "No SL",
@@ -1766,13 +1909,13 @@
         {
           "label": "SL Changed",
           "value": 2,
-          "pct": 1.85,
+          "pct": 1.75,
           "status": "changed"
         },
         {
           "label": "SL Safe",
-          "value": 106,
-          "pct": 98.15,
+          "value": 112,
+          "pct": 98.25,
           "status": "safe"
         }
       ],
@@ -1781,40 +1924,40 @@
     "event_timeline": []
   },
   "behavior": {
-    "trade_after_loss_count": 1,
-    "risk_after_loss_avg_pct": 1.1,
-    "risk_after_win_avg_pct": 1.42,
-    "risk_after_1_loss_pct": null,
-    "risk_after_2_losses_pct": null,
-    "risk_after_3_losses_pct": 1.1,
-    "max_risk_after_loss_streak_pct": 1.1,
-    "risk_increase_after_loss_count": 0,
+    "trade_after_loss_count": 4,
+    "risk_after_loss_avg_pct": 1.01,
+    "risk_after_win_avg_pct": 1.24,
+    "risk_after_1_loss_pct": 1.05,
+    "risk_after_2_losses_pct": 0.88,
+    "risk_after_3_losses_pct": null,
+    "max_risk_after_loss_streak_pct": 1.3,
+    "risk_increase_after_loss_count": 2,
     "position_size_increased_after_loss_count": 0,
     "revenge_trading_signal_count": 0,
-    "avg_minutes_after_loss_to_next_trade": 4299.68,
-    "min_minutes_after_loss_to_next_trade": 4299.68,
+    "avg_minutes_after_loss_to_next_trade": 1775.87,
+    "min_minutes_after_loss_to_next_trade": 34.05,
     "risk_after_loss_items": [
       {
         "label": "1 Loss",
-        "value": null,
-        "status": "not_available"
+        "value": 1.05,
+        "status": "reduced"
       },
       {
         "label": "2 Losses",
-        "value": null,
-        "status": "not_available"
+        "value": 0.88,
+        "status": "reduced"
       },
       {
         "label": "3+ Losses",
-        "value": 1.1,
-        "status": "reduced"
+        "value": null,
+        "status": "not_available"
       }
     ],
     "post_loss_summary": {
-      "baseline_pct": 1.35,
-      "high_bound_pct": 2.03,
-      "avg_risk_pct": 1.1,
-      "risk_drift_pct": -0.33,
+      "baseline_pct": 1.09,
+      "high_bound_pct": 1.64,
+      "avg_risk_pct": 1.01,
+      "risk_drift_pct": -0.23,
       "expansion_count": 0,
       "expansion_pct": 0,
       "revenge_signal_count": 0,
@@ -1822,18 +1965,18 @@
     }
   },
   "plan_fact": {
-    "trades_total": 108,
-    "trades_count": 107,
+    "trades_total": 114,
+    "trades_count": 113,
     "excluded_trades_count": 1,
-    "valid_sample_pct": 99.07,
-    "planned_risk_avg_pct": 1.23,
-    "actual_loss_avg_pct": 0.97,
-    "deviation_avg_pct": -0.18,
+    "valid_sample_pct": 99.12,
+    "planned_risk_avg_pct": 1.22,
+    "actual_loss_avg_pct": 0.98,
+    "deviation_avg_pct": -0.16,
     "deviation_max_pct": 0.42,
-    "deviation_avg_abs_pct": 0.2,
+    "deviation_avg_abs_pct": 0.19,
     "deviation_max_abs_pct": 1.23,
     "negative_deviation_trades": 12,
-    "negative_deviation_trades_pct": 11.21,
+    "negative_deviation_trades_pct": 10.62,
     "execution_leak_flag": true,
     "data_status": "live",
     "points": [
@@ -2906,47 +3049,107 @@
         "status": "within_plan",
         "week": "W27",
         "timestamp": "2026-12-11 09:58:29"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59802208578",
+        "planned": 1.3009,
+        "actual": 0,
+        "within_plan": 0,
+        "excess_loss": 0,
+        "status": "within_plan",
+        "week": "W28",
+        "timestamp": "2026-12-14 09:56:52"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59823142651",
+        "planned": 1.2926,
+        "actual": 1.2926,
+        "within_plan": 1.2926,
+        "excess_loss": 0,
+        "status": "within_plan",
+        "week": "W28",
+        "timestamp": "2026-12-15 09:54:46"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59843430213",
+        "planned": 0.8405,
+        "actual": 0.8405,
+        "within_plan": 0.8405,
+        "excess_loss": 0,
+        "status": "within_plan",
+        "week": "W28",
+        "timestamp": "2026-12-16 09:13:19"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59844065078",
+        "planned": 0.8772,
+        "actual": 0,
+        "within_plan": 0,
+        "excess_loss": 0,
+        "status": "within_plan",
+        "week": "W28",
+        "timestamp": "2026-12-16 09:57:41"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59863673195",
+        "planned": 1.1809,
+        "actual": 1.1809,
+        "within_plan": 1.1809,
+        "excess_loss": 0,
+        "status": "within_plan",
+        "week": "W28",
+        "timestamp": "2026-12-17 09:59:02"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59882070557",
+        "planned": 1.0074,
+        "actual": 1.0074,
+        "within_plan": 1.0074,
+        "excess_loss": 0,
+        "status": "within_plan",
+        "week": "W28",
+        "timestamp": "2026-12-18 10:05:05"
       }
     ],
     "scope": "cumulative_to_period_end",
     "period_start": "2026-06-04",
-    "period_end": "2026-12-11",
-    "eligible_loss_trades_count": 47,
+    "period_end": "2026-12-18",
+    "eligible_loss_trades_count": 51,
     "excluded_loss_trades_count": 1,
     "methodology_version": "BASIC_AUDIT_v1_PLAN_FACT_CUMULATIVE_v1"
   },
   "findings": {
     "items": [
       {
-        "text": "Максимальный плановый риск сделки за неделю составил 1,66% счёта.",
+        "text": "Максимальный плановый риск сделки за неделю составил 1,30% счёта.",
         "severity": "medium",
         "display_class": "warn",
         "source_block": "Block A",
         "metric": "weekly_max_planned_risk"
       },
       {
-        "text": "Единственная убыточная сделка недели закрылась 11 декабря. Убыток составил 115,44 USD и совпал с риском, запланированным при открытии.",
-        "severity": "positive",
-        "display_class": "good",
-        "source_block": "Block D",
-        "metric": "actual_loss_vs_plan"
+        "text": "После убыточной сделки плановый риск следующей сделки вырос с 1,00% до 1,30%; результат этой сделки: +73,26 USD.",
+        "severity": "medium",
+        "display_class": "warn",
+        "source_block": "Block A",
+        "metric": "risk_change_after_loss"
       },
       {
-        "text": "За неделю закрыто сделок: 4; прибыльных — 3, убыточных — 1. Результат +203,13 USD; Win Rate 75,0%, Profit Factor 2,76.",
-        "severity": "positive",
-        "display_class": "good",
+        "text": "За неделю закрыто сделок: 6; прибыльных — 2, убыточных — 4. Результат -307,47 USD; Win Rate 33,3%, Profit Factor 0,37.",
+        "severity": "high",
+        "display_class": "danger",
         "source_block": "Block E",
         "metric": "weekly_performance"
       },
       {
-        "text": "Во всех 4 сделках недели Stop Loss был установлен при открытии; удалений и изменений SL не зафиксировано. За всю историю SL Safe = 98,15% (106/108 сделок).",
+        "text": "Во всех 6 сделках недели Stop Loss был установлен при открытии; удалений и изменений SL не зафиксировано. За всю историю SL Safe = 98,25% (112/114 сделок).",
         "severity": "positive",
         "display_class": "good",
         "source_block": "Block B",
         "metric": "weekly_sl_discipline"
       },
       {
-        "text": "Максимальная дневная просадка недели пришлась на 11.12.2026 и составила 1,00%. Итог этого дня: -115,44 USD.",
+        "text": "Максимальная дневная просадка недели пришлась на 16.12.2026 и составила 1,47%. Итог этого дня: 15,54 USD.",
         "severity": "medium",
         "display_class": "warn",
         "source_block": "Block A",
@@ -2965,17 +3168,17 @@
     "minimum_sample_valid": true
   },
   "basic_stats": {
-    "average_win": 106.19,
-    "average_loss": 115.44,
-    "win_ratio": 75,
-    "profit_factor": 2.759615,
-    "number_of_days": 4,
-    "total_trades_taken": 4,
-    "total_lots_used": 4.44,
-    "biggest_win": 109.89,
-    "biggest_loss": 115.44,
-    "net_profit": 203.13,
-    "win_ratio_pct": 75
+    "average_win": 92.13,
+    "average_loss": 122.93,
+    "win_ratio": 33.33,
+    "profit_factor": 0.374718,
+    "number_of_days": 5,
+    "total_trades_taken": 6,
+    "total_lots_used": 6.66,
+    "biggest_win": 111,
+    "biggest_loss": 148.74,
+    "net_profit": -307.47,
+    "win_ratio_pct": 33.33
   },
   "account": {
     "balance_equity_curve": [],
@@ -3519,6 +3722,36 @@
         "timestamp": "2026-12-11 10:25:45",
         "position_ticket": "59781067512",
         "balance": 11433.5
+      },
+      {
+        "timestamp": "2026-12-14 10:50:41",
+        "position_ticket": "59802208578",
+        "balance": 11506.76
+      },
+      {
+        "timestamp": "2026-12-15 10:24:51",
+        "position_ticket": "59823142651",
+        "balance": 11358.02
+      },
+      {
+        "timestamp": "2026-12-16 09:23:38",
+        "position_ticket": "59843430213",
+        "balance": 11262.56
+      },
+      {
+        "timestamp": "2026-12-16 10:33:30",
+        "position_ticket": "59844065078",
+        "balance": 11373.56
+      },
+      {
+        "timestamp": "2026-12-17 10:35:15",
+        "position_ticket": "59863673195",
+        "balance": 11239.25
+      },
+      {
+        "timestamp": "2026-12-18 10:29:09",
+        "position_ticket": "59882070557",
+        "balance": 11126.03
       }
     ],
     "equity_series": [
@@ -4221,74 +4454,109 @@
         "min_equity": 11433.5,
         "max_equity": 11548.94,
         "source_count": 96
+      },
+      {
+        "timestamp": "2026-12-15 23:46:08",
+        "equity": 11448.17,
+        "min_equity": 11358.02,
+        "max_equity": 11506.76,
+        "source_count": 192
+      },
+      {
+        "timestamp": "2026-12-17 23:39:31",
+        "equity": 11331.52,
+        "min_equity": 11238.14,
+        "max_equity": 11375.78,
+        "source_count": 191
+      },
+      {
+        "timestamp": "2026-12-18 23:54:53",
+        "equity": 11175.68,
+        "min_equity": 11126.03,
+        "max_equity": 11239.25,
+        "source_count": 97
       }
     ],
     "equity_sampling": {
       "method": "time_weighted_average",
       "window_minutes": 2880,
-      "raw_points_count": 10369,
-      "rendered_points_count": 100
+      "raw_points_count": 10849,
+      "rendered_points_count": 103
     }
   },
   "direction": {
-    "long_trades_count": 1,
-    "long_profit": 109.89,
-    "long_win_rate": 100,
-    "short_trades_count": 3,
-    "short_profit": 93.24,
-    "short_win_rate": 66.67,
-    "imbalance_flag": true
+    "long_trades_count": 0,
+    "long_profit": 0,
+    "long_win_rate": null,
+    "short_trades_count": 6,
+    "short_profit": -307.47,
+    "short_win_rate": 33.33,
+    "imbalance_flag": false
   },
   "profitability": {
-    "wins_count": 3,
-    "losses_count": 1,
+    "wins_count": 2,
+    "losses_count": 4,
     "breakeven_count": 0,
-    "wins_pct": 75,
-    "losses_pct": 25,
+    "wins_pct": 33.33,
+    "losses_pct": 66.67,
     "be_pct": 0
   },
   "duration": {
     "pnl_by_trade_duration": [
       {
-        "trade_id": "aud_00003_756010900_59687522083",
+        "trade_id": "aud_00003_756010900_59802208578",
         "symbol": "GBPUSD",
-        "duration_min": 8.58,
-        "profit_money": 109.89,
+        "duration_min": 53.83,
+        "profit_money": 73.26,
         "result_type": "win"
       },
       {
-        "trade_id": "aud_00003_756010900_59709575123",
+        "trade_id": "aud_00003_756010900_59823142651",
         "symbol": "GBPUSD",
-        "duration_min": 34.47,
-        "profit_money": 103.23,
+        "duration_min": 30.17,
+        "profit_money": -148.74,
+        "result_type": "loss"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59843430213",
+        "symbol": "GBPUSD",
+        "duration_min": 10.33,
+        "profit_money": -95.46,
+        "result_type": "loss"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59844065078",
+        "symbol": "GBPUSD",
+        "duration_min": 35.82,
+        "profit_money": 111,
         "result_type": "win"
       },
       {
-        "trade_id": "aud_00003_756010900_59755699442",
+        "trade_id": "aud_00003_756010900_59863673195",
         "symbol": "GBPUSD",
-        "duration_min": 15.73,
-        "profit_money": 105.45,
-        "result_type": "win"
+        "duration_min": 36.23,
+        "profit_money": -134.31,
+        "result_type": "loss"
       },
       {
-        "trade_id": "aud_00003_756010900_59781067512",
+        "trade_id": "aud_00003_756010900_59882070557",
         "symbol": "GBPUSD",
-        "duration_min": 27.27,
-        "profit_money": -115.44,
+        "duration_min": 24.08,
+        "profit_money": -113.22,
         "result_type": "loss"
       }
     ],
     "items": [
       {
         "name": "Winning Trades",
-        "duration_min": 19.59,
-        "deviation_pct": -8.92,
+        "duration_min": 44.83,
+        "deviation_pct": 41.21,
         "status": "positive"
       },
       {
         "name": "Losing Trades",
-        "duration_min": 27.27,
-        "deviation_pct": 26.75,
+        "duration_min": 25.2,
+        "deviation_pct": -20.6,
         "status": "negative"
       }
     ],
@@ -4296,110 +4564,110 @@
       "grouping_method": "equal_frequency_nearest_rank",
       "scope": "cumulative_to_period_end",
       "history_start": "2026-06-05",
-      "history_end": "2026-12-11",
+      "history_end": "2026-12-18",
       "target_trades_per_group": 5,
       "max_groups": 5,
       "ties_preserved": true,
       "quartile_method": "inclusive",
       "duration_unit": "minutes",
       "pnl_unit": "account_currency",
-      "total_trades": 108,
-      "baseline_win_rate_pct": 55.56,
+      "total_trades": 114,
+      "baseline_win_rate_pct": 54.39,
       "groups_count": 5,
       "groups": [
         {
           "group_index": 1,
           "duration_min": 8.33,
-          "duration_max": 29.22,
-          "duration_avg": 20.07,
-          "sample_size": 22,
+          "duration_max": 28.88,
+          "duration_avg": 19.42,
+          "sample_size": 23,
           "pnl_min": -166.8,
-          "pnl_q1": -77.48,
-          "pnl_median": 112.7,
-          "pnl_q3": 121.88,
+          "pnl_q1": -96.68,
+          "pnl_median": 105.45,
+          "pnl_q3": 121.08,
           "pnl_max": 176.4,
-          "pnl_total": 1130.19,
-          "pnl_avg": 51.37,
-          "wins_count": 15,
-          "losses_count": 7,
+          "pnl_total": 778.51,
+          "pnl_avg": 33.85,
+          "wins_count": 14,
+          "losses_count": 9,
           "breakeven_count": 0,
-          "win_rate_pct": 68.18,
+          "win_rate_pct": 60.87,
           "sample_status": "valid"
         },
         {
           "group_index": 2,
-          "duration_min": 31.32,
-          "duration_max": 44.18,
-          "duration_avg": 38.57,
-          "sample_size": 22,
+          "duration_min": 29.22,
+          "duration_max": 41.92,
+          "duration_avg": 36.95,
+          "sample_size": 23,
           "pnl_min": -176.4,
-          "pnl_q1": -115.99,
-          "pnl_median": 33,
-          "pnl_q3": 109.73,
+          "pnl_q1": -121.53,
+          "pnl_median": -1.1,
+          "pnl_q3": 111.35,
           "pnl_max": 157.2,
-          "pnl_total": 86.22,
-          "pnl_avg": 3.92,
+          "pnl_total": -6.48,
+          "pnl_avg": -0.28,
           "wins_count": 11,
-          "losses_count": 11,
+          "losses_count": 12,
           "breakeven_count": 0,
-          "win_rate_pct": 50,
+          "win_rate_pct": 47.83,
           "sample_status": "valid"
         },
         {
           "group_index": 3,
-          "duration_min": 46.55,
-          "duration_max": 68.03,
-          "duration_avg": 56.47,
-          "sample_size": 21,
+          "duration_min": 42.9,
+          "duration_max": 66.37,
+          "duration_avg": 53.69,
+          "sample_size": 23,
           "pnl_min": -195.6,
-          "pnl_q1": -133.2,
-          "pnl_median": -72.8,
-          "pnl_q3": 52.8,
+          "pnl_q1": -133.15,
+          "pnl_median": -27.5,
+          "pnl_q3": 85.03,
           "pnl_max": 136.4,
-          "pnl_total": -895.6,
-          "pnl_avg": -42.65,
-          "wins_count": 7,
-          "losses_count": 14,
+          "pnl_total": -556.69,
+          "pnl_avg": -24.2,
+          "wins_count": 10,
+          "losses_count": 13,
           "breakeven_count": 0,
-          "win_rate_pct": 33.33,
+          "win_rate_pct": 43.48,
           "sample_status": "valid"
         },
         {
           "group_index": 4,
-          "duration_min": 69.3,
-          "duration_max": 134.52,
-          "duration_avg": 95.26,
-          "sample_size": 22,
-          "pnl_min": -126.5,
-          "pnl_q1": -16.87,
-          "pnl_median": 90.19,
-          "pnl_q3": 126.53,
+          "duration_min": 67.03,
+          "duration_max": 132.98,
+          "duration_avg": 91.14,
+          "sample_size": 23,
+          "pnl_min": -166.8,
+          "pnl_q1": -35.81,
+          "pnl_median": 41.01,
+          "pnl_q3": 122.65,
           "pnl_max": 170.4,
-          "pnl_total": 1056.86,
-          "pnl_avg": 48.04,
-          "wins_count": 15,
-          "losses_count": 7,
+          "pnl_total": 734.86,
+          "pnl_avg": 31.95,
+          "wins_count": 14,
+          "losses_count": 9,
           "breakeven_count": 0,
-          "win_rate_pct": 68.18,
+          "win_rate_pct": 60.87,
           "sample_status": "valid"
         },
         {
           "group_index": 5,
-          "duration_min": 138.93,
+          "duration_min": 134.52,
           "duration_max": 497.97,
-          "duration_avg": 268.43,
-          "sample_size": 21,
+          "duration_avg": 262.34,
+          "sample_size": 22,
           "pnl_min": -205.2,
-          "pnl_q1": -153.6,
-          "pnl_median": 12,
-          "pnl_q3": 111.1,
+          "pnl_q1": -144.62,
+          "pnl_median": 48.32,
+          "pnl_q3": 113.58,
           "pnl_max": 170.5,
-          "pnl_total": -128.93,
-          "pnl_avg": -6.14,
-          "wins_count": 12,
+          "pnl_total": -8.93,
+          "pnl_avg": -0.41,
+          "wins_count": 13,
           "losses_count": 9,
           "breakeven_count": 0,
-          "win_rate_pct": 57.14,
+          "win_rate_pct": 59.09,
           "sample_status": "valid"
         }
       ],
@@ -4410,26 +4678,26 @@
     "profit_analysis": [
       {
         "symbol": "GBPUSD",
-        "trades_count": 4,
-        "profit_money": 203.13
+        "trades_count": 6,
+        "profit_money": -307.47
       }
     ],
     "volume_analysis": [
       {
         "symbol": "GBPUSD",
-        "trades_count": 4,
-        "volume": 4.44
+        "trades_count": 6,
+        "volume": 6.66
       }
     ],
     "items": [
       {
         "symbol": "GBPUSD",
-        "trades_count": 4,
-        "profit_money": 203.13,
-        "volume": 4.44,
+        "trades_count": 6,
+        "profit_money": -307.47,
+        "volume": 6.66,
         "profit_share_pct": 100,
         "volume_share_pct": 100,
-        "status": "positive"
+        "status": "negative"
       }
     ]
   },
@@ -4437,39 +4705,39 @@
     "data_status": "live",
     "scope": "cumulative_to_period_end",
     "period_start": "2026-06-05",
-    "period_end": "2026-12-11",
+    "period_end": "2026-12-18",
     "groups": [
       {
         "symbol": "EURUSD",
         "trades": 29,
         "wins": 12,
         "volume": 23.92,
-        "win_contribution_pct": 20,
-        "load_volume_pct": 21.84
+        "win_contribution_pct": 19.35,
+        "load_volume_pct": 20.59
       },
       {
         "symbol": "GBPUSD",
-        "trades": 67,
-        "wins": 42,
-        "volume": 73.61,
-        "win_contribution_pct": 70,
-        "load_volume_pct": 67.21
+        "trades": 73,
+        "wins": 44,
+        "volume": 80.27,
+        "win_contribution_pct": 70.97,
+        "load_volume_pct": 69.09
       },
       {
         "symbol": "USDCAD",
         "trades": 9,
         "wins": 5,
         "volume": 9,
-        "win_contribution_pct": 8.33,
-        "load_volume_pct": 8.22
+        "win_contribution_pct": 8.06,
+        "load_volume_pct": 7.75
       },
       {
         "symbol": "USDJPY",
         "trades": 3,
         "wins": 1,
         "volume": 3,
-        "win_contribution_pct": 1.67,
-        "load_volume_pct": 2.74
+        "win_contribution_pct": 1.61,
+        "load_volume_pct": 2.58
       }
     ]
   },
@@ -4479,8 +4747,8 @@
     "items": [
       {
         "name": "Direction Balance",
-        "marker_pct": 53.7,
-        "display_value": "50 / 58",
+        "marker_pct": 56.14,
+        "display_value": "50 / 64",
         "status": "neutral",
         "label_left": "Long",
         "label_right": "Short",
@@ -4488,33 +4756,33 @@
           {
             "label": "Long",
             "value": 50,
-            "pct": 46.3
+            "pct": 43.86
           },
           {
             "label": "Short",
-            "value": 58,
-            "pct": 53.7
+            "value": 64,
+            "pct": 56.14
           }
         ]
       },
       {
         "name": "Profitability",
-        "marker_pct": 55.56,
-        "display_value": "55.56%",
+        "marker_pct": 54.39,
+        "display_value": "54.39%",
         "status": "live",
         "label_left": "Losses",
         "label_right": "Wins",
         "segments": [
           {
             "label": "Wins",
-            "value": 60,
-            "pct": 55.56,
+            "value": 62,
+            "pct": 54.39,
             "status": "positive"
           },
           {
             "label": "Losses",
-            "value": 48,
-            "pct": 44.44,
+            "value": 52,
+            "pct": 45.61,
             "status": "negative"
           },
           {
@@ -4527,8 +4795,8 @@
       },
       {
         "name": "Risk Expansion",
-        "marker_pct": 3.74,
-        "display_value": "3.74%",
+        "marker_pct": 3.54,
+        "display_value": "3.54%",
         "status": "expansion",
         "label_left": "Reduced",
         "label_right": "Expanded",
@@ -4536,61 +4804,61 @@
           {
             "label": "Reduced Risk",
             "count": 2,
-            "pct": 1.87,
+            "pct": 1.77,
             "status": "reduced"
           },
           {
             "label": "Normal Risk",
-            "count": 101,
-            "pct": 94.39,
+            "count": 107,
+            "pct": 94.69,
             "status": "normal"
           },
           {
             "label": "Risk Expansion",
             "count": 4,
-            "pct": 3.74,
+            "pct": 3.54,
             "status": "expansion"
           }
         ]
       }
     ],
     "history_start": "2026-06-05",
-    "history_end": "2026-12-11",
-    "sample_trades_count": 108,
-    "short_cover_ratio": 1.056066,
+    "history_end": "2026-12-18",
+    "sample_trades_count": 114,
+    "short_cover_ratio": 0.962774,
     "short_cover_status": "live",
-    "short_win_rate_pct": 51.72,
-    "profit_factor": 1.237621,
+    "short_win_rate_pct": 50,
+    "profit_factor": 1.163787,
     "profit_factor_status": "live",
-    "total_win_rate_pct": 55.56,
+    "total_win_rate_pct": 54.39,
     "long_cover_ratio": 1.498676,
     "long_cover_status": "live",
     "long_win_rate_pct": 60,
     "methodology_version": "BASIC_AUDIT_v1_COVER_CUMULATIVE_v1"
   },
   "comparison": {
-    "previous_period": "2026-11-30 — 2026-12-04",
-    "current_period": "2026-12-07 — 2026-12-11",
+    "previous_period": "2026-12-07 — 2026-12-11",
+    "current_period": "2026-12-14 — 2026-12-18",
     "items": [
       {
         "metric": "QUD TDA Score",
-        "previous": 89.5,
-        "current": 97,
-        "change": 7.5,
-        "status": "improved"
-      },
-      {
-        "metric": "Risk CV",
-        "previous": 0.156681528,
-        "current": 0.2554072063,
-        "change": 0.0987256783,
+        "previous": 97,
+        "current": 89,
+        "change": -8,
         "status": "worse"
       },
       {
+        "metric": "Risk CV",
+        "previous": 0.2554072063,
+        "current": 0.1882279646,
+        "change": -0.0671792417,
+        "status": "improved"
+      },
+      {
         "metric": "Avg Risk After Loss",
-        "previous": 1.2216,
-        "current": 1.0971,
-        "change": -0.1245,
+        "previous": 1.0971,
+        "current": 1.0065,
+        "change": -0.0906,
         "status": "improved"
       },
       {
@@ -4602,10 +4870,10 @@
       },
       {
         "metric": "Plan vs Fact Deviation",
-        "previous": -0.0965666667,
+        "previous": 0,
         "current": 0,
-        "change": 0.0965666667,
-        "status": "worse"
+        "change": 0,
+        "status": "unchanged"
       },
       {
         "metric": "Main Leak",
@@ -4749,6 +5017,11 @@
       {
         "period": "2026-12-07 — 2026-12-11",
         "value": 97,
+        "source": "recalculated_from_raw"
+      },
+      {
+        "period": "2026-12-14 — 2026-12-18",
+        "value": 89,
         "source": "current_report_recalculated"
       }
     ]
@@ -4883,7 +5156,7 @@ function htmlEl(name,className,text){
 
 assertReportContract(data);
 
-const helpTexts={leakMap:['QUD Leak Map','Карта потерь качества торгового процесса по блокам: риск, защита сделки, поведение после убытков и исполнение.','Чем дальше маркер вправо, тем сильнее утечка качества. Зелёный — контроль, жёлтый — зона внимания, оранжевый/красный — заметная проблема.','Показывает за всю историю наблюдения, в каком блоке торговый процесс теряет доверие.'],trustScoreTrend:['Trust Score Over Time','Динамика Trust Score по неделям с учётом накопленной истории.','0–39 — pre QUD, 40–79 — QUD Room, 80–100 — QUD Elite. Линия показывает изменение качества от недели к неделе.','Передаёт изменение качества торгового процесса во времени.'],accountEquity:['Account Balance & Equity','Динамика баланса и equity по реальным CSV-данным за период аудита.','Balance — закрытый результат. Equity — состояние счёта с учётом открытых позиций. Если линии совпадают, плавающей просадки в точках отчёта не было.','Показывает финансовую траекторию счёта без замены анализа качества решений.'],holdingTime:['Holding Time Efficiency','Эффективность удержания сделок в разных диапазонах времени в сравнении с общим Win Rate трейдера за весь накопленный период до даты окончания отчёта.','Пунктирная линия — общий Win Rate трейдера.<br><br>Зелёный бар — положительный результат выше общего Win Rate.<br>Красный бар — отрицательный ниже общего Win Rate.<br><br>Значение над баром показывает разницу в процентных пунктах от Win Rate группы.','График помогает определить, какие диапазоны удержания исторически были наиболее и наименее эффективными.'],instrumentContribution:['Instrument Contribution & Load','Сравнение вклада инструментов в выигрышные сделки и торговую нагрузку.','Win Contribution — доля выигрышных сделок инструмента. Load Volume — доля торгового объёма.','Показывает, где формируется результат и где сконцентрирована нагрузка.'],shortCover:['Short Cover Ratio','Насколько прибыльные short-сделки перекрывают убыточные short-сделки.','Выше 1.0 — Edge zone. Ниже 1.0 — Loss zone.','Показывает качество результата отдельно по short-направлению.'],profitFactor:['Profit Factor','Соотношение общей прибыли к общему убытку за период.','Выше 1.0 — прибыль перекрывает убытки. Ниже 1.0 — убытки превышают прибыль.','Показывает результативность, но не заменяет риск- и поведенческую оценку.'],longCover:['Long Cover Ratio','Насколько прибыльные long-сделки перекрывают убыточные long-сделки.','Выше 1.0 — Edge zone. Ниже 1.0 — Loss zone.','Показывает качество результата отдельно по long-направлению.'],protectedTrades:['Protected Trades Rate','Доля сделок, открытых с установленным Stop Loss, и стабильность защиты по неделям.','SAFE — сделки с корректным SL. No SL / SL Removed / SL Changed показывают нарушения защиты сделки.','Передаёт дисциплину защиты позиции.'],riskZone:['Risk Zone Distribution','Распределение сделок относительно типичного уровня риска трейдера. Personal baseline — медианный риск по всем сделкам за анализируемый период.','Normal Risk — сделки внутри персонального диапазона. Risk Expansion — выше верхней границы. Reduced Risk — ниже рабочей зоны.<br><br><strong>Risk Drift</strong> показывает, насколько часто трейдер повышал или снижал риск относительно своего обычного уровня.','Показывает, сохраняет ли трейдер обычный уровень риска или чаще отклоняется в сторону его повышения либо снижения.'],riskAfterLoss:['Risk After Loss','Данные за последнюю завершённую отчётную неделю, накопительная история здесь не учитывается.','<strong>Risk Drift</strong> показывает изменение среднего риска после серии убытков относительно <strong>Normal Risk</strong>.<br><br>Бар ниже Normal Risk — снижение риска после убытка. Бар выше Normal Risk — повышение риска после убытка. N/A — такой серии убытков не было.','Показывает наличие или отсутствие повышения риска после убытков.'],riskConsistency:['Risk Consistency','Последовательность риска по всем реальным сделкам за накопленный период до даты окончания отчёта.','Голубая линия — риск по сделкам. Зелёная зона — Normal Risk. Жёлтый пунктир — медианный риск. Красная точка — выход выше Normal Risk.<br><br><strong>Risk CV</strong> показывает стабильность размера риска: чем ближе значение к 0, тем риск стабильнее; 1.0 и выше означает сильный разброс.','Показывает, насколько последовательно трейдер контролирует размер риска на протяжении всей накопленной истории.'],plannedRisk:['Planned Risk vs Actual Loss','Сравнение запланированного риска по SL с фактическим убытком по всем сделкам накопленной истории.','Серая зона — убыток в рамках плана. Красный сегмент — превышение плана. Белая линия — planned SL. Жёлтый пунктир — median risk.','Показывает, были ли убытки в рамках заранее установленного риска.'],findings:['PERSONAL AI ASSISTANT','Пять ключевых фактов по текущей отчётной неделе.','Findings описывают текущую неделю, а не весь исторический период. Это факты, не торговые рекомендации.','Передаёт краткий диагностический вывод по последней неделе аудита.']};
+const helpTexts={leakMap:['QUD Leak Map','Карта потерь качества торгового процесса по блокам: риск, защита сделки, поведение после убытков и исполнение.','Светлая черта показывает накопительное значение за всю историю наблюдения. При изменении показателя серый треугольник отмечает его прежнее значение в течение четырёх отчётных недель, включая неделю изменения. При новом изменении отсчёт начинается заново.<br><br>Если черта левее треугольника, показатель улучшился, правее — ухудшился.<br><br>Чем правее маркер, тем сильнее утечка качества. Зелёный — контроль, жёлтый — зона внимания, оранжевый/красный — заметная проблема.','Нажмите на название показателя, чтобы перейти к связанным графикам.'],trustScoreTrend:['Trust Score Over Time','Динамика Trust Score по неделям с учётом накопленной истории.','0–39 — pre QUD, 40–79 — QUD Room, 80–100 — QUD Elite. Линия показывает изменение качества от недели к неделе.','Передаёт изменение качества торгового процесса во времени.'],accountEquity:['Account Balance & Equity','Динамика баланса и equity по реальным CSV-данным за период аудита.','Balance — закрытый результат. Equity — состояние счёта с учётом открытых позиций. Если линии совпадают, плавающей просадки в точках отчёта не было.','Показывает финансовую траекторию счёта без замены анализа качества решений.'],holdingTime:['Holding Time Efficiency','Эффективность удержания сделок в разных диапазонах времени в сравнении с общим Win Rate трейдера за весь накопленный период до даты окончания отчёта.','Пунктирная линия — общий Win Rate трейдера.<br><br>Зелёный бар — положительный результат выше общего Win Rate.<br>Красный бар — отрицательный ниже общего Win Rate.<br><br>Значение над баром показывает разницу в процентных пунктах от Win Rate группы.','График помогает определить, какие диапазоны удержания исторически были наиболее и наименее эффективными.'],instrumentContribution:['Instrument Contribution & Load','Сравнение вклада инструментов в выигрышные сделки и торговую нагрузку.','Win Contribution — доля выигрышных сделок инструмента. Load Volume — доля торгового объёма.','Показывает, где формируется результат и где сконцентрирована нагрузка.'],shortCover:['Short Cover Ratio','Насколько прибыльные short-сделки перекрывают убыточные short-сделки.','Выше 1.0 — Edge zone. Ниже 1.0 — Loss zone.','Показывает качество результата отдельно по short-направлению.'],profitFactor:['Profit Factor','Соотношение общей прибыли к общему убытку за период.','Выше 1.0 — прибыль перекрывает убытки. Ниже 1.0 — убытки превышают прибыль.','Показывает результативность, но не заменяет риск- и поведенческую оценку.'],longCover:['Long Cover Ratio','Насколько прибыльные long-сделки перекрывают убыточные long-сделки.','Выше 1.0 — Edge zone. Ниже 1.0 — Loss zone.','Показывает качество результата отдельно по long-направлению.'],protectedTrades:['Protected Trades Rate','Доля сделок, открытых с установленным Stop Loss, и стабильность защиты по неделям.','SAFE — сделки с корректным SL. No SL / SL Removed / SL Changed показывают нарушения защиты сделки.','Передаёт дисциплину защиты позиции.'],riskZone:['Risk Zone Distribution','Распределение сделок относительно типичного уровня риска трейдера. Personal baseline — медианный риск по всем сделкам за анализируемый период.','Normal Risk — сделки внутри персонального диапазона. Risk Expansion — выше верхней границы. Reduced Risk — ниже рабочей зоны.<br><br><strong>Risk Drift</strong> показывает, насколько часто трейдер повышал или снижал риск относительно своего обычного уровня.','Показывает, сохраняет ли трейдер обычный уровень риска или чаще отклоняется в сторону его повышения либо снижения.'],riskAfterLoss:['Risk After Loss','Данные за последнюю завершённую отчётную неделю, накопительная история здесь не учитывается.','<strong>Risk Drift</strong> показывает изменение среднего риска после серии убытков относительно <strong>Normal Risk</strong>.<br><br>Бар ниже Normal Risk — снижение риска после убытка. Бар выше Normal Risk — повышение риска после убытка. N/A — такой серии убытков не было.','Показывает наличие или отсутствие повышения риска после убытков.'],riskConsistency:['Risk Consistency','Последовательность риска по всем реальным сделкам за накопленный период до даты окончания отчёта.','Голубая линия — риск по сделкам. Зелёная зона — Normal Risk. Жёлтый пунктир — медианный риск. Красная точка — выход выше Normal Risk.<br><br><strong>Risk CV</strong> показывает стабильность размера риска: чем ближе значение к 0, тем риск стабильнее; 1.0 и выше означает сильный разброс.','Показывает, насколько последовательно трейдер контролирует размер риска на протяжении всей накопленной истории.'],plannedRisk:['Planned Risk vs Actual Loss','Сравнение запланированного риска по SL с фактическим убытком по всем сделкам накопленной истории.','Серая зона — убыток в рамках плана. Красный сегмент — превышение плана. Белая линия — planned SL. Жёлтый пунктир — median risk.','Показывает, были ли убытки в рамках заранее установленного риска.'],findings:['PERSONAL AI ASSISTANT','Пять ключевых фактов по текущей отчётной неделе.','Findings описывают текущую неделю, а не весь исторический период. Это факты, не торговые рекомендации.','Передаёт краткий диагностический вывод по последней неделе аудита.']};
 
 function appendHelpText(container,content){
   String(content)
@@ -4985,26 +5258,12 @@ function initHelp(){
   });
 }
 function scoreGauge(svg,score,zones){clear(svg);const cx=160,cy=125,r=90,start=200,end=-20,total=start-end;const polar=(a,rad=r)=>{const z=Math.PI*a/180;return{x:cx+rad*Math.cos(z),y:cy-rad*Math.sin(z)}};const angle=v=>start-(v/100)*total;const arc=(a1,a2,cls)=>{const p1=polar(a1),p2=polar(a2),large=Math.abs(a1-a2)>180?1:0;svg.appendChild(svgEl('path',{d:`M ${p1.x} ${p1.y} A ${r} ${r} 0 ${large} 1 ${p2.x} ${p2.y}`,class:cls}))};const activeZones=zones;const zoneClass=status=>status==='pre_qud'?'red':status==='qud_elite'?'green':'orange';arc(start,end,'gauge-track');activeZones.forEach(zone=>arc(angle(clamp(Number(zone.from),0,100)),angle(clamp(Number(zone.to),0,100)),`gauge-seg ${zoneClass(zone.status)}`));const ticks=[...new Set(activeZones.flatMap(zone=>[Number(zone.from),Number(zone.to)]).filter(Number.isFinite))].sort((a,b)=>a-b);ticks.forEach(v=>{const p=polar(angle(clamp(v,0,100)),108);svg.appendChild(svgEl('text',{x:p.x,y:p.y+4,'text-anchor':'middle',class:'gauge-tick'})).textContent=v});const a=angle(clamp(score,0,100)),p1=polar(a,r-8),p2=polar(a,r+8);svg.appendChild(svgEl('line',{x1:p1.x,y1:p1.y,x2:p2.x,y2:p2.y,class:'gauge-marker'}))}
-function drawLine(svg,arr,opts={}){
-  if(!document.getElementById('sl-trend-mobile-style')){
-    const style=document.createElement('style');
-    style.id='sl-trend-mobile-style';
-    style.textContent='@media(max-width:1100px){.sl-protection-layout{display:block}.sl-protection-layout #slDonut{display:block;margin:0 auto}.sl-protection-layout #slTimeline{display:block;width:100%;height:180px;margin-top:12px}}';
-    document.head.appendChild(style);
-  }
-  if(!svg.__slTrendResizeObserver&&typeof ResizeObserver==='function'){
-    let measuredWidth=Math.round(svg.clientWidth||0);
-    const observer=new ResizeObserver(entries=>{
-      const nextWidth=Math.round((entries[0]&&entries[0].contentRect.width)||0);
-      if(nextWidth&&nextWidth!==measuredWidth){measuredWidth=nextWidth;drawLine(svg,arr,opts)}
-    });
-    observer.observe(svg);
-    svg.__slTrendResizeObserver=observer;
-  }
+function drawLine(svg,source,opts={}){
+  const {isMobile,width,rangeStart}=setupHistory(svg,()=>drawLine(svg,source,opts));
+  const arr=source.filter(point=>historyWeekEnd(point)>=rangeStart);
   clear(svg);
   if(!arr||!arr.length){svg.appendChild(svgEl('text',{x:20,y:40,class:'not-available'})).textContent='not_available';return}
-  const isMobile=window.matchMedia('(max-width:1100px)').matches;
-  const w=Math.max(260,svg.clientWidth||700),h=svg.clientHeight||220;
+  const w=width(arr.length*(isMobile?72:52)+68),h=svg.clientHeight||220;
   const p=isMobile?{l:44,r:24,t:28,b:34}:{l:46,r:20,t:18,b:34};
   svg.setAttribute('viewBox','0 0 '+w+' '+h);
   svg.setAttribute('preserveAspectRatio','none');
@@ -5033,7 +5292,7 @@ function drawLine(svg,arr,opts={}){
     const cx=x(index),cy=y(num(point.y));
     const label=String(point.x||('W'+(index+1)))+': '+num(point.y).toFixed(1)+'%';
     const width=Math.max(78,label.length*6.2+16);
-    const left=Math.max(p.l,Math.min(w-p.r-width,cx-width/2));
+    const left=historyTipX(svg,cx,width,p.l,w-p.r);
     const top=Math.max(p.t,cy-34);
     tooltipRect.setAttribute('x',left);tooltipRect.setAttribute('y',top);tooltipRect.setAttribute('width',width);tooltipRect.setAttribute('height',24);
     tooltipText.setAttribute('x',left+8);tooltipText.setAttribute('y',top+16);tooltipText.textContent=label;
@@ -5047,32 +5306,24 @@ function drawLine(svg,arr,opts={}){
     circle.addEventListener('pointerleave',()=>tooltip.setAttribute('visibility','hidden'));
     circle.addEventListener('click',event=>{event.stopPropagation();showTooltip(point,index)});
     svg.appendChild(circle);
-    const showWeek=isMobile?(index%2===0||index===arr.length-1):(index%Math.ceil(arr.length/7)===0||index===arr.length-1);
-    if(showWeek)svg.appendChild(svgEl('text',{x:cx,y:h-8,'text-anchor':'middle',class:'axis-label'})).textContent=point.x;
+    svg.appendChild(svgEl('text',{x:cx,y:h-8,'text-anchor':'middle',class:'axis-label'})).textContent=point.x;
   });
   svg.appendChild(tooltip);
+  finishHistory(svg,p.l);
 }
 function sparkMini(svg,arr,opts={}){clear(svg);if(!arr||!arr.length)return;const w=svg.clientWidth||104,h=svg.clientHeight||38,p={l:3,r:4,t:6,b:6};const vals=arr.map(d=>Number(d.y)).filter(Number.isFinite);if(!vals.length)return;const minY=Math.min(opts.minY??Math.min(...vals),...vals),maxY=Math.max(opts.maxY??Math.max(...vals),...vals);const x=i=>arr.length<=1?p.l+(w-p.l-p.r)/2:p.l+(w-p.l-p.r)*i/(arr.length-1);const y=v=>h-p.b-(h-p.t-p.b)*(v-minY)/(maxY-minY||1);let d='';arr.forEach((pt,i)=>d+=(i?'L':'M')+x(i)+' '+y(Number(pt.y)));svg.appendChild(svgEl('path',{d,fill:'none',stroke:blue(),'stroke-width':1.7,'stroke-linecap':'round','stroke-linejoin':'round'}));const last=arr[arr.length-1];svg.appendChild(svgEl('circle',{cx:x(arr.length-1),cy:y(Number(last.y)),r:2.2,fill:blue()}));}
 function renderTopMetric(valueId,sparkId,series,formatter,scale){const points=(Array.isArray(series)?series:[]).filter(point=>point&&Number.isFinite(Number(point.value))).map(point=>({x:String(point.period||''),y:Number(point.value)}));const latest=points.length?points[points.length-1]:null;$(valueId).textContent=latest?formatter(latest.y):'not_available';sparkMini($(sparkId),points,scale);}
 function trustScoreTrend(svg){
-  if(!svg.__trustScoreResizeObserver&&typeof ResizeObserver==='function'){
-    let measuredWidth=Math.round(svg.clientWidth||0);
-    const observer=new ResizeObserver(entries=>{
-      const nextWidth=Math.round((entries[0]&&entries[0].contentRect.width)||0);
-      if(nextWidth&&nextWidth!==measuredWidth){measuredWidth=nextWidth;trustScoreTrend(svg)}
-    });
-    observer.observe(svg);
-    svg.__trustScoreResizeObserver=observer;
-  }
+  const {isMobile,width,rangeStart}=setupHistory(svg,()=>trustScoreTrend(svg));
   clear(svg);
   const rawHistory=data.comparison.score_history;
-  const arr=rawHistory.filter(point=>point&&Number.isFinite(Number(point.value))).map((point,index)=>({x:'W'+(index+1),y:clamp(Number(point.value),0,100),period:String(point.period||'')}));
+  const arr=rawHistory.filter(point=>point&&Number.isFinite(Number(point.value))).map((point,index)=>({x:'W'+(index+1),y:clamp(Number(point.value),0,100),period:String(point.period||'')})).filter(point=>historyWeekEnd(point)>=rangeStart);
   if(!arr.length){svg.appendChild(svgEl('text',{x:20,y:40,class:'not-available'})).textContent='not_available';return}
   const zones=data.score.zones.map(zone=>({from:clamp(Number(zone.from),0,100),to:clamp(Number(zone.to),0,100),status:String(zone.status||'')})).filter(zone=>Number.isFinite(zone.from)&&Number.isFinite(zone.to)&&zone.to>zone.from).sort((a,b)=>a.from-b.from);
-  const measuredSvgWidth=svg.clientWidth||700;
+  const measuredSvgWidth=width(arr.length*(isMobile?72:52)+82);
   const w=Math.max(220,measuredSvgWidth),h=svg.clientHeight||220;
-  const isMobileChart=measuredSvgWidth<=520;
-  const p=isMobileChart?{l:44,r:14,t:18,b:34}:{l:58,r:24,t:18,b:34};
+  const isMobileChart=svg.historyView.frame.clientWidth<=520;
+  const p=isMobileChart?{l:44,r:20,t:18,b:34}:{l:58,r:24,t:18,b:34};
   svg.setAttribute('viewBox','0 0 '+w+' '+h);
   svg.setAttribute('preserveAspectRatio','none');
   const minY=0,maxY=100;
@@ -5095,10 +5346,10 @@ function trustScoreTrend(svg){
     const cx=x(i),cy=y(pt.y);
     const circle=svgEl('circle',{cx,cy,r:3.2,fill:blue(),stroke:'#0b0d0f','stroke-width':1.2});
     circle.style.cursor='pointer';
-    circle.addEventListener('mouseenter',()=>{
-      const label='Trust Score: '+pt.y.toFixed(2);
+    const showScore=()=>{
+      const label=pt.x+' · Trust Score: '+pt.y.toFixed(2);
       const width=Math.max(112,label.length*6.2+16);
-      const left=Math.max(p.l,Math.min(w-p.r-width,cx-width/2));
+      const left=historyTipX(svg,cx,width,p.l,w-p.r);
       const top=Math.max(p.t,cy-34);
       tooltipRect.setAttribute('x',left);
       tooltipRect.setAttribute('y',top);
@@ -5108,12 +5359,15 @@ function trustScoreTrend(svg){
       tooltipText.setAttribute('y',top+16);
       tooltipText.textContent=label;
       tooltip.setAttribute('visibility','visible');
-    });
-    circle.addEventListener('mouseleave',()=>tooltip.setAttribute('visibility','hidden'));
+    };
+    circle.addEventListener('pointerenter',showScore);
+    circle.addEventListener('click',showScore);
+    circle.addEventListener('pointerleave',()=>tooltip.setAttribute('visibility','hidden'));
     svg.appendChild(circle);
     svg.appendChild(svgEl('text',{x:cx,y:h-8,'text-anchor':'middle',class:'axis-label'})).textContent=pt.x;
   });
   svg.appendChild(tooltip);
+  finishHistory(svg,p.l);
 }
 function parseAccountTime(value){
   const text=String(value||'').trim();
@@ -5131,56 +5385,7 @@ function niceMoneyStep(range,targetTicks=5){
   return nice*power;
 }
 function accountChart(svg,account){
-  const panel=svg.closest('.panel');
-  if(panel)panel.classList.add('account-panel-mobile');
-  if(!document.getElementById('account-range-style')){
-    const style=document.createElement('style');
-    style.id='account-range-style';
-    style.textContent='.account-range-controls{display:none}.account-swipe-hint{display:none}.account-chart-scroll{width:100%;height:100%;overflow:hidden}@media(max-width:1100px){.account-panel-mobile .section-head{flex-wrap:wrap;gap:10px}.account-panel-mobile .account-range-controls{display:flex;align-items:center;order:3;width:100%;gap:6px}.account-range-button{appearance:none;border:1px solid rgba(143,166,200,.35);border-radius:999px;padding:5px 12px;background:rgba(143,166,200,.04);color:var(--muted);font:700 10px Inter,Arial,sans-serif;letter-spacing:.05em}.account-range-button.active{border-color:rgba(143,166,200,.7);background:rgba(143,166,200,.14);color:var(--text-strong)}.account-swipe-hint.visible{display:inline-flex;margin-left:auto;color:var(--blue);font:750 9px Inter,Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}.account-chart-scroll.is-scrollable{overflow-x:auto;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;scrollbar-width:thin}}';
-    document.head.appendChild(style);
-  }
-  let scroll=svg.parentElement;
-  if(!scroll||!scroll.classList.contains('account-chart-scroll')){
-    const host=scroll;
-    scroll=document.createElement('div');
-    scroll.className='account-chart-scroll';
-    if(host){host.appendChild(scroll);scroll.appendChild(svg)}
-  }
-  let controls=panel&&panel.querySelector('.account-range-controls');
-  if(panel&&!controls){
-    controls=document.createElement('div');
-    controls.className='account-range-controls';
-    ['ALL','1M'].forEach(range=>{
-      const button=document.createElement('button');
-      button.type='button';
-      button.className='account-range-button';
-      button.dataset.range=range;
-      button.textContent=range;
-      button.addEventListener('click',()=>{
-        svg.dataset.accountRange=range;
-        accountChart(svg,account);
-        if(range==='ALL')requestAnimationFrame(()=>{const holder=svg.parentElement;if(holder)holder.scrollLeft=holder.scrollWidth});
-      });
-      controls.appendChild(button);
-    });
-    const swipeHint=document.createElement('span');
-    swipeHint.className='account-swipe-hint';
-    swipeHint.textContent='← SWIPE →';
-    controls.appendChild(swipeHint);
-    const heading=panel.querySelector('.section-head');
-    if(heading)heading.appendChild(controls);
-  }
-  const isMobile=window.matchMedia('(max-width:1100px)').matches;
-  const selectedRange=svg.dataset.accountRange||'1M';
-  const activeRange=isMobile?selectedRange:'ALL';
-  if(controls)controls.querySelectorAll('.account-range-button').forEach(button=>{
-    const active=button.dataset.range===selectedRange;
-    button.classList.toggle('active',active);
-    button.setAttribute('aria-pressed',active?'true':'false');
-  });
-  const swipeHint=controls&&controls.querySelector('.account-swipe-hint');
-  if(swipeHint)swipeHint.classList.toggle('visible',isMobile&&activeRange==='ALL');
-  scroll.classList.toggle('is-scrollable',isMobile&&activeRange==='ALL');
+  const {isMobile,activeRange,width,rangeStart}=setupHistory(svg,()=>accountChart(svg,account));
   clear(svg);
   const normalize=(items,key)=>(Array.isArray(items)?items:[]).map((point,index)=>({
     timestamp:parseAccountTime(point&&point.timestamp),
@@ -5192,13 +5397,6 @@ function accountChart(svg,account){
   const fullEquity=normalize(account.equity_series,'equity');
   const complete=[...fullBalance,...fullEquity];
   if(!complete.length){svg.appendChild(svgEl('text',{x:20,y:40,class:'not-available'})).textContent='not_available';return}
-  const latestTime=Math.max(...complete.map(point=>point.timestamp));
-  let rangeStart=-Infinity;
-  if(activeRange==='1M'){
-    const start=new Date(latestTime);
-    start.setMonth(start.getMonth()-1);
-    rangeStart=start.getTime();
-  }
   const balance=fullBalance.filter(point=>point.timestamp>=rangeStart);
   const equity=fullEquity.filter(point=>point.timestamp>=rangeStart);
   const all=[...balance,...equity];
@@ -5207,27 +5405,10 @@ function accountChart(svg,account){
   let maxTime=Math.max(...all.map(point=>point.timestamp));
   if(minTime===maxTime)maxTime=minTime+86400000;
   const spanDays=(maxTime-minTime)/86400000;
-  svg.style.width='100%';
-  const viewportWidth=scroll.clientWidth||svg.clientWidth||700;
-  let w=Math.max(220,viewportWidth);
-  if(isMobile&&activeRange==='ALL'){
-    const weeklyWidth=Math.ceil(Math.max(spanDays,1)/7)*56+92;
-    const pointWidth=Math.max(balance.length,equity.length)*18+92;
-    w=Math.max(w,weeklyWidth,pointWidth);
-    svg.style.width=w+'px';
-  }
+  const w=width(Math.max(Math.ceil(spanDays/7)*62,Math.max(balance.length,equity.length)*18)+92);
   const h=svg.clientHeight||250,p=isMobile?{l:58,r:16,t:18,b:36}:{l:64,r:22,t:18,b:36};
   svg.setAttribute('viewBox','0 0 '+w+' '+h);
   svg.setAttribute('preserveAspectRatio','none');
-  if(!scroll.__accountResizeObserver&&typeof ResizeObserver==='function'){
-    let measuredWidth=Math.round(scroll.clientWidth||0);
-    const observer=new ResizeObserver(entries=>{
-      const nextWidth=Math.round((entries[0]&&entries[0].contentRect.width)||0);
-      if(nextWidth&&nextWidth!==measuredWidth){measuredWidth=nextWidth;accountChart(svg,account)}
-    });
-    observer.observe(scroll);
-    scroll.__accountResizeObserver=observer;
-  }
   const values=all.map(point=>point.value);
   const low=Math.min(...values),high=Math.max(...values);
   const padding=Math.max((high-low)*0.08,Math.abs(high||1)*0.01,1);
@@ -5243,7 +5424,8 @@ function accountChart(svg,account){
     svg.appendChild(svgEl('line',{x1:p.l,y1:yy,x2:w-p.r,y2:yy,class:'gridline'}));
     svg.appendChild(svgEl('text',{x:4,y:yy+4,class:'axis-label'})).textContent=moneyTick.format(value);
   }
-  const intervalDays=isMobile?(activeRange==='ALL'?7:3):(spanDays<=14?1:spanDays<=120?7:spanDays<=730?30:90);
+  const minDays=spanDays*62/Math.max(1,w-p.l-p.r);
+  const intervalDays=[1,2,3,5,7,14,21,30,60,90,180,365].find(n=>n>=minDays)||Math.ceil(minDays);
   const ticks=[];
   const addTick=time=>{
     const date=new Date(time);
@@ -5261,7 +5443,7 @@ function accountChart(svg,account){
   ticks.forEach((tick,index)=>{
     const date=new Date(tick.time);
     const compact=String(date.getDate()).padStart(2,'0')+'.'+String(date.getMonth()+1).padStart(2,'0');
-    const anchor=isMobile&&activeRange==='1M'?'middle':index===0?'start':index===ticks.length-1?'end':'middle';
+    const anchor=index===0?'start':index===ticks.length-1?'end':'middle';
     svg.appendChild(svgEl('text',{x:x(tick.time),y:h-9,'text-anchor':anchor,class:'axis-label'})).textContent=isMobile&&activeRange==='1M'?compact:dateLabel.format(date);
   });
   const tooltip=svgEl('g',{visibility:'hidden','pointer-events':'none'});
@@ -5274,7 +5456,7 @@ function accountChart(svg,account){
     const amount=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(point.value);
     const label=name+': '+amount+' · '+dateLabel.format(new Date(point.timestamp));
     const width=Math.max(128,label.length*6.2+16);
-    const left=Math.max(p.l,Math.min(w-p.r-width,cx-width/2));
+    const left=historyTipX(svg,cx,width,p.l,w-p.r);
     const top=Math.max(p.t,cy-34);
     tooltipRect.setAttribute('x',left);tooltipRect.setAttribute('y',top);tooltipRect.setAttribute('width',width);tooltipRect.setAttribute('height',24);
     tooltipText.setAttribute('x',left+8);tooltipText.setAttribute('y',top+16);tooltipText.textContent=label;
@@ -5299,7 +5481,7 @@ function accountChart(svg,account){
   drawSeries(equity,'Equity','#66717b','4 4',1.8,2.7);
   drawSeries(balance,'Balance',blue(),'',2.2,3.2);
   svg.appendChild(tooltip);
-  if(!(isMobile&&activeRange==='ALL'))scroll.scrollLeft=0;
+  finishHistory(svg,p.l);
 }
 function formatHoldingDuration(value){
   const total=Math.max(0,Math.round(num(value)));
@@ -5465,86 +5647,193 @@ function riskCvScale(el,cv){
   );
   el.append(title,scale,ticks,labels);
 }
-function setupMobileHistoryRange(svg,rerender){
-  const panel=svg.closest('.panel');
-  if(panel)panel.classList.add('mobile-history-panel');
-  if(!document.getElementById('mobile-history-range-style')){
-    const style=document.createElement('style');
-    style.id='mobile-history-range-style';
-    style.textContent='.mobile-history-range-controls{display:none}.mobile-history-swipe-hint{display:none}.mobile-history-scroll{width:100%;height:100%;overflow:hidden}@media(max-width:1100px){.mobile-history-panel .section-head{flex-wrap:wrap;gap:10px}.mobile-history-panel .mobile-history-range-controls{display:flex;align-items:center;width:100%;gap:6px;margin:8px 0 4px}.mobile-history-panel .section-head .mobile-history-range-controls{order:3}.mobile-history-range-button{appearance:none;border:1px solid rgba(143,166,200,.35);border-radius:999px;padding:5px 12px;background:rgba(143,166,200,.04);color:var(--muted);font:700 10px Inter,Arial,sans-serif;letter-spacing:.05em}.mobile-history-range-button.active{border-color:rgba(143,166,200,.7);background:rgba(143,166,200,.14);color:var(--text-strong)}.mobile-history-swipe-hint.visible{display:inline-flex;margin-left:auto;color:var(--blue);font:750 9px Inter,Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}.mobile-history-scroll.is-scrollable{overflow-x:auto;overflow-y:hidden;touch-action:pan-x;-webkit-overflow-scrolling:touch;scrollbar-width:thin}}';
-    document.head.appendChild(style);
-  }
-  let scroll=svg.parentElement;
-  if(!scroll||!scroll.classList.contains('mobile-history-scroll')){
-    const host=scroll;
-    scroll=document.createElement('div');
-    scroll.className='mobile-history-scroll';
-    if(host){host.appendChild(scroll);scroll.appendChild(svg)}
-  }
-  let controls=panel&&panel.querySelector('[data-history-for="'+svg.id+'"]');
-  if(panel&&!controls){
-    controls=document.createElement('div');
-    controls.className='mobile-history-range-controls';
-    controls.dataset.historyFor=svg.id;
-    ['ALL','1M'].forEach(range=>{
-      const button=document.createElement('button');
-      button.type='button';
-      button.className='mobile-history-range-button';
-      button.dataset.range=range;
-      button.textContent=range;
-      button.addEventListener('click',()=>{
-        svg.dataset.historyRange=range;
-        rerender();
-        if(range==='ALL')requestAnimationFrame(()=>{const holder=svg.parentElement;if(holder)holder.scrollLeft=holder.scrollWidth});
-      });
-      controls.appendChild(button);
-    });
-    const swipeHint=document.createElement('span');
-    swipeHint.className='mobile-history-swipe-hint';
-    swipeHint.textContent='← SWIPE →';
-    controls.appendChild(swipeHint);
-    const heading=panel.querySelector('.section-head');
-    if(heading)heading.appendChild(controls);
-    else{const title=panel.querySelector('h2');if(title)title.insertAdjacentElement('afterend',controls)}
-  }
+// The selected interval changes only the plot. Preserve source week numbers and cumulative metrics.
+function historyStart(range){
+  if(range==='ALL')return -Infinity;
+  const start=new Date(parseAccountTime(data.period.end));
+  const day=start.getDate();
+  start.setDate(1);
+  start.setMonth(start.getMonth()-parseInt(range,10));
+  start.setDate(Math.min(day,new Date(start.getFullYear(),start.getMonth()+1,0).getDate()));
+  return start.getTime();
+}
+function historyWeekEnd(point){return parseAccountTime(point.period.slice(-10))}
+function setupHistory(svg,redraw){
   const isMobile=window.matchMedia('(max-width:1100px)').matches;
-  const selectedRange=svg.dataset.historyRange||'1M';
-  const activeRange=isMobile?selectedRange:'ALL';
-  if(controls)controls.querySelectorAll('.mobile-history-range-button').forEach(button=>{
-    const active=button.dataset.range===selectedRange;
-    button.classList.toggle('active',active);
-    button.setAttribute('aria-pressed',active?'true':'false');
-  });
-  const swipeHint=controls&&controls.querySelector('.mobile-history-swipe-hint');
-  if(swipeHint)swipeHint.classList.toggle('visible',isMobile&&activeRange==='ALL');
-  scroll.classList.toggle('is-scrollable',isMobile&&activeRange==='ALL');
-  return{panel,scroll,isMobile,activeRange};
+  if(!svg.historyView){
+    const panel=svg.closest('.panel'),title=panel.querySelector('h2');
+    panel.classList.add('history-panel');
+    let head=panel.querySelector('.section-head');
+    if(!head){
+      head=htmlEl('div');
+      title.before(head);
+      head.append(title);
+    }
+    head.classList.add('history-head');
+    const frame=htmlEl('div','history-frame');
+    let scroll=htmlEl('div','history-scroll');
+    const axis=svgEl('svg',{class:'history-axis',preserveAspectRatio:'none'});
+    svg.before(frame);
+    frame.append(scroll,axis);
+    scroll.append(svg);
+    const controls=htmlEl('div','history-controls');
+    const name=title.firstChild.textContent.trim();
+    controls.setAttribute('role','group');
+    controls.setAttribute('aria-label',name+' · период просмотра');
+    head.append(controls);
+    const key='qud:'+data.report.audit_id+':range:'+svg.id;
+    const ranges=['1M','3M','6M','ALL'];
+    let saved;
+    try{saved=localStorage.getItem(key)}catch{}
+    const view=svg.historyView={frame,axis,scroll,controls,range:ranges.includes(saved)?saved:null,latest:true,redraw};
+    function button(parent,text,label,handler,cls=''){
+      const el=htmlEl('button',cls,text);
+      el.type='button';
+      el.title=label;
+      el.setAttribute('aria-label',label);
+      el.setAttribute('aria-controls',svg.id);
+      el.addEventListener('click',handler);
+      parent.append(el);
+      return el;
+    }
+    ranges.forEach((range,i)=>{
+      const el=button(controls,range,['1 месяц','3 месяца','6 месяцев','Вся история'][i],()=>{
+        // A fresh scrollport prevents momentum from the old period moving the new plot.
+        const next=scroll.cloneNode(false);
+        scroll.removeEventListener('scroll',view.sync);
+        scroll.replaceWith(next);
+        scroll=view.scroll=next;
+        scroll.append(svg);
+        scroll.addEventListener('scroll',view.sync,{passive:true});
+        view.range=range;
+        view.latest=true;
+        try{localStorage.setItem(key,range)}catch{}
+        view.redraw();
+      });
+      el.dataset.range=range;
+    });
+    const nav=view.nav=htmlEl('span','history-nav');
+    nav.hidden=true;
+    controls.append(nav);
+    const move=direction=>scroll.scrollBy({left:direction*scroll.clientWidth*.8,behavior:'smooth'});
+    const back=button(nav,'←','К более ранним данным',()=>move(-1));
+    const forward=button(nav,'→','К более поздним данным',()=>move(1));
+    view.sync=()=>{
+      back.disabled=scroll.scrollLeft<1;
+      forward.disabled=scroll.scrollLeft+scroll.clientWidth>=scroll.scrollWidth-1;
+      const extent=scroll.scrollWidth-scroll.clientWidth;
+      if(extent>0)view.position=clamp(scroll.scrollLeft/extent,0,1);
+      const start=scroll.scrollLeft+view.gutter;
+      const end=start+scroll.clientWidth;
+      for(const [label,x,right] of view.ticks){
+        const hidden=x<start-.5||right>end+.5;
+        if(label.style.visibility!==(hidden?'hidden':''))label.style.visibility=hidden?'hidden':'';
+      }
+    };
+    scroll.addEventListener('scroll',view.sync,{passive:true});
+    const expandIcon=svgEl('svg',{viewBox:'0 0 16 16','aria-hidden':'true'});
+    expandIcon.append(svgEl('path',{d:'M2 6V2H6 M10 2H14V6 M14 10V14H10 M6 14H2V10',fill:'none',stroke:'currentColor','stroke-width':1.6}));
+    const expand=button(controls,'','Развернуть график',()=>{
+      if(view.dialog){view.dialog.close();return}
+      view.restore=view.position;
+      const dialog=view.dialog=htmlEl('dialog','history-dialog');
+      dialog.setAttribute('aria-label',name);
+      const bar=htmlEl('div','history-head');
+      const anchor=document.createComment('chart');
+      frame.before(anchor);
+      bar.append(htmlEl('h2','',name),controls);
+      dialog.append(bar,frame);
+      const legend=panel.querySelector('.legend');
+      if(legend)dialog.append(legend.cloneNode(true));
+      document.body.append(dialog);
+      const setExpanded=expanded=>{
+        expand.replaceChildren(expanded?'×':expandIcon);
+        expand.title=expanded?'Свернуть график':'Развернуть график';
+        expand.setAttribute('aria-label',expand.title);
+        view.redraw();
+        expand.focus({preventScroll:true});
+      };
+      dialog.addEventListener('close',()=>{
+        view.restore=view.position;
+        head.append(controls);
+        anchor.replaceWith(frame);
+        dialog.remove();
+        view.dialog=null;
+        setExpanded(false);
+      },{once:true});
+      dialog.showModal();
+      setExpanded(true);
+    },'history-expand');
+    expand.append(expandIcon);
+    if(typeof ResizeObserver==='function'){
+      const observer=new ResizeObserver(()=>{
+        if(view.size!==frame.clientWidth+'x'+frame.clientHeight)view.redraw();
+      });
+      observer.observe(frame);
+    }
+  }
+  const view=svg.historyView,{frame,axis}=view;
+  view.redraw=redraw;
+  const activeRange=view.range||(isMobile?'1M':'3M');
+  view.controls.querySelectorAll('[data-range]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.range===activeRange));
+  view.target=view.latest?1:(view.restore??view.position??1);
+  view.restore=null;
+  view.latest=false;
+  view.size=frame.clientWidth+'x'+frame.clientHeight;
+  axis.replaceChildren();
+  view.ticks=[];
+  view.nav.hidden=true;
+  const width=detail=>{
+    // Keep detail in every mobile range. Keep desktop overview mode outside ALL.
+    const w=Math.max(frame.clientWidth,(isMobile||activeRange==='ALL')?Math.ceil(detail):0);
+    svg.style.width=w+'px';
+    return w;
+  };
+  return {isMobile,activeRange,width,rangeStart:historyStart(activeRange)};
+}
+function finishHistory(svg,left){
+  const view=svg.historyView,{frame,axis,scroll}=view;
+  // Measure actual text bounds and reserve the first and last labels.
+  const labels=[...svg.querySelectorAll('text.axis-label')].filter(el=>Number(el.getAttribute('y'))>=svg.viewBox.baseVal.height-13);
+  const boxes=labels.map(el=>el.getBBox());
+  if(labels.length>2){
+    let edge=boxes[0].x+boxes[0].width;
+    const limit=boxes.at(-1).x-12;
+    for(let i=1;i<labels.length-1;i++){
+      const box=boxes[i];
+      if(box.x<edge+12||box.x+box.width>limit)labels[i].remove();
+      else edge=box.x+box.width;
+    }
+  }
+  // The axis is a sibling of the native scroll area, so it stays still during momentum scrolling.
+  const gutter=left-(svg.id==='scatter'?6:12);
+  view.gutter=gutter;
+  view.ticks=labels.flatMap((label,i)=>label.isConnected?[[label,boxes[i].x,boxes[i].x+boxes[i].width]]:[]);
+  frame.style.setProperty('--axis-space',gutter+'px');
+  axis.setAttribute('viewBox','0 0 '+frame.clientWidth+' '+svg.viewBox.baseVal.height);
+  axis.style.height=svg.clientHeight+'px';
+  for(const node of svg.querySelectorAll(':scope > text.axis-label,:scope > rect')){
+    if(Number(node.getAttribute('x'))<gutter||node.textContent.startsWith('SL TREND'))axis.append(node);
+  }
+  const extent=scroll.scrollWidth-scroll.clientWidth;
+  view.nav.hidden=extent<=1;
+  scroll.scrollLeft=Math.round(view.target*extent);
+  view.sync();
+}
+function historyTipX(svg,cx,width,left,right){
+  const {scroll,frame}=svg.historyView;
+  const edge=Math.min(right,scroll.scrollLeft+frame.clientWidth-4);
+  return clamp(cx-width/2,scroll.scrollLeft+left,edge-width);
 }
 function riskConsistency(svg,series){
-  const setup=setupMobileHistoryRange(svg,()=>riskConsistency(svg,series));
-  const {scroll,isMobile,activeRange}=setup;
-  const fullSeries=(Array.isArray(series)?series:[]).map((point,index)=>({...point,_idx:index,_time:parseAccountTime(point&&point.timestamp)}));
-  let visibleSeries=fullSeries;
-  const validTimes=fullSeries.map(point=>point._time).filter(Number.isFinite);
-  if(isMobile&&activeRange==='1M'&&validTimes.length){
-    const start=new Date(Math.max(...validTimes));
-    start.setMonth(start.getMonth()-1);
-    visibleSeries=fullSeries.filter(point=>point._time!==null&&point._time>=start.getTime());
-  }
+  const {isMobile,width,rangeStart}=setupHistory(svg,()=>riskConsistency(svg,series));
+  const visibleSeries=series.filter(point=>parseAccountTime(point.timestamp)>=rangeStart);
   clear(svg);
   if(!visibleSeries.length){svg.appendChild(svgEl('text',{x:20,y:40,class:'not-available'})).textContent='not_available';return}
-  svg.style.width='100%';
-  const viewportWidth=scroll.clientWidth||svg.clientWidth||780;
-  let w=Math.max(260,viewportWidth);
-  if(isMobile&&activeRange==='ALL'){w=Math.max(w,visibleSeries.length*24+92);svg.style.width=w+'px'}
+  const w=width(visibleSeries.length*24+92);
   const h=svg.clientHeight||220,p=isMobile?{l:48,r:16,t:18,b:42}:{l:54,r:24,t:18,b:42};
   svg.setAttribute('viewBox','0 0 '+w+' '+h);
   svg.setAttribute('preserveAspectRatio','none');
-  if(!scroll.__riskHistoryResizeObserver&&typeof ResizeObserver==='function'){
-    let measuredWidth=Math.round(scroll.clientWidth||0);
-    const observer=new ResizeObserver(entries=>{const nextWidth=Math.round((entries[0]&&entries[0].contentRect.width)||0);if(nextWidth&&nextWidth!==measuredWidth){measuredWidth=nextWidth;riskConsistency(svg,series)}});
-    observer.observe(scroll);scroll.__riskHistoryResizeObserver=observer;
-  }
   const low=num(data.risk.personal_risk_low_bound_pct);
   const high=num(data.risk.personal_risk_high_bound_pct);
   const median=num(data.risk.personal_risk_baseline_pct);
@@ -5569,23 +5858,23 @@ function riskConsistency(svg,series){
   svg.appendChild(svgEl('line',{x1:p.l,y1:y(median),x2:w-p.r,y2:y(median),stroke:yellow(),'stroke-width':1,'stroke-dasharray':'4 4'}));
   let path='';
   visibleSeries.forEach((point,index)=>{path+=(index?'L':'M')+x(index)+' '+y(num(point.risk_pct))});
-  svg.appendChild(svgEl('path',{d:path,fill:'none',stroke:blue(),'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  svg.appendChild(svgEl('path',{d:path,fill:'none',stroke:blue(),'stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round'}));
   const tooltip=svgEl('g',{visibility:'hidden','pointer-events':'none'});
   const tooltipRect=svgEl('rect',{rx:5,fill:'rgba(10,12,14,.96)',stroke:'rgba(255,255,255,.18)','stroke-width':1});
   const tooltipText=svgEl('text',{fill:'#f0f0ed','font-size':10,'font-weight':700});
   tooltip.append(tooltipRect,tooltipText);
   const showTooltip=(point,index)=>{
     const risk=num(point.risk_pct),cx=x(index),cy=y(risk);
-    const label='Risk '+risk.toFixed(2)+'%';
+    const label=point.week+' · Risk '+risk.toFixed(2)+'%';
     const width=Math.max(76,label.length*6.2+16);
-    const left=clamp(cx-width/2,p.l,w-p.r-width);
+    const left=historyTipX(svg,cx,width,p.l,w-p.r);
     const top=Math.max(p.t,cy-34);
     tooltipRect.setAttribute('x',left);tooltipRect.setAttribute('y',top);tooltipRect.setAttribute('width',width);tooltipRect.setAttribute('height',24);
     tooltipText.setAttribute('x',left+8);tooltipText.setAttribute('y',top+16);tooltipText.textContent=label;tooltip.setAttribute('visibility','visible');
   };
   visibleSeries.forEach((point,index)=>{
     const risk=num(point.risk_pct),status=String(point.status||'').toLowerCase(),isExpansion=status?status==='expansion':risk>high;
-    const circle=svgEl('circle',{cx:x(index),cy:y(risk),r:3,fill:isExpansion?red():blue(),stroke:'#0b0d0f','stroke-width':1.1});
+    const circle=svgEl('circle',{cx:x(index),cy:y(risk),r:clamp((w-p.l-p.r)/visibleSeries.length*.43,1.4,3),fill:isExpansion?red():blue(),stroke:'#0b0d0f','stroke-width':1.1});
     circle.style.cursor='pointer';
     circle.addEventListener('pointerenter',()=>showTooltip(point,index));
     circle.addEventListener('pointerleave',()=>tooltip.setAttribute('visibility','hidden'));
@@ -5605,6 +5894,7 @@ function riskConsistency(svg,series){
   });
   svg.appendChild(svgEl('text',{x:4,y:p.t-6,class:'axis-label'})).textContent='Risk %';
   svg.appendChild(tooltip);
+  finishHistory(svg,p.l);
 }
 function riskAfterLoss(svg,behavior){
   clear(svg);
@@ -5692,13 +5982,9 @@ if(findingsPeriod){
   findingsPeriod.textContent=formatReportWeek(data.period);
 }
 function planFact(svg,sourcePoints,base){
-  const setup=setupMobileHistoryRange(svg,()=>planFact(svg,sourcePoints,base));
-  const {scroll,isMobile,activeRange}=setup;
+  const {isMobile,width,rangeStart}=setupHistory(svg,()=>planFact(svg,sourcePoints,base));
   const fullPoints=Array.isArray(sourcePoints)?sourcePoints.map((point,index)=>({...point,_idx:index,_time:parseAccountTime(point&&point.timestamp)})):[];
   const fullRiskSeries=Array.isArray(data.risk&&data.risk.trade_series)?data.risk.trade_series.map((point,index)=>({...point,_idx:index,_time:parseAccountTime(point&&point.timestamp)})):[];
-  const validTimes=[...fullPoints,...fullRiskSeries].map(point=>point._time).filter(Number.isFinite);
-  let rangeStart=-Infinity;
-  if(isMobile&&activeRange==='1M'&&validTimes.length){const start=new Date(Math.max(...validTimes));start.setMonth(start.getMonth()-1);rangeStart=start.getTime()}
   const points=fullPoints.filter(point=>point._time===null||point._time>=rangeStart);
   const riskSeries=fullRiskSeries.filter(point=>point._time===null||point._time>=rangeStart);
   const riskWeeks=riskSeries.map(point=>point.week);
@@ -5706,18 +5992,10 @@ function planFact(svg,sourcePoints,base){
   const weeks=[...new Set([...riskWeeks,...pointWeeks].filter(Boolean))];
   clear(svg);
   if(!points.length){svg.appendChild(svgEl('text',{x:20,y:40,class:'not-available'})).textContent='no closed loss trades in period';return}
-  svg.style.width='100%';
-  const viewportWidth=scroll.clientWidth||svg.clientWidth||780;
-  let w=Math.max(260,viewportWidth);
-  if(isMobile&&activeRange==='ALL'){w=Math.max(w,weeks.length*78+100,points.length*24+100);svg.style.width=w+'px'}
-  const h=svg.clientHeight||252,pad=isMobile?{l:58,r:18,t:24,b:48}:{l:74,r:28,t:24,b:48};
+  const w=width(Math.max(weeks.length*78,points.length*24)+100);
+  const h=svg.clientHeight||252,pad={l:44,r:isMobile?18:28,t:24,b:48};
   svg.setAttribute('viewBox','0 0 '+w+' '+h);
   svg.setAttribute('preserveAspectRatio','none');
-  if(!scroll.__planHistoryResizeObserver&&typeof ResizeObserver==='function'){
-    let measuredWidth=Math.round(scroll.clientWidth||0);
-    const observer=new ResizeObserver(entries=>{const nextWidth=Math.round((entries[0]&&entries[0].contentRect.width)||0);if(nextWidth&&nextWidth!==measuredWidth){measuredWidth=nextWidth;planFact(svg,sourcePoints,base)}});
-    observer.observe(scroll);scroll.__planHistoryResizeObserver=observer;
-  }
   const values=points.flatMap(point=>[num(point.planned),num(point.actual),num(base)]);
   const outlierCap=Math.max(...values)>10?Math.max(3,num(base)*2):null;
   const displayedRisk=value=>outlierCap===null?value:Math.min(value,outlierCap);
@@ -5732,16 +6010,16 @@ function planFact(svg,sourcePoints,base){
   for(let value=0;value<=maxY+tickStep/100;value+=tickStep){
     const yy=y(value);
     svg.appendChild(svgEl('line',{x1:pad.l,y1:yy,x2:w-pad.r,y2:yy,class:'gridline'}));
-    svg.appendChild(svgEl('text',{x:6,y:yy+4,class:'axis-label'})).textContent=value.toFixed(tickStep<1?1:0);
+    svg.appendChild(svgEl('text',{x:2,y:yy+4,class:'axis-label'})).textContent=value.toFixed(tickStep<1?1:0);
   }
-  svg.appendChild(svgEl('text',{x:6,y:pad.t-8,class:'axis-label'})).textContent='Loss %';
+  svg.appendChild(svgEl('text',{x:2,y:pad.t-8,class:'axis-label'})).textContent='Loss %';
   svg.appendChild(svgEl('line',{x1:pad.l,y1:y(num(base)),x2:w-pad.r,y2:y(num(base)),stroke:yellow(),'stroke-width':1,'stroke-dasharray':'4 4'}));
   const plotWidth=w-pad.l-pad.r;
   const weekWidth=plotWidth/Math.max(weeks.length,1);
   const groups=weeks.map((week,index)=>({week,index,points:points.filter(point=>point.week===week)}));
   const maxWeekLosses=Math.max(1,...groups.map(group=>group.points.length));
   const denseSlot=weekWidth/maxWeekLosses;
-  const barWidth=clamp(denseSlot*.56,7,42);
+  const barWidth=clamp(denseSlot*.56,Math.min(7,denseSlot*.85),42);
   const placed=[];
   groups.forEach(group=>{
     const start=pad.l+group.index*weekWidth,center=start+weekWidth/2;
@@ -5767,18 +6045,18 @@ function planFact(svg,sourcePoints,base){
   });
   if(placed.length){
     let path='';placed.forEach((point,index)=>{path+=(index?'L':'M')+point.cx+' '+y(num(point.planned))});
-    svg.appendChild(svgEl('path',{d:path,fill:'none',stroke:'#c0c0bd','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    svg.appendChild(svgEl('path',{d:path,fill:'none',stroke:'#c0c0bd','stroke-width':1.3,'stroke-linecap':'round','stroke-linejoin':'round'}));
     const tooltip=svgEl('g',{visibility:'hidden','pointer-events':'none'});
     const tooltipRect=svgEl('rect',{rx:5,fill:'rgba(10,12,14,.96)',stroke:'rgba(255,255,255,.18)','stroke-width':1});
     const tooltipText=svgEl('text',{fill:'#f0f0ed','font-size':10,'font-weight':700});tooltip.append(tooltipRect,tooltipText);
     const showTooltip=point=>{
-      const cy=y(num(point.planned)),label='Planned risk '+num(point.planned).toFixed(2)+'%';
-      const width=Math.max(112,label.length*6.2+16),left=clamp(point.cx-width/2,pad.l,w-pad.r-width),top=Math.max(pad.t,cy-34);
+      const cy=y(num(point.planned)),label=point.week+' · Planned risk '+num(point.planned).toFixed(2)+'%';
+      const width=Math.max(112,label.length*6.2+16),left=historyTipX(svg,point.cx,width,pad.l,w-pad.r),top=Math.max(pad.t,cy-34);
       tooltipRect.setAttribute('x',left);tooltipRect.setAttribute('y',top);tooltipRect.setAttribute('width',width);tooltipRect.setAttribute('height',24);
       tooltipText.setAttribute('x',left+8);tooltipText.setAttribute('y',top+16);tooltipText.textContent=label;tooltip.setAttribute('visibility','visible');
     };
     placed.forEach(point=>{
-      const circle=svgEl('circle',{cx:point.cx,cy:y(num(point.planned)),r:3,fill:'#c0c0bd',stroke:'#0b0d0f','stroke-width':1});
+      const circle=svgEl('circle',{cx:point.cx,cy:y(num(point.planned)),r:clamp(denseSlot*.5,1.4,3),fill:'#c0c0bd',stroke:'#0b0d0f','stroke-width':1});
       circle.style.cursor='pointer';circle.addEventListener('pointerenter',()=>showTooltip(point));circle.addEventListener('pointerleave',()=>tooltip.setAttribute('visibility','hidden'));circle.addEventListener('click',event=>{event.stopPropagation();showTooltip(point)});svg.appendChild(circle);
       if(outlierCap!==null&&num(point.planned)>outlierCap){
         const label=svgEl('text',{x:point.cx-3,y:y(num(point.planned))-8,'text-anchor':'end',class:'axis-label',fill:red()});
@@ -5787,6 +6065,7 @@ function planFact(svg,sourcePoints,base){
     });
     svg.appendChild(tooltip);
   }
+  finishHistory(svg,pad.l);
 }
 function renderReportHeader(reportData){
   const displayName=String(reportData.report.display_name);
@@ -5797,23 +6076,168 @@ function renderReportHeader(reportData){
   document.title=`${displayName} — Trade Decision Audit Report`;
 }
 
+// Cumulative values at each reporting close, in display order: Risk, SL, Behavior, Execution.
+// Append the new weekly snapshot here when updating the embedded report.
+const weeklyLeakScores={
+  "2026-06-05": [15, 0, 0, 0],
+  "2026-06-12": [15, 0, 0, 0],
+  "2026-06-19": [15, 0, 20, 40],
+  "2026-07-03": [35, 0, 20, 40],
+  "2026-07-10": [35, 0, 20, 40],
+  "2026-07-17": [35, 0, 20, 40],
+  "2026-07-24": [35, 0, 20, 40],
+  "2026-07-31": [35, 0, 20, 40],
+  "2026-08-07": [35, 25, 20, 40],
+  "2026-08-14": [35, 25, 20, 40],
+  "2026-08-21": [35, 25, 40, 40],
+  "2026-08-28": [35, 50, 40, 40],
+  "2026-09-04": [35, 50, 40, 40],
+  "2026-09-11": [35, 50, 40, 40],
+  "2026-09-18": [35, 50, 40, 40],
+  "2026-09-25": [35, 50, 40, 40],
+  "2026-10-02": [35, 50, 40, 60],
+  "2026-10-09": [35, 50, 40, 60],
+  "2026-10-16": [35, 50, 40, 70],
+  "2026-10-23": [35, 50, 40, 70],
+  "2026-10-30": [35, 50, 40, 70],
+  "2026-11-06": [35, 50, 40, 70],
+  "2026-11-13": [35, 50, 40, 70],
+  "2026-11-20": [35, 50, 40, 70],
+  "2026-11-27": [35, 50, 40, 70],
+  "2026-12-04": [35, 50, 40, 70],
+  "2026-12-11": [35, 50, 40, 70],
+  "2026-12-18": [35, 50, 40, 70]
+};
+function previousLeakValue(periods,index,value){
+  // The change week and the next three reports share the same marker.
+  for(const period of periods){
+    const prior=weeklyLeakScores[period]?.[index];
+    if(!Number.isFinite(prior))break;
+    if(prior!==value)return prior;
+  }
+  return null;
+}
+const leakLinks={
+  'Risk Leak':{ids:['riskLine','scoreDonut'],hint:'Сравните риск с привычным уровнем.'},
+  'SL Leak':{ids:['slTimeline'],hint:'Проверьте установку и изменения SL.'},
+  'Behavior Leak':{ids:['lossBarsTop','riskLine'],hint:'Как менялся риск после убытков?'},
+  'Execution Leak':{ids:['scatter'],hint:'Сравните плановый риск с убытком.'}
+};
+let closeLeakView=null;
+function openLeakView(button,link){
+  const wasOpen=button.getAttribute('aria-pressed')==='true';
+  closeLeakView?.();
+  if(wasOpen)return;
+  const panels=link.ids.map(id=>$(id).closest('.panel'));
+  const nav=htmlEl('nav','leak-nav');
+  nav.setAttribute('aria-label','Связанные графики · '+button.textContent);
+  const step=htmlEl('span','leak-step');
+  step.setAttribute('aria-live','polite');
+  const controller=new AbortController();
+  const options={signal:controller.signal};
+  const behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+  let index=0;
+  function show(next){
+    index=(next+panels.length)%panels.length;
+    panels.forEach((panel,i)=>panel.classList.toggle('leak-current',i===index));
+    step.textContent=(index+1)+' / '+panels.length;
+    const target=panels[index];
+    const rect=target.getBoundingClientRect();
+    const top=nav.getBoundingClientRect().bottom+12;
+    const space=Math.max(0,innerHeight-top-rect.height);
+    window.scrollTo({top:window.scrollY+rect.top-top-space/2,behavior});
+  }
+  function stop(returnToMap=false){
+    controller.abort();
+    panels.forEach(panel=>panel.classList.remove('leak-current','leak-related'));
+    nav.remove();
+    closeLeakView=null;
+    button.setAttribute('aria-pressed','false');
+    if(returnToMap){
+      button.focus({preventScroll:true});
+      button.closest('.pre-leak-panel').scrollIntoView({block:'center',behavior});
+    }
+  }
+  function action(text,label,handler){
+    const el=htmlEl('button','',text);
+    el.type='button';
+    el.setAttribute('aria-label',label);
+    el.addEventListener('click',handler);
+    nav.append(el);
+    return el;
+  }
+  const back=action('↑ LEAK MAP','Вернуться к QUD Leak Map',()=>stop(true));
+  nav.append(htmlEl('span','leak-cue',link.hint));
+  if(panels.length>1){
+    action('←','Предыдущий график',()=>show(index-1));
+    nav.append(step);
+    action('→','Следующий график',()=>show(index+1));
+  }
+  action('×','Снять выделение',()=>stop());
+  document.body.append(nav);
+  panels.forEach(panel=>panel.classList.add('leak-related'));
+  button.setAttribute('aria-pressed','true');
+  closeLeakView=stop;
+  document.addEventListener('pointerdown',event=>{
+    if(nav.contains(event.target)||button.contains(event.target)||panels.some(panel=>panel.contains(event.target))||event.target.closest('.history-dialog'))return;
+    stop();
+  },options);
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!document.querySelector('dialog[open]'))stop(true);
+  },options);
+  back.focus({preventScroll:true});
+  show(0);
+}
 function renderLeakMap(container,leaks){
+  closeLeakView?.();
+  const note=htmlEl('div','leak-note');
+  note.setAttribute('aria-hidden','true');
+  const closes=data.comparison.score_history.map(point=>point.period.slice(-10));
+  const end=closes.lastIndexOf(data.period.end);
+  const previousCloses=end>0?closes.slice(Math.max(0,end-4),end).reverse():[];
   container.replaceChildren();
   [
     ['Risk Leak',leaks.risk_leak_score],
     ['SL Leak',leaks.sl_leak_score],
     ['Behavior Leak',leaks.behavior_leak_score],
     ['Execution Leak',leaks.execution_leak_score]
-  ].forEach(([name,value])=>{
+  ].forEach(([name,value],index)=>{
     const row=htmlEl('div','mini-leak-row');
-    const label=htmlEl('div','mini-leak-name',name);
+    const link=leakLinks[name];
+    const label=htmlEl('button','mini-leak-name',name);
+    label.type='button';
+    label.setAttribute('aria-pressed','false');
+    label.setAttribute('aria-controls',link.ids.join(' '));
+    label.setAttribute('aria-label',name+'. '+link.hint+' Открыть связанные графики.');
+    const hint=()=>{note.textContent=link.hint};
+    const clearHint=()=>{note.textContent=''};
+    label.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hint()});
+    label.addEventListener('pointerleave',clearHint);
+    label.addEventListener('focus',()=>{if(label.matches(':focus-visible'))hint()});
+    label.addEventListener('blur',clearHint);
+    label.addEventListener('click',event=>{
+      event.stopPropagation();
+      clearHint();
+      openLeakView(label,link);
+    });
     const bar=htmlEl('div','mini-leak-bar');
     const marker=htmlEl('span','marker');
     marker.style.left=clamp(Number(value),0,100)+'%';
     bar.appendChild(marker);
+    const prior=previousLeakValue(previousCloses,index,value);
+    if(prior!==null){
+      const triangle=htmlEl('span','previous-leak');
+      triangle.style.left=clamp(prior,0,100)+'%';
+      bar.appendChild(triangle);
+    }
+    row.dataset.comparison=prior===null?String(value):prior+' → '+value;
+    row.tabIndex=0;
+    row.setAttribute('aria-label',name+' · '+row.dataset.comparison);
+    row.addEventListener('click',()=>row.focus({preventScroll:true}));
     row.append(label,bar);
     container.appendChild(row);
   });
+  container.append(note);
 }
 
 function renderSlLegend(container,segments){
@@ -6024,7 +6448,7 @@ function initStrategyInterest(){
     demoBadge=referenceBadge.cloneNode(true);
     demoBadge.id='strategyDemoBadge';
     demoBadge.className='badge neutral';
-    demoBadge.textContent='7 DEMO';
+    demoBadge.textContent='6 DEMO';
     demoBadge.style.position='absolute';
     demoBadge.style.margin='0';
     demoBadge.style.zIndex='20';
