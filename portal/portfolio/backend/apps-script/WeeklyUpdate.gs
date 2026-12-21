@@ -442,19 +442,16 @@ function vpw_run_() {
     request.status = 'COMPLETED';
     request.completed_at_utc = new Date().toISOString();
     vpw_writeRequestState_(requestSheet, requestTable.headers, request);
+    // saveSnapshot already marks every portfolio with a booked or recovered week.
+    // An expiration with no new week changes only the associated portfolio.
+    const portfolio = portfoliosById.get(String(request.portfolio_id));
+    if (!portfolio) throw new Error('EXPIRING_PORTFOLIO_NOT_FOUND');
+    portfolio.last_recalc_utc = request.completed_at_utc;
+    vpw_touchPortfolio_(portfolioSheet, portfolioTable.headers, portfolio);
     completedRequests += 1;
   });
 
   const finalTimestamp = new Date().toISOString();
-  portfoliosById.forEach((portfolio) => {
-    portfolio.last_recalc_utc = finalTimestamp;
-    vpw_touchPortfolio_(
-      portfolioSheet,
-      portfolioTable.headers,
-      portfolio
-    );
-  });
-
   SpreadsheetApp.flush();
 
   return {

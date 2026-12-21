@@ -302,3 +302,68 @@ test('expired access preserves balances, renewal midweek includes only positions
   assert.equal(history[1].closing_balance_usd,1030.2);
   assert.equal(c.vpw_run_().applied_strategy_periods,0);
 });
+
+function scheduledFixture(options = {}) {
+  const f = partialFixture(options), {context:c, sheets:s} = f;
+  vm.runInContext(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'WeeklyTrigger.gs'), 'utf8'), c);
+  c.LockService = {getScriptLock:()=>({waitLock(){},releaseLock(){}})};
+  c.vpw_assertConsistencyWithRetry_ = () => ({});
+  s.api_strategy_slots=s.portfolio_strategy_requests;
+  s.api_strategy_history=s.portfolio_strategy_history;
+  s.api_portfolio_history=s.portfolio_history;
+  return f;
+}
+
+test('the installed poll catches Monday publications and the daily pass cannot reapply them',()=>{
+  const {context:c, sheets:s}=scheduledFixture();
+  vm.runInContext("Date = class extends Date { constructor(...a) {super(...(a.length ? a : ['2026-12-21T11:00:00Z']));} };",c);
+  s.portfolios.getRange(3,1,1,3).setValues([['unrelated','ACTIVE','unchanged']]);
+  assert.equal(c.runQudVirtualPortfolioWeekendUpdate().applied_strategy_periods,1);
+  const rows=s.portfolios.records();
+  assert.ok(rows[0].last_recalc_utc);
+  assert.equal(rows[1].last_recalc_utc,'unchanged');
+  assert.equal(c.runQudVirtualPortfolioScheduledUpdate().skipped,true);
+  assert.equal(c.runQudVirtualPortfolioWeekendUpdate().skipped,true);
+  assert.equal(c.vpw_run_().applied_strategy_periods,0);
+  assert.deepEqual(s.portfolios.records(),rows);
+  assert.equal(s.portfolio_history.records().length,1);
+  assert.equal(s.portfolio_strategy_history.records().length,1);
+});
+
+test('missing proof is retried and an overdue publication notifies once without account identifiers',()=>{
+  const {context:c, sheets:s,props}=scheduledFixture({proofs:[]});
+  const t=Date.parse(week.updated_at_utc);
+  c.now=t+29*60000;
+  vm.runInContext('Date.now=()=>now',c);
+  assert.equal(c.runQudVirtualPortfolioWeekendUpdate().skipped,true);
+  c.now+=60001;
+  assert.throws(()=>c.runQudVirtualPortfolioWeekendUpdate(),e=>e.message.includes('30 минут')&&!e.message.includes('TEST'));
+  assert.equal(c.runQudVirtualPortfolioWeekendUpdate().skipped,true);
+  assert.equal(s.portfolio_history.records().length,0);
+  s.strategy_observation_week=sheet('proofs',headers,proofRows(week,ledger));
+  assert.equal(c.runQudVirtualPortfolioWeekendUpdate().applied_strategy_periods,1);
+  assert.equal(props.size,0);
+});
+
+test('no alert when there is no publication or the whole week is outside access',()=>{
+  const absent=scheduledFixture({periods:[]});
+  assert.equal(absent.context.runQudVirtualPortfolioWeekendUpdate().skipped,true);
+  const {context:c,sheets:s,props}=scheduledFixture();
+  s['Владельцы'].getRange(2,1,1,2).setValues([['owner','QVP-TEST-001']]);
+  assert.equal(c.runQudVirtualPortfolioScheduledUpdate().skipped,true);
+  assert.equal(props.size,0);
+});
+
+test('lagging cabinet view raises one alert and never books the week again',()=>{
+  const {context:c,sheets:s,props}=scheduledFixture();
+  s.api_portfolio_history=sheet('lagging',portfolioHistoryHeaders,[]);
+  assert.equal(c.runQudVirtualPortfolioWeekendUpdate().applied_strategy_periods,1);
+  vm.runInContext('Date.now=()=>+new Date()+31*60000',c);
+  assert.equal(c.runQudVirtualPortfolioScheduledUpdate().skipped,true);
+  assert.throws(()=>c.runQudVirtualPortfolioWeekendUpdate(),/30 минут/);
+  assert.equal(c.runQudVirtualPortfolioWeekendUpdate().skipped,true);
+  s.api_portfolio_history=s.portfolio_history;
+  assert.equal(c.runQudVirtualPortfolioWeekendUpdate().skipped,true);
+  assert.equal(props.size,0);
+  assert.equal(s.portfolio_history.records().length,1);
+});

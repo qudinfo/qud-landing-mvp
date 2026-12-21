@@ -14,6 +14,7 @@
     strategies: '/portal/vp/strategies'
   });
 
+  const portfolioCheckInterval = 2 * 60 * 1000;
   let workspaceVersion = 0;
   const state = {
     portfolios: [],
@@ -22,7 +23,9 @@
     payload: null,
     availableStrategies: [],
     selectedRequestId: null,
-    loading: false
+    submitting: false,
+    refresh: null,
+    nextCheckAt: 0
   };
 
   const dom = {
@@ -274,6 +277,7 @@
   }
 
   function showAccess(message = '') {
+    state.refresh?.abort();
     workspaceVersion++;
     dom.toggleObservation.disabled = true;
     state.payload = null;
@@ -1090,12 +1094,22 @@
     }
 
     if (version !== workspaceVersion) return;
+    const draft = ownerMode && !dom.observationForm.hidden && state.portfolioId === resolvedId
+      ? dom.strategySelect.value : '';
     state.portfolioId = resolvedId;
     state.sessionPortfolioId = state.sessionPortfolioId || resolvedId;
-    state.payload = payload;
-    const available = extractAvailable(strategiesData, payload.availableStrategies);
-    payload.availableStrategies = available;
+    payload.availableStrategies = extractAvailable(strategiesData, payload.availableStrategies);
+    renderPortfolio(payload);
+    renderAvailableStrategies(payload.availableStrategies);
+    if (draft && state.availableStrategies.some(item => String(item.strategy_id) === draft)) {
+      dom.strategySelect.value = draft;
+      renderStrategyPreview();
+    }
+  }
 
+  function renderPortfolio(payload) {
+    state.payload = payload;
+    state.nextCheckAt = Date.now() + portfolioCheckInterval;
     renderPortfolioSummary(payload);
     if (!state.selectedRequestId || !payload.strategySlots.some((slot) => String(slot.request_id) === String(state.selectedRequestId))) {
       const active = payload.strategySlots.find((slot) => String(slot.status) === 'ACTIVE');
@@ -1104,10 +1118,48 @@
     renderStrategyList(payload);
     if (state.selectedRequestId) selectStrategy(state.selectedRequestId);
     else clearStrategyDetail();
-    renderAvailableStrategies(available);
+  }
+
+  function portfolioVisible() {
+    return document.visibilityState === 'visible' && !dom.workspace.hidden &&
+      document.getElementById('owner-shell')?.hidden === false &&
+      document.querySelector('#view-portfolio:not([hidden]), #view-overview:not([hidden]) .portfolio-summary:not([hidden])');
+  }
+
+  async function checkPortfolioUpdate() {
+    if (state.refresh || state.submitting || dom.toggleObservation.disabled ||
+        Date.now() < state.nextCheckAt || !portfolioVisible() ||
+        !state.payload?.strategySlots.some(slot => slot.status === 'ACTIVE')) return;
+
+    state.nextCheckAt = Date.now() + portfolioCheckInterval;
+    const controller = new AbortController();
+    state.refresh = controller;
+    const {signal} = controller;
+    const timeout = setTimeout(() => controller.abort(), 30000);
+    try {
+      // Read just the owner summary on unchanged weeks. A zero-return week also
+      // advances last_recalc_utc, even if the balance has not moved.
+      const summaries = extractPortfolios(await apiRequest(ENDPOINTS.portfolios, {signal}));
+      const summary = summaries.find(row => String(row.portfolio_id) === state.portfolioId);
+      if (signal.aborted || !summary || !portfolioVisible()) return;
+      const fields = ['last_recalc_utc', 'current_balance_usd', 'total_allocated_usd', 'active_strategies_count'];
+      if (summary.last_recalc_utc && fields.every(key => summary[key] === state.payload.portfolio[key])) return;
+
+      const payload = extractPayload(await apiRequest(ENDPOINTS.portfolio, {signal}));
+      if (signal.aborted || !portfolioVisible() || String(payload?.portfolio.portfolio_id) !== state.portfolioId) return;
+      renderPortfolio(payload);
+      if (dom.observationForm.hidden) renderAvailableStrategies(payload.availableStrategies);
+    } catch (error) {
+      // A transient error leaves the previous history on screen until the next check.
+      if (!signal.aborted && error?.code === 'SESSION_EXPIRED') handleApiError(error, false);
+    } finally {
+      clearTimeout(timeout);
+      state.refresh = null;
+    }
   }
 
   async function loadWorkspace(sessionData = null) {
+    state.refresh?.abort();
     const version = ++workspaceVersion;
     showWorkspace();
     dom.toggleObservation.disabled = true;
@@ -1310,6 +1362,8 @@
       return;
     }
 
+    state.refresh?.abort();
+    state.submitting = true;
     dom.submitObservation.disabled = true;
     dom.submitObservation.textContent = 'Запуск…';
     try {
@@ -1341,12 +1395,18 @@
       if (handleApiError(error, false)) return;
       dom.observationMessage.textContent = observationErrorMessage(error);
     } finally {
+      state.submitting = false;
       dom.submitObservation.disabled = false;
       dom.submitObservation.textContent = 'Начать наблюдение';
     }
   });
 
   if (ownerMode) {
+    // The cabinet already refreshes access every minute while visible.
+    window.addEventListener('owner:access', ({detail}) => {
+      if (detail?.loaded && detail.active) checkPortfolioUpdate();
+      else state.refresh?.abort();
+    });
     window.addEventListener('owner:session', (event) => {
       if (event.detail?.authenticated === true) loadWorkspace();
       else showAccess();
