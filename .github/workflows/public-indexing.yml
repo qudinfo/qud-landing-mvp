@@ -1,0 +1,77 @@
+name: Public sitemap and IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sitemap.xml'
+      - 'index.html'
+      - 'ru/index.html'
+      - 'traders/tradermap/index.html'
+      - 'ru/traders/tradermap/index.html'
+      - 'owner/access/index.html'
+      - 'ru/owner/access/index.html'
+      - 'about/index.html'
+      - 'ru/about/index.html'
+      - 'disclaimer/index.html'
+      - 'ru/disclaimer/index.html'
+      - 'industry/index.html'
+      - 'ru/industry/index.html'
+      - 'partnership/index.html'
+      - 'ru/partnership/index.html'
+      - 'privacy-policy/index.html'
+      - 'ru/privacy-policy/index.html'
+      - 'risk-disclosure/index.html'
+      - 'ru/risk-disclosure/index.html'
+      - 'industry/skills/*/index.html'
+      - 'ru/industry/skills/*/index.html'
+      - 'script.core.js'
+      - 'ru/script.core.js'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: qud-public-indexing
+  cancel-in-progress: false
+
+jobs:
+  publish-metadata:
+    if: github.repository == 'qudinfo/qud-landing-mvp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Calculate lastmod and collect public changes
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 .github/seo/sitemap.py "$BEFORE" "$RUNNER_TEMP/urls.json"
+
+      - name: Publish changed sitemap only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! git diff --quiet -- sitemap.xml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- sitemap.xml
+            git commit -m "Update public page modification dates" -- sitemap.xml
+            git push origin HEAD:main
+            # A push with GITHUB_TOKEN does not start a branch-based Pages build.
+            rebuild=true
+          elif [[ "$GITHUB_RUN_ATTEMPT" -gt 1 && "$(git log -1 --format=%s)" == "Update public page modification dates" ]]; then
+            # A previous attempt may have pushed the map but failed to request a build.
+            rebuild=true
+          fi
+          if [[ "${rebuild:-false}" == true ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          fi
+
+      - name: Confirm live deployment and notify IndexNow
+        run: python3 .github/seo/indexnow.py "$RUNNER_TEMP/urls.json" --submit
