@@ -71,17 +71,18 @@
     tag('consent', 'update', {analytics_storage: 'granted'});
     if (loaded) return;
     loaded = true;
-    tag('set', {
+    tag('js', new Date());
+    // A single Google tag config sends the initial page_view.
+    tag('config', id, {
       page_location: page.href, page_referrer: referrer,
       allow_google_signals: false, allow_ad_personalization_signals: false,
       cookie_domain: 'fx-qud.com', cookie_expires: lifetime, cookie_update: false,
       cookie_flags: 'SameSite=Lax;Secure'
     });
-    tag('js', new Date());
     const loader = document.createElement('script');
     loader.async = true;
     loader.referrerPolicy = 'no-referrer';
-    loader.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+    loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.append(loader);
   }
 
@@ -97,36 +98,65 @@
     } catch { /* Cookies already blocked. */ }
   }
 
-  const panel = document.createElement('div');
+  const panel = document.createElement('aside');
   panel.id = 'qud-analytics';
-  const label = document.createElement('label');
-  const box = document.createElement('input');
-  box.type = 'checkbox';
-  box.setAttribute('role','switch');
-  const caption = document.createElement('span');
-  caption.textContent = ru ? 'Разрешить cookie Google Analytics' : 'Allow Google Analytics cookies';
-  label.append(box, caption);
+  panel.hidden = true;
+  panel.setAttribute('aria-label', ru ? 'Уведомление о куки' : 'Cookie notice');
+  const caption = document.createElement('p');
+  caption.id = 'qud-cookie-description';
   const details = document.createElement('a');
   details.href = (ru ? '/ru' : '') + '/privacy-policy/#analytics';
-  details.textContent = ru ? 'Подробнее' : 'Learn more';
+  details.textContent = ru ? 'куки' : 'cookies';
   details.target = '_blank';
   details.rel = 'noopener noreferrer';
-  panel.append(label, details);
+  details.setAttribute('aria-label', ru ? 'О куки и настройках аналитики' : 'Cookie information and analytics settings');
+  if (ru) caption.append('Мы используем ', details, ' Google Analytics, чтобы делать сайт удобным для вас');
+  else caption.append('We use Google Analytics ', details, ' to make the site easier to use.');
+  const ok = document.createElement('button');
+  ok.type = 'button';
+  ok.className = 'qud-cookie-ok';
+  ok.textContent = ru ? 'Хорошо' : 'OK';
+  ok.setAttribute('aria-describedby', caption.id);
+  ok.addEventListener('click', () => choose(true));
+  panel.append(caption, ok);
+  document.body.append(panel);
+
+  // Keep withdrawal available after the notice is dismissed, in either language.
   const anchor = document.querySelector('.qud-footer-row .qud-back-top');
-  if (!anchor) return;
-  anchor.before(panel);
+  const footerChoice = document.createElement('button');
+  footerChoice.id = 'qud-analytics-choice';
+  footerChoice.type = 'button';
+  if (anchor) anchor.before(footerChoice);
+  const choices = [footerChoice, document.getElementById('qud-policy-choice')].filter(Boolean);
+  let current = null;
+  for (const control of choices) {
+    control.addEventListener('click', () => choose(current === false));
+  }
+
+  function applyChoice(allow) {
+    current = allow;
+    panel.hidden = allow !== null;
+    const label = allow === false
+      ? (ru ? 'Включить Google Analytics' : 'Enable Google Analytics')
+      : allow === true
+        ? (ru ? 'Отключить Google Analytics' : 'Disable Google Analytics')
+        : (ru ? 'Продолжить без аналитики' : 'Continue without analytics');
+    for (const control of choices) {
+      control.textContent = label;
+      control.hidden = false;
+    }
+    if (allow === true) enable();
+    else if (loaded || allow === false) disable();
+  }
+
   function choose(allow) {
     try {
       localStorage.setItem(pref, JSON.stringify({allow, until: Date.now() + lifetime * 1000}));
     } catch { /* Choice applies to this page only. */ }
-    allow ? enable() : disable();
+    applyChoice(allow);
   }
-  box.addEventListener('change', () => choose(box.checked));
   function sync() {
-    const approved = readPreference();
-    box.checked = approved === true;
-    if (box.checked) enable();
-    else if (loaded) disable();
+    applyChoice(readPreference());
   }
   window.addEventListener('storage', event => {
     if (event.key === pref || event.key === null) sync();

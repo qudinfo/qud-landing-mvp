@@ -1,20 +1,110 @@
-#qud-analytics, #qud-analytics label { display: flex; align-items: center; gap: 10px; text-align: left; }
-#qud-analytics { max-width: 100%; color: #b6bec7; font: 400 13px/1.5 Inter, system-ui, sans-serif; letter-spacing: normal; }
-#qud-analytics label { cursor: pointer; min-height: 44px; margin: 0; color: inherit; font: inherit; }
-#qud-analytics a { text-decoration: underline; text-underline-offset: 3px; color: inherit; white-space: nowrap; }
-#qud-analytics input[type=checkbox] {
-  flex: none; appearance: none; -webkit-appearance: none; position: relative; cursor: pointer;
-  height: 22px; width: 38px; min-height: 0; padding: 0; margin: 0; border-radius: 20px;
-  border: 1px solid #6c7682; background: #222930; box-sizing: border-box;
+/* QUD public pages only. Keep the cookie notice outside forms and below dialogs. */
+#qud-analytics, #qud-analytics * { box-sizing: border-box; }
+#qud-analytics[hidden], #qud-policy-choice[hidden] { display: none; }
+#qud-analytics {
+  position: fixed;
+  z-index: 70;
+  bottom: max(clamp(16px, 2.15vw, 36px), env(safe-area-inset-bottom, 0px));
+  right: max(clamp(16px, 2.15vw, 36px), env(safe-area-inset-right, 0px));
+  width: 14.8em;
+  max-width: calc(100% - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  margin: 0;
+  padding: 1em 1.15em;
+  border: 1px solid #22272d;
+  border-radius: 16px;
+  background: #101317;
+  color: #b6bec7;
+  font: 400 12px/1.45 Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  transition: transform 240ms ease, border-color 240ms ease;
 }
-#qud-analytics input[type=checkbox]::before {
-  content: ""; display: block; position: absolute; inset: 3px auto auto 3px;
-  width: 14px; height: 14px; border-radius: 50%; background: #f0f3f5;
+#qud-analytics p {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-wrap: balance;
 }
-#qud-analytics input[type=checkbox]:checked { background: #98e3cf; border-color: #98e3cf; }
-#qud-analytics input[type=checkbox]:checked::before { left: 19px; background: #10191c; }
-#qud-analytics :focus-visible { outline: 2px solid #efc993; outline-offset: 3px; }
+#qud-analytics a {
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+#qud-analytics .qud-cookie-ok {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  appearance: none;
+  width: auto;
+  min-height: 2.6em;
+  padding: 0 1.3em;
+  margin: .75em 0 0;
+  border: 1px solid #454c55;
+  border-radius: 8px;
+  background: rgba(154,161,170,.04);
+  color: #9aa1aa;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-transform: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+#qud-analytics .qud-cookie-ok:is(:hover, :focus-visible, :active) {
+  background: rgba(154,161,170,.1);
+  border-color: #6f7782;
+  color: #f3f4f6;
+}
+#qud-analytics-choice, #qud-policy-choice {
+  width: auto;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: #b6bec7;
+  font: 400 13px/1.5 Inter, system-ui, sans-serif;
+  letter-spacing: normal;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+#qud-analytics a:is(:hover, :focus-visible),
+#qud-analytics-choice:is(:hover, :focus-visible),
+#qud-policy-choice:is(:hover, :focus-visible) { color: #f3f4f6; }
+#qud-analytics :focus-visible, #qud-analytics-choice:focus-visible, #qud-policy-choice:focus-visible {
+  outline: 2px solid #9aa1aa;
+  outline-offset: 4px;
+}
+/* Leave room to scroll the last links and consent controls clear of the notice. */
+body:has(> #qud-analytics:not([hidden])) .qud-footer-row {
+  margin-bottom: calc(170px + env(safe-area-inset-bottom, 0px));
+}
 @media (max-width: 760px) {
-  .qud-footer-row:has(#qud-analytics) { flex-wrap: wrap; row-gap: 0; }
-  #qud-analytics { width: 100%; order: 1; }
+  .qud-footer-row:has(#qud-analytics-choice) { flex-wrap: wrap; row-gap: 0; }
+  #qud-analytics-choice { width: 100%; text-align: left; order: 1; font-size: 12px; }
+  #qud-analytics {
+    right: max(13px, env(safe-area-inset-right, 0px));
+    bottom: max(13px, env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (pointer: coarse) {
+  #qud-analytics .qud-cookie-ok { position: relative; min-height: 34px; }
+  #qud-analytics .qud-cookie-ok::before { content: ""; position: absolute; inset: -5px 0; }
+}
+@media (hover: hover) and (pointer: fine) {
+  #qud-analytics:hover { border-color: #454c55; transform: scale(1.012); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #qud-analytics, #qud-analytics:hover, #qud-analytics .qud-cookie-ok { transition: none; transform: none; }
 }
