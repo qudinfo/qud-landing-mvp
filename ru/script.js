@@ -374,7 +374,7 @@
   const coreScript =
     document.createElement('script');
 
-  coreScript.src = '/ru/script.core.js?v=ru-parity';
+  coreScript.src = '/ru/script.core.js?v=ru-parity-cookie2';
   coreScript.async = false;
 
   document.head.appendChild(coreScript);

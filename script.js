@@ -374,7 +374,7 @@
   const coreScript =
     document.createElement('script');
 
-  coreScript.src = '/script.core.js';
+  coreScript.src = '/script.core.js?v=cookie2';
   coreScript.async = false;
 
   document.head.appendChild(coreScript);
