@@ -103,7 +103,7 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
     "plan": "TDA_BASIC",
     "display_name": "QUD TDA Basic",
     "type": "TRADER_REGULAR",
-    "generated_at": "2026-12-20",
+    "generated_at": "2026-12-27",
     "version": "BASIC_AUDIT_v1"
   },
   "trader": {
@@ -111,17 +111,17 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
     "account_login": 756010900
   },
   "period": {
-    "start": "2026-12-14",
-    "end": "2026-12-18",
-    "current_period": "2026-12-14 — 2026-12-18"
+    "start": "2026-12-21",
+    "end": "2026-12-25",
+    "current_period": "2026-12-21 — 2026-12-25"
   },
   "score": {
-    "qud_tda_score": 89,
-    "weekly_quality_score": 89,
+    "qud_tda_score": 90,
+    "weekly_quality_score": 90,
     "history_trust_factor": 1,
     "trust_zone": "QUD Elite",
     "risk_mode": "low",
-    "trust_score_delta": -8,
+    "trust_score_delta": 1,
     "display_class": "good",
     "zones": [
       {
@@ -143,7 +143,7 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
         "status": "qud_elite"
       }
     ],
-    "main_damage_source": "Block E",
+    "main_damage_source": "Block C",
     "history": [
       {
         "label": "W1",
@@ -311,10 +311,16 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
         "label": "W28",
         "period": "2026-12-14 — 2026-12-18",
         "value": 89,
+        "source": "recalculated_from_raw"
+      },
+      {
+        "label": "W29",
+        "period": "2026-12-21 — 2026-12-25",
+        "value": 90,
         "source": "current_report_recalculated"
       }
     ],
-    "history_calculation_scope": "weekly_raw_recalculated_W1_W28",
+    "history_calculation_scope": "weekly_raw_recalculated_W1_W29",
     "unavailable_block_rule": "exclude_and_normalize_available_weights"
   },
   "trends": {
@@ -457,6 +463,11 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
       {
         "period": "2026-12-14 — 2026-12-18",
         "value": 54.39,
+        "source": "cumulative_to_period_end"
+      },
+      {
+        "period": "2026-12-21 — 2026-12-25",
+        "value": 55.08,
         "source": "cumulative_to_period_end"
       }
     ],
@@ -628,6 +639,12 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
         "value": 1.163787,
         "source": "cumulative_to_period_end",
         "status": "live"
+      },
+      {
+        "period": "2026-12-21 — 2026-12-25",
+        "value": 1.203217,
+        "source": "cumulative_to_period_end",
+        "status": "live"
       }
     ],
     "average_risk_pct": [
@@ -769,6 +786,11 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
       {
         "period": "2026-12-14 — 2026-12-18",
         "value": 1.22,
+        "source": "cumulative_to_period_end"
+      },
+      {
+        "period": "2026-12-21 — 2026-12-25",
+        "value": 1.23,
         "source": "cumulative_to_period_end"
       }
     ],
@@ -912,6 +934,11 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
         "period": "2026-12-14 — 2026-12-18",
         "value": 98.25,
         "source": "cumulative_to_period_end"
+      },
+      {
+        "period": "2026-12-21 — 2026-12-25",
+        "value": 98.31,
+        "source": "cumulative_to_period_end"
       }
     ]
   },
@@ -925,8 +952,8 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
     "main_leak": "Execution Leak",
     "scope": "cumulative_to_period_end",
     "history_start": "2026-06-04",
-    "history_end": "2026-12-18",
-    "sample_trades_count": 114,
+    "history_end": "2026-12-25",
+    "sample_trades_count": 118,
     "methodology_version": "BASIC_AUDIT_v1_LEAK_MAP_CUMULATIVE_v1",
     "items": [
       {
@@ -948,31 +975,31 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
     ]
   },
   "risk": {
-    "avg_pct": 1.08,
-    "median_pct": 1.09,
-    "max_pct": 1.3,
-    "min_pct": 0.84,
-    "std_pct": 0.2,
+    "avg_pct": 1.26,
+    "median_pct": 1.18,
+    "max_pct": 1.6,
+    "min_pct": 1.09,
+    "std_pct": 0.24,
     "cv_value": 0.29,
     "cv": {
       "value": 0.29,
-      "marker_pct": 28.95,
+      "marker_pct": 28.59,
       "label": "RISK CV",
       "status": "stable",
       "min_label": "0.0",
       "mid_label": "0.5",
       "max_label": "1.0+",
       "scope": "cumulative_to_period_end",
-      "sample_trades_count": 113,
-      "source_average_risk_pct": 1.2246,
-      "source_std_risk_pct": 0.3546,
+      "sample_trades_count": 117,
+      "source_average_risk_pct": 1.2259,
+      "source_std_risk_pct": 0.3505,
       "methodology_version": "BASIC_AUDIT_v1_RISK_CV_CUMULATIVE_v1"
     },
     "personal_risk_baseline_pct": 1.2329,
     "personal_risk_low_bound_pct": 0.6164,
     "personal_risk_high_bound_pct": 1.8493,
     "risk_reduced_count": 0,
-    "risk_normal_count": 6,
+    "risk_normal_count": 4,
     "risk_expansion_count": 0,
     "risk_expansion_pct": 0,
     "risk_drift_count": 0,
@@ -991,7 +1018,7 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
       },
       {
         "label": "Normal Risk",
-        "count": 6,
+        "count": 4,
         "pct": 100,
         "status": "normal"
       },
@@ -1006,21 +1033,21 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
       "data_status": "live",
       "scope": "cumulative_to_period_end",
       "history_start": "2026-06-04",
-      "history_end": "2026-12-18",
-      "valid_risk_trades_count": 113,
+      "history_end": "2026-12-25",
+      "valid_risk_trades_count": 117,
       "personal_risk_baseline_pct": 1.2329,
       "personal_risk_low_bound_pct": 0.6164,
       "personal_risk_high_bound_pct": 1.8493,
       "risk_reduced_count": 2,
-      "risk_normal_count": 107,
+      "risk_normal_count": 111,
       "risk_expansion_count": 4,
-      "risk_expansion_pct": 3.54,
+      "risk_expansion_pct": 3.42,
       "risk_drift_count": 2,
-      "risk_drift_pct": 1.77,
+      "risk_drift_pct": 1.71,
       "drift": {
         "count": 2,
-        "pct": 1.77,
-        "value": 1.77,
+        "pct": 1.71,
+        "value": 1.71,
         "direction": "toward_expansion",
         "status": "expansion",
         "label": "Risk Drift"
@@ -1029,19 +1056,19 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
         {
           "label": "Reduced Risk",
           "count": 2,
-          "pct": 1.77,
+          "pct": 1.71,
           "status": "reduced"
         },
         {
           "label": "Normal Risk",
-          "count": 107,
-          "pct": 94.69,
+          "count": 111,
+          "pct": 94.87,
           "status": "normal"
         },
         {
           "label": "Risk Expansion",
           "count": 4,
-          "pct": 3.54,
+          "pct": 3.42,
           "status": "expansion"
         }
       ],
@@ -1838,34 +1865,62 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
         "timestamp": "2026-12-18 10:05:05",
         "week": "W28",
         "status": "normal"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59899387997",
+        "risk_pct": 1.5987,
+        "timestamp": "2026-12-21 09:57:11",
+        "week": "W29",
+        "status": "normal"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59916735510",
+        "risk_pct": 1.1152,
+        "timestamp": "2026-12-22 09:59:01",
+        "week": "W29",
+        "status": "normal"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59933955702",
+        "risk_pct": 1.2512,
+        "timestamp": "2026-12-23 09:59:31",
+        "week": "W29",
+        "status": "normal"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59951907548",
+        "risk_pct": 1.086,
+        "timestamp": "2026-12-24 10:02:06",
+        "week": "W29",
+        "status": "normal"
       }
     ],
     "trades_above_2pct": 0,
     "trades_above_3pct": 0,
-    "valid_risk_trades_count": 6,
+    "valid_risk_trades_count": 4,
     "data_status": "live",
     "scope": "cumulative_to_period_end",
     "history_start": "2026-06-04",
-    "history_end": "2026-12-18",
-    "risk_drift_pct": 1.77,
+    "history_end": "2026-12-25",
+    "risk_drift_pct": 1.71,
     "methodology_version": "BASIC_AUDIT_v1_RISK_ZONE_CUMULATIVE_v2"
   },
   "sl": {
     "trades_without_sl_at_open": 0,
-    "trades_with_sl_at_open": 6,
-    "sl_set_within_30s_count": 6,
+    "trades_with_sl_at_open": 4,
+    "sl_set_within_30s_count": 4,
     "sl_set_after_30s_count": 0,
     "closed_without_sl_count": 0,
     "avg_sl_install_delay_sec": 0,
     "max_sl_install_delay_sec": 0,
     "unsafe_trades_count": 0,
-    "sl_safe_count": 6,
+    "sl_safe_count": 4,
     "sl_safe_pct": 100,
     "sl_changed_count": 0,
     "sl_removed_count": 0,
     "risk_increase_after_sl_change_count": 0,
-    "personal_risk_baseline_pct": 1.0942,
-    "sl_risk_high_bound_pct": 1.6412,
+    "personal_risk_baseline_pct": 1.1832,
+    "sl_risk_high_bound_pct": 1.7748,
     "sl_risk_expansion_after_change_count": 0,
     "max_risk_after_sl_change_pct": null,
     "block_score": 100,
@@ -1873,7 +1928,7 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
     "protection_segments": [
       {
         "label": "Protected",
-        "value": 6,
+        "value": 4,
         "status": "safe"
       },
       {
@@ -1886,13 +1941,13 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
       "data_status": "live",
       "scope": "cumulative_to_period_end",
       "history_start": "2026-06-04",
-      "history_end": "2026-12-18",
-      "trades_total": 114,
+      "history_end": "2026-12-25",
+      "trades_total": 118,
       "no_sl_count": 0,
       "sl_removed_count": 0,
       "sl_changed_count": 2,
-      "sl_safe_count": 112,
-      "sl_safe_pct": 98.25,
+      "sl_safe_count": 116,
+      "sl_safe_pct": 98.31,
       "segments": [
         {
           "label": "No SL",
@@ -1909,13 +1964,13 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
         {
           "label": "SL Changed",
           "value": 2,
-          "pct": 1.75,
+          "pct": 1.69,
           "status": "changed"
         },
         {
           "label": "SL Safe",
-          "value": 112,
-          "pct": 98.25,
+          "value": 116,
+          "pct": 98.31,
           "status": "safe"
         }
       ],
@@ -1924,28 +1979,28 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
     "event_timeline": []
   },
   "behavior": {
-    "trade_after_loss_count": 4,
-    "risk_after_loss_avg_pct": 1.01,
-    "risk_after_win_avg_pct": 1.24,
-    "risk_after_1_loss_pct": 1.05,
-    "risk_after_2_losses_pct": 0.88,
+    "trade_after_loss_count": 2,
+    "risk_after_loss_avg_pct": 1.42,
+    "risk_after_win_avg_pct": 1.1,
+    "risk_after_1_loss_pct": 1.25,
+    "risk_after_2_losses_pct": 1.6,
     "risk_after_3_losses_pct": null,
-    "max_risk_after_loss_streak_pct": 1.3,
+    "max_risk_after_loss_streak_pct": 1.6,
     "risk_increase_after_loss_count": 2,
-    "position_size_increased_after_loss_count": 0,
+    "position_size_increased_after_loss_count": 2,
     "revenge_trading_signal_count": 0,
-    "avg_minutes_after_loss_to_next_trade": 1775.87,
-    "min_minutes_after_loss_to_next_trade": 34.05,
+    "avg_minutes_after_loss_to_next_trade": 2861.43,
+    "min_minutes_after_loss_to_next_trade": 1434.83,
     "risk_after_loss_items": [
       {
         "label": "1 Loss",
-        "value": 1.05,
-        "status": "reduced"
+        "value": 1.25,
+        "status": "normal"
       },
       {
         "label": "2 Losses",
-        "value": 0.88,
-        "status": "reduced"
+        "value": 1.6,
+        "status": "normal"
       },
       {
         "label": "3+ Losses",
@@ -1954,29 +2009,29 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
       }
     ],
     "post_loss_summary": {
-      "baseline_pct": 1.09,
-      "high_bound_pct": 1.64,
-      "avg_risk_pct": 1.01,
-      "risk_drift_pct": -0.23,
+      "baseline_pct": 1.18,
+      "high_bound_pct": 1.77,
+      "avg_risk_pct": 1.42,
+      "risk_drift_pct": 0.32,
       "expansion_count": 0,
       "expansion_pct": 0,
       "revenge_signal_count": 0,
-      "status": "reduced"
+      "status": "normal"
     }
   },
   "plan_fact": {
-    "trades_total": 114,
-    "trades_count": 113,
+    "trades_total": 118,
+    "trades_count": 117,
     "excluded_trades_count": 1,
-    "valid_sample_pct": 99.12,
-    "planned_risk_avg_pct": 1.22,
+    "valid_sample_pct": 99.15,
+    "planned_risk_avg_pct": 1.23,
     "actual_loss_avg_pct": 0.98,
     "deviation_avg_pct": -0.16,
     "deviation_max_pct": 0.42,
-    "deviation_avg_abs_pct": 0.19,
+    "deviation_avg_abs_pct": 0.18,
     "deviation_max_abs_pct": 1.23,
     "negative_deviation_trades": 12,
-    "negative_deviation_trades_pct": 10.62,
+    "negative_deviation_trades_pct": 10.26,
     "execution_leak_flag": true,
     "data_status": "live",
     "points": [
@@ -3109,47 +3164,87 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
         "status": "within_plan",
         "week": "W28",
         "timestamp": "2026-12-18 10:05:05"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59899387997",
+        "planned": 1.5987,
+        "actual": 0,
+        "within_plan": 0,
+        "excess_loss": 0,
+        "status": "within_plan",
+        "week": "W29",
+        "timestamp": "2026-12-21 09:57:11"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59916735510",
+        "planned": 1.1152,
+        "actual": 1.1152,
+        "within_plan": 1.1152,
+        "excess_loss": 0,
+        "status": "within_plan",
+        "week": "W29",
+        "timestamp": "2026-12-22 09:59:01"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59933955702",
+        "planned": 1.2512,
+        "actual": 0,
+        "within_plan": 0,
+        "excess_loss": 0,
+        "status": "within_plan",
+        "week": "W29",
+        "timestamp": "2026-12-23 09:59:31"
+      },
+      {
+        "trade_id": "aud_00003_756010900_59951907548",
+        "planned": 1.086,
+        "actual": 0,
+        "within_plan": 0,
+        "excess_loss": 0,
+        "status": "within_plan",
+        "week": "W29",
+        "timestamp": "2026-12-24 10:02:06"
       }
     ],
     "scope": "cumulative_to_period_end",
     "period_start": "2026-06-04",
-    "period_end": "2026-12-18",
-    "eligible_loss_trades_count": 51,
+    "period_end": "2026-12-25",
+    "eligible_loss_trades_count": 52,
     "excluded_loss_trades_count": 1,
     "methodology_version": "BASIC_AUDIT_v1_PLAN_FACT_CUMULATIVE_v1"
   },
   "findings": {
     "items": [
       {
-        "text": "Максимальный плановый риск сделки за неделю составил 1,30% счёта.",
+        "text": "Самый высокий плановый риск недели — 1,60% счёта при входе в EURUSD 21.12.2026.",
         "severity": "medium",
         "display_class": "warn",
         "source_block": "Block A",
         "metric": "weekly_max_planned_risk"
       },
       {
-        "text": "После убыточной сделки плановый риск следующей сделки вырос с 1,00% до 1,30%; результат этой сделки: +73,26 USD.",
-        "severity": "medium",
-        "display_class": "warn",
-        "source_block": "Block A",
-        "metric": "risk_change_after_loss"
-      },
-      {
-        "text": "За неделю закрыто сделок: 6; прибыльных — 2, убыточных — 4. Результат -307,47 USD; Win Rate 33,3%, Profit Factor 0,37.",
+        "text": "В обоих входах после убытка, 21 и 23 декабря, объём вырос с 1,11 до 1,21 лота. Плановый риск увеличился с 1,01% до 1,60% и с 1,12% до 1,25% соответственно.",
         "severity": "high",
         "display_class": "danger",
+        "source_block": "Block C",
+        "metric": "post_loss_behavior"
+      },
+      {
+        "text": "Из 4 закрытых сделок 3 принесли прибыль и 1 — убыток. Итог +252,09 USD. Win Rate 75%, Profit Factor 3,01.",
+        "severity": "positive",
+        "display_class": "good",
         "source_block": "Block E",
         "metric": "weekly_performance"
       },
       {
-        "text": "Во всех 6 сделках недели Stop Loss был установлен при открытии; удалений и изменений SL не зафиксировано. За всю историю SL Safe = 98,25% (112/114 сделок).",
+        "text": "Во всех 4 сделках Stop Loss установлен при открытии. Изменений и удалений SL не зафиксировано. За всю историю SL Safe — 98,31% (116 из 118 сделок).",
         "severity": "positive",
         "display_class": "good",
         "source_block": "Block B",
         "metric": "weekly_sl_discipline"
       },
       {
-        "text": "Максимальная дневная просадка недели пришлась на 16.12.2026 и составила 1,47%. Итог этого дня: 15,54 USD.",
+        "text": "Максимальная дневная просадка по доступным данным — 1,12% за 22 декабря. Итог дня −125,43 USD.",
         "severity": "medium",
         "display_class": "warn",
         "source_block": "Block A",
@@ -3162,23 +3257,24 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
     "active": false,
     "report_data_status": "VALID",
     "data_quality_score": 100,
-    "issue": "data structure valid",
+    "issue": "Events available through 2026-12-25 00:05:02",
     "missing_source": "not_available",
-    "period_coverage_pct": 100,
-    "minimum_sample_valid": true
+    "period_coverage_pct": null,
+    "minimum_sample_valid": true,
+    "last_event": "2026-12-25 00:05:02"
   },
   "basic_stats": {
-    "average_win": 92.13,
-    "average_loss": 122.93,
-    "win_ratio": 33.33,
-    "profit_factor": 0.374718,
-    "number_of_days": 5,
-    "total_trades_taken": 6,
-    "total_lots_used": 6.66,
-    "biggest_win": 111,
-    "biggest_loss": 148.74,
-    "net_profit": -307.47,
-    "win_ratio_pct": 33.33
+    "average_win": 125.84,
+    "average_loss": 125.43,
+    "win_ratio": 75,
+    "profit_factor": 3.009806,
+    "number_of_days": 4,
+    "total_trades_taken": 4,
+    "total_lots_used": 4.74,
+    "biggest_win": 131.89,
+    "biggest_loss": 125.43,
+    "net_profit": 252.09,
+    "win_ratio_pct": 75
   },
   "account": {
     "balance_equity_curve": [],
@@ -3752,6 +3848,26 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
         "timestamp": "2026-12-18 10:29:09",
         "position_ticket": "59882070557",
         "balance": 11126.03
+      },
+      {
+        "timestamp": "2026-12-21 11:00:52",
+        "position_ticket": "59899387997",
+        "balance": 11247.03
+      },
+      {
+        "timestamp": "2026-12-22 10:04:41",
+        "position_ticket": "59916735510",
+        "balance": 11121.6
+      },
+      {
+        "timestamp": "2026-12-23 10:18:39",
+        "position_ticket": "59933955702",
+        "balance": 11253.49
+      },
+      {
+        "timestamp": "2026-12-24 10:31:21",
+        "position_ticket": "59951907548",
+        "balance": 11378.12
       }
     ],
     "equity_series": [
@@ -4475,88 +4591,95 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
         "min_equity": 11126.03,
         "max_equity": 11239.25,
         "source_count": 97
+      },
+      {
+        "timestamp": "2026-12-22 23:46:30",
+        "equity": 11182.48,
+        "min_equity": 11052.22,
+        "max_equity": 11247.03,
+        "source_count": 192
+      },
+      {
+        "timestamp": "2026-12-24 23:48:04",
+        "equity": 11260.29,
+        "min_equity": 11121.6,
+        "max_equity": 11378.12,
+        "source_count": 192
+      },
+      {
+        "timestamp": "2026-12-25 00:05:02",
+        "equity": 11378.12,
+        "min_equity": 11378.12,
+        "max_equity": 11378.12,
+        "source_count": 1
       }
     ],
     "equity_sampling": {
       "method": "time_weighted_average",
       "window_minutes": 2880,
-      "raw_points_count": 10849,
-      "rendered_points_count": 103
+      "raw_points_count": 11234,
+      "rendered_points_count": 106
     }
   },
   "direction": {
-    "long_trades_count": 0,
-    "long_profit": 0,
-    "long_win_rate": null,
-    "short_trades_count": 6,
-    "short_profit": -307.47,
-    "short_win_rate": 33.33,
-    "imbalance_flag": false
+    "long_trades_count": 1,
+    "long_profit": 121,
+    "long_win_rate": 100,
+    "short_trades_count": 3,
+    "short_profit": 131.09,
+    "short_win_rate": 66.67,
+    "imbalance_flag": true
   },
   "profitability": {
-    "wins_count": 2,
-    "losses_count": 4,
+    "wins_count": 3,
+    "losses_count": 1,
     "breakeven_count": 0,
-    "wins_pct": 33.33,
-    "losses_pct": 66.67,
+    "wins_pct": 75,
+    "losses_pct": 25,
     "be_pct": 0
   },
   "duration": {
     "pnl_by_trade_duration": [
       {
-        "trade_id": "aud_00003_756010900_59802208578",
-        "symbol": "GBPUSD",
-        "duration_min": 53.83,
-        "profit_money": 73.26,
+        "trade_id": "aud_00003_756010900_59899387997",
+        "symbol": "EURUSD",
+        "duration_min": 63.7,
+        "profit_money": 121,
         "result_type": "win"
       },
       {
-        "trade_id": "aud_00003_756010900_59823142651",
+        "trade_id": "aud_00003_756010900_59916735510",
         "symbol": "GBPUSD",
-        "duration_min": 30.17,
-        "profit_money": -148.74,
+        "duration_min": 5.67,
+        "profit_money": -125.43,
         "result_type": "loss"
       },
       {
-        "trade_id": "aud_00003_756010900_59843430213",
-        "symbol": "GBPUSD",
-        "duration_min": 10.33,
-        "profit_money": -95.46,
-        "result_type": "loss"
-      },
-      {
-        "trade_id": "aud_00003_756010900_59844065078",
-        "symbol": "GBPUSD",
-        "duration_min": 35.82,
-        "profit_money": 111,
+        "trade_id": "aud_00003_756010900_59933955702",
+        "symbol": "EURUSD",
+        "duration_min": 19.13,
+        "profit_money": 131.89,
         "result_type": "win"
       },
       {
-        "trade_id": "aud_00003_756010900_59863673195",
-        "symbol": "GBPUSD",
-        "duration_min": 36.23,
-        "profit_money": -134.31,
-        "result_type": "loss"
-      },
-      {
-        "trade_id": "aud_00003_756010900_59882070557",
-        "symbol": "GBPUSD",
-        "duration_min": 24.08,
-        "profit_money": -113.22,
-        "result_type": "loss"
+        "trade_id": "aud_00003_756010900_59951907548",
+        "symbol": "EURUSD",
+        "duration_min": 29.27,
+        "profit_money": 124.63,
+        "result_type": "win"
       }
     ],
     "items": [
       {
         "name": "Winning Trades",
-        "duration_min": 44.83,
-        "deviation_pct": 41.21,
+        "duration_min": 37.37,
+        "deviation_pct": 26.92,
         "status": "positive"
       },
       {
         "name": "Losing Trades",
-        "duration_min": 25.2,
-        "deviation_pct": -20.6,
+        "duration_min": 5.67,
+        "deviation_pct": -80.75,
         "status": "negative"
       }
     ],
@@ -4564,49 +4687,68 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
       "grouping_method": "equal_frequency_nearest_rank",
       "scope": "cumulative_to_period_end",
       "history_start": "2026-06-05",
-      "history_end": "2026-12-18",
+      "history_end": "2026-12-25",
       "target_trades_per_group": 5,
       "max_groups": 5,
       "ties_preserved": true,
       "quartile_method": "inclusive",
       "duration_unit": "minutes",
       "pnl_unit": "account_currency",
-      "total_trades": 114,
-      "baseline_win_rate_pct": 54.39,
+      "total_trades": 118,
+      "baseline_win_rate_pct": 55.08,
       "groups_count": 5,
       "groups": [
         {
           "group_index": 1,
-          "duration_min": 8.33,
-          "duration_max": 28.88,
-          "duration_avg": 19.42,
-          "sample_size": 23,
-          "pnl_min": -166.8,
-          "pnl_q1": -96.68,
-          "pnl_median": 105.45,
-          "pnl_q3": 121.08,
+          "duration_min": 5.67,
+          "duration_max": 27.45,
+          "duration_avg": 18.44,
+          "sample_size": 24,
+          "pnl_min": -125.43,
+          "pnl_q1": -96.07,
+          "pnl_median": 107.67,
+          "pnl_q3": 121.43,
           "pnl_max": 176.4,
-          "pnl_total": 778.51,
-          "pnl_avg": 33.85,
-          "wins_count": 14,
+          "pnl_total": 951.77,
+          "pnl_avg": 39.66,
+          "wins_count": 15,
           "losses_count": 9,
           "breakeven_count": 0,
-          "win_rate_pct": 60.87,
+          "win_rate_pct": 62.5,
           "sample_status": "valid"
         },
         {
           "group_index": 2,
-          "duration_min": 29.22,
-          "duration_max": 41.92,
-          "duration_avg": 36.95,
-          "sample_size": 23,
+          "duration_min": 28.88,
+          "duration_max": 41.42,
+          "duration_avg": 36.09,
+          "sample_size": 24,
           "pnl_min": -176.4,
-          "pnl_q1": -121.53,
-          "pnl_median": -1.1,
-          "pnl_q3": 111.35,
+          "pnl_q1": -125.55,
+          "pnl_median": -35.2,
+          "pnl_q3": 114.86,
           "pnl_max": 157.2,
-          "pnl_total": -6.48,
-          "pnl_avg": -0.28,
+          "pnl_total": -159.75,
+          "pnl_avg": -6.66,
+          "wins_count": 11,
+          "losses_count": 13,
+          "breakeven_count": 0,
+          "win_rate_pct": 45.83,
+          "sample_status": "valid"
+        },
+        {
+          "group_index": 3,
+          "duration_min": 41.92,
+          "duration_max": 65.18,
+          "duration_avg": 52.51,
+          "sample_size": 23,
+          "pnl_min": -195.6,
+          "pnl_q1": -121,
+          "pnl_median": -25,
+          "pnl_q3": 104.3,
+          "pnl_max": 136.4,
+          "pnl_total": -244.19,
+          "pnl_avg": -10.62,
           "wins_count": 11,
           "losses_count": 12,
           "breakeven_count": 0,
@@ -4614,60 +4756,41 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
           "sample_status": "valid"
         },
         {
-          "group_index": 3,
-          "duration_min": 42.9,
-          "duration_max": 66.37,
-          "duration_avg": 53.69,
-          "sample_size": 23,
-          "pnl_min": -195.6,
-          "pnl_q1": -133.15,
-          "pnl_median": -27.5,
-          "pnl_q3": 85.03,
-          "pnl_max": 136.4,
-          "pnl_total": -556.69,
-          "pnl_avg": -24.2,
-          "wins_count": 10,
-          "losses_count": 13,
-          "breakeven_count": 0,
-          "win_rate_pct": 43.48,
-          "sample_status": "valid"
-        },
-        {
           "group_index": 4,
-          "duration_min": 67.03,
-          "duration_max": 132.98,
-          "duration_avg": 91.14,
-          "sample_size": 23,
+          "duration_min": 66.25,
+          "duration_max": 130.68,
+          "duration_avg": 87.33,
+          "sample_size": 24,
           "pnl_min": -166.8,
-          "pnl_q1": -35.81,
-          "pnl_median": 41.01,
-          "pnl_q3": 122.65,
+          "pnl_q1": -35.51,
+          "pnl_median": 46.91,
+          "pnl_q3": 119.63,
           "pnl_max": 170.4,
-          "pnl_total": 734.86,
-          "pnl_avg": 31.95,
-          "wins_count": 14,
+          "pnl_total": 761,
+          "pnl_avg": 31.71,
+          "wins_count": 15,
           "losses_count": 9,
           "breakeven_count": 0,
-          "win_rate_pct": 60.87,
+          "win_rate_pct": 62.5,
           "sample_status": "valid"
         },
         {
           "group_index": 5,
-          "duration_min": 134.52,
+          "duration_min": 132.98,
           "duration_max": 497.97,
-          "duration_avg": 262.34,
-          "sample_size": 22,
+          "duration_avg": 256.72,
+          "sample_size": 23,
           "pnl_min": -205.2,
-          "pnl_q1": -144.62,
-          "pnl_median": 48.32,
-          "pnl_q3": 113.58,
+          "pnl_q1": -135.65,
+          "pnl_median": 12,
+          "pnl_q3": 112.75,
           "pnl_max": 170.5,
-          "pnl_total": -8.93,
-          "pnl_avg": -0.41,
+          "pnl_total": -115.47,
+          "pnl_avg": -5.02,
           "wins_count": 13,
-          "losses_count": 9,
+          "losses_count": 10,
           "breakeven_count": 0,
-          "win_rate_pct": 59.09,
+          "win_rate_pct": 56.52,
           "sample_status": "valid"
         }
       ],
@@ -4677,26 +4800,45 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
   "instrument": {
     "profit_analysis": [
       {
+        "symbol": "EURUSD",
+        "trades_count": 3,
+        "profit_money": 377.52
+      },
+      {
         "symbol": "GBPUSD",
-        "trades_count": 6,
-        "profit_money": -307.47
+        "trades_count": 1,
+        "profit_money": -125.43
       }
     ],
     "volume_analysis": [
       {
+        "symbol": "EURUSD",
+        "trades_count": 3,
+        "volume": 3.63
+      },
+      {
         "symbol": "GBPUSD",
-        "trades_count": 6,
-        "volume": 6.66
+        "trades_count": 1,
+        "volume": 1.11
       }
     ],
     "items": [
       {
+        "symbol": "EURUSD",
+        "trades_count": 3,
+        "profit_money": 377.52,
+        "volume": 3.63,
+        "profit_share_pct": 149.76,
+        "volume_share_pct": 76.58,
+        "status": "positive"
+      },
+      {
         "symbol": "GBPUSD",
-        "trades_count": 6,
-        "profit_money": -307.47,
-        "volume": 6.66,
-        "profit_share_pct": 100,
-        "volume_share_pct": 100,
+        "trades_count": 1,
+        "profit_money": -125.43,
+        "volume": 1.11,
+        "profit_share_pct": -49.76,
+        "volume_share_pct": 23.42,
         "status": "negative"
       }
     ]
@@ -4705,39 +4847,39 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
     "data_status": "live",
     "scope": "cumulative_to_period_end",
     "period_start": "2026-06-05",
-    "period_end": "2026-12-18",
+    "period_end": "2026-12-25",
     "groups": [
       {
         "symbol": "EURUSD",
-        "trades": 29,
-        "wins": 12,
-        "volume": 23.92,
-        "win_contribution_pct": 19.35,
-        "load_volume_pct": 20.59
+        "trades": 32,
+        "wins": 15,
+        "volume": 27.55,
+        "win_contribution_pct": 23.08,
+        "load_volume_pct": 22.78
       },
       {
         "symbol": "GBPUSD",
-        "trades": 73,
+        "trades": 74,
         "wins": 44,
-        "volume": 80.27,
-        "win_contribution_pct": 70.97,
-        "load_volume_pct": 69.09
+        "volume": 81.38,
+        "win_contribution_pct": 67.69,
+        "load_volume_pct": 67.3
       },
       {
         "symbol": "USDCAD",
         "trades": 9,
         "wins": 5,
         "volume": 9,
-        "win_contribution_pct": 8.06,
-        "load_volume_pct": 7.75
+        "win_contribution_pct": 7.69,
+        "load_volume_pct": 7.44
       },
       {
         "symbol": "USDJPY",
         "trades": 3,
         "wins": 1,
         "volume": 3,
-        "win_contribution_pct": 1.61,
-        "load_volume_pct": 2.58
+        "win_contribution_pct": 1.54,
+        "load_volume_pct": 2.48
       }
     ]
   },
@@ -4747,42 +4889,42 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
     "items": [
       {
         "name": "Direction Balance",
-        "marker_pct": 56.14,
-        "display_value": "50 / 64",
+        "marker_pct": 56.78,
+        "display_value": "51 / 67",
         "status": "neutral",
         "label_left": "Long",
         "label_right": "Short",
         "segments": [
           {
             "label": "Long",
-            "value": 50,
-            "pct": 43.86
+            "value": 51,
+            "pct": 43.22
           },
           {
             "label": "Short",
-            "value": 64,
-            "pct": 56.14
+            "value": 67,
+            "pct": 56.78
           }
         ]
       },
       {
         "name": "Profitability",
-        "marker_pct": 54.39,
-        "display_value": "54.39%",
+        "marker_pct": 55.08,
+        "display_value": "55.08%",
         "status": "live",
         "label_left": "Losses",
         "label_right": "Wins",
         "segments": [
           {
             "label": "Wins",
-            "value": 62,
-            "pct": 54.39,
+            "value": 65,
+            "pct": 55.08,
             "status": "positive"
           },
           {
             "label": "Losses",
-            "value": 52,
-            "pct": 45.61,
+            "value": 53,
+            "pct": 44.92,
             "status": "negative"
           },
           {
@@ -4795,8 +4937,8 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
       },
       {
         "name": "Risk Expansion",
-        "marker_pct": 3.54,
-        "display_value": "3.54%",
+        "marker_pct": 3.42,
+        "display_value": "3.42%",
         "status": "expansion",
         "label_left": "Reduced",
         "label_right": "Expanded",
@@ -4804,62 +4946,62 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
           {
             "label": "Reduced Risk",
             "count": 2,
-            "pct": 1.77,
+            "pct": 1.71,
             "status": "reduced"
           },
           {
             "label": "Normal Risk",
-            "count": 107,
-            "pct": 94.69,
+            "count": 111,
+            "pct": 94.87,
             "status": "normal"
           },
           {
             "label": "Risk Expansion",
             "count": 4,
-            "pct": 3.54,
+            "pct": 3.42,
             "status": "expansion"
           }
         ]
       }
     ],
     "history_start": "2026-06-05",
-    "history_end": "2026-12-18",
-    "sample_trades_count": 114,
-    "short_cover_ratio": 0.962774,
+    "history_end": "2026-12-25",
+    "sample_trades_count": 118,
+    "short_cover_ratio": 0.9993,
     "short_cover_status": "live",
-    "short_win_rate_pct": 50,
-    "profit_factor": 1.163787,
+    "short_win_rate_pct": 50.75,
+    "profit_factor": 1.203217,
     "profit_factor_status": "live",
-    "total_win_rate_pct": 54.39,
-    "long_cover_ratio": 1.498676,
+    "total_win_rate_pct": 55.08,
+    "long_cover_ratio": 1.554808,
     "long_cover_status": "live",
-    "long_win_rate_pct": 60,
+    "long_win_rate_pct": 60.78,
     "methodology_version": "BASIC_AUDIT_v1_COVER_CUMULATIVE_v1"
   },
   "comparison": {
-    "previous_period": "2026-12-07 — 2026-12-11",
-    "current_period": "2026-12-14 — 2026-12-18",
+    "previous_period": "2026-12-14 — 2026-12-18",
+    "current_period": "2026-12-21 — 2026-12-25",
     "items": [
       {
         "metric": "QUD TDA Score",
-        "previous": 97,
-        "current": 89,
-        "change": -8,
-        "status": "worse"
+        "previous": 89,
+        "current": 90,
+        "change": 1,
+        "status": "improved"
       },
       {
         "metric": "Risk CV",
-        "previous": 0.2554072063,
-        "current": 0.1882279646,
-        "change": -0.0671792417,
+        "previous": 0.1882279646,
+        "current": 0.1862846537,
+        "change": -0.0019433109,
         "status": "improved"
       },
       {
         "metric": "Avg Risk After Loss",
-        "previous": 1.0971,
-        "current": 1.0065,
-        "change": -0.0906,
-        "status": "improved"
+        "previous": 1.0065,
+        "current": 1.42495,
+        "change": 0.41845,
+        "status": "worse"
       },
       {
         "metric": "No-SL Trades",
@@ -4878,9 +5020,9 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
       {
         "metric": "Main Leak",
         "previous": "Performance Leak",
-        "current": "Performance Leak",
-        "change": "unchanged",
-        "status": "unchanged"
+        "current": "Behavior Leak",
+        "change": "changed",
+        "status": "changed"
       }
     ],
     "score_history": [
@@ -5022,6 +5164,11 @@ button.mini-leak-name[aria-pressed=true]{color:#d3dbe2}
       {
         "period": "2026-12-14 — 2026-12-18",
         "value": 89,
+        "source": "recalculated_from_raw"
+      },
+      {
+        "period": "2026-12-21 — 2026-12-25",
+        "value": 90,
         "source": "current_report_recalculated"
       }
     ]
@@ -6106,7 +6253,8 @@ const weeklyLeakScores={
   "2026-11-27": [35, 50, 40, 70],
   "2026-12-04": [35, 50, 40, 70],
   "2026-12-11": [35, 50, 40, 70],
-  "2026-12-18": [35, 50, 40, 70]
+  "2026-12-18": [35, 50, 40, 70],
+  "2026-12-25": [35, 50, 40, 70]
 };
 function previousLeakValue(periods,index,value){
   // The change week and the next three reports share the same marker.
@@ -6620,11 +6768,13 @@ initHelp();
 </section>
 <section class="qd-popover" id="qd-panel-wallet" role="dialog" aria-modal="false" aria-labelledby="qd-title-wallet" tabindex="-1" hidden>
   <h2 id="qd-title-wallet">Баланс <span data-wallet-balance style="color:var(--green)">—</span></h2><button type="button" class="qd-close" aria-label="Закрыть историю выплат">×</button>
-  <h3 style="margin:0;color:var(--muted);font-size:12px;font-weight:500">История выплат</h3>
+  <h3 style="margin:0;color:var(--muted);font-size:12px;font-weight:500">ИСТОРИЯ ВЫПЛАТ</h3>
   <details data-accrued-cents="7000" data-paid-cents="0">
     <summary class="qd-cycle">Ноябрь 2026 <span data-wallet-accrual style="color:var(--green);margin-inline-start:.35em"></span></summary>
     <dl class="qd-payout"><dt>Подключение</dt><dd>05.11.2026</dd><dt>Trust Score на 05.11</dt><dd>93</dd><dt>Период начисления</dt><dd>06–30.11.2026</dd><dt>За полный цикл</dt><dd><strong>70 USD</strong> за 1 REAL</dd><dt>Доля трейдера</dt><dd>100%</dd><dt style="color:var(--green)">Начислено</dt><dd data-wallet-accrual style="color:var(--green)"></dd><dt>Выплата</dt><dd data-wallet-payment>Отложена</dd></dl>
   </details>
+  <h3 style="margin:0 0 8px;color:var(--muted);font-size:12px;font-weight:500">ИСТОРИЯ СПИСАНИЙ</h3>
+  <dl class="qd-payout"><dt>Подписка TDA Basic <span style="display:block">28.12.2026 - 27.01.2027</span></dt><dd data-wallet-debit-cents="900"></dd></dl>
   <a class="qd-open" href="https://fx-qud.com/documents/subs-trader/#s5" target="_blank" rel="noopener noreferrer">Регламент выплат ↗</a>
 </section>
 <script>
@@ -6649,6 +6799,15 @@ initHelp();
     if (paid > 0) {
       month.querySelector('[data-wallet-payment]').textContent = dollars.format(paid / 100);
     }
+  }
+  for (const entry of wallet.querySelectorAll('[data-wallet-debit-cents]')) {
+    const cents = entry.dataset.walletDebitCents;
+    if (!/^\d+$/.test(cents) || !Number.isSafeInteger(Number(cents))) {
+      console.error('Некорректная сумма списания.');
+      return;
+    }
+    balanceCents -= Number(cents);
+    entry.textContent = dollars.format(-Number(cents) / 100);
   }
   wallet.querySelector('[data-wallet-balance]').textContent = dollars.format(balanceCents / 100);
 })();
